@@ -90,7 +90,12 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
 .chip small{color:inherit;opacity:.75;font-weight:400}
 .chip[aria-pressed=true]::before{content:"✓ "}
 .gtools{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}
-.gpick,.onlym{position:relative}
+.gvrow{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.gvrow .lab small{color:inherit;opacity:.7;font-weight:400;margin-left:4px}
+.gchips{display:flex;flex-wrap:wrap;gap:6px}
+.chip.gv[aria-pressed=true]{background:var(--bg);border-color:var(--bg);color:var(--ink)}
+.howto{margin:0 0 16px;padding:14px 18px 14px 34px;background:var(--card);border-radius:12px;font-size:15px;max-width:90ch}.howto li{margin:4px 0}
+.onlym{position:relative}
 .gpick summary,.onlym summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:6px;padding:0 14px;border-radius:10px;background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;white-space:nowrap}
 .gpick summary::-webkit-details-marker,.onlym summary::-webkit-details-marker{display:none}
 .gpick summary::after,.onlym summary::after{content:"▾";font-size:12px}
@@ -124,7 +129,7 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
 @media(max-width:860px){.panel{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="ctlband"><div class="wrap"><div class="ctl">
-  <details class="gpick" id="gpick"><summary id="gsum">分組變項</summary><div class="gmenu"><p class="note">可勾選多個，會依組合交叉分組（例如 組別 × 性別）。</p><div id="glist"></div></div></details>
+  <div class="gvrow"><span class="lab">分組變項 <small id="gsum">可複選，多選時交叉分組</small></span><div class="gchips" id="glist" role="group" aria-label="分組變項（可複選）"></div></div>
   <div class="chips" id="chips" role="group" aria-label="子群"></div>
   <button type="button" class="tog" id="setb" aria-expanded="false" aria-controls="panel">顯示設定</button>
   <div class="exp" id="exp">
@@ -188,6 +193,11 @@ select.ty{min-height:40px;font-weight:600}select.ty.cont{border-color:var(--bar)
     <label>總表分組欄：<select id="grp" aria-label="總表分組欄"></select></label>
     <button type="button" id="copy">複製表格</button><span id="flash" role="status"></span>
   </div>
+  <ul class="howto">
+    <li><b>控制列的「分組變項」</b>：決定整份分析的範圍，也就是要看哪些人、要不要並排比較，會影響概覽、總表、卡片和匯出。</li>
+    <li><b>「總表分組欄」</b>：只影響總表要怎麼拆欄。最常用的情況是先在控制列選「只看 治療組」，再把總表分組欄設成「性別」，就能在治療組裡比較男女。</li>
+    <li>控制列設成各組並排比較時，總表分組欄會自動選成同一個分組變項，通常不用動它。</li>
+  </ul>
   <div class="scroll"><table id="t1"></table></div>
   <p class="rule mute" id="t1note"></p>
 </div></section>
@@ -382,9 +392,8 @@ function renderAll(){
   const gopts=groupable(ALL);
   gvars=gvars.filter(n=>gopts.some(c=>c.name===n));buildGV();
   syncSel();const g=gcol(),L=lvAll(),cnt=g?new Map(freq(g,ALL)):null;
-  $('#gsum').textContent=gvars.length?`分組：${group}`:'分組變項：不分組';
-  $('#glist').innerHTML=gopts.length?gopts.map(c=>`<label class=ck><input type=checkbox data-gv="${esc(c.name)}"${isG(c)?' checked':''}>${esc(c.name)} <small>${freq(c).length} 類</small></label>`).join('')+(gvars.length?'<button type="button" class=mini2 id=gclear>清除分組</button>':''):'<p class=note>沒有 2–8 類的類別變項可以分組。</p>';
-  if(g&&L.length>16)$('#gsum').textContent+=`（${L.length} 個組合）`;
+  $('#gsum').textContent=gvars.length>1?`交叉分組：${group}（${L.length} 個組合）`:gvars.length?'可再點其他變項做交叉分組':'可複選，多選時交叉分組';
+  $('#glist').innerHTML=gopts.length?gopts.map(c=>`<button type="button" class="chip gv" data-gv="${esc(c.name)}" aria-pressed="${isG(c)}">${esc(c.name)} <small>${freq(c).length} 類</small></button>`).join('')+(gvars.length?'<button type="button" class=mini2 id=gclear>不分組</button>':''):'<span class=hint>沒有 2–8 類的類別變項可以分組。</span>';
   $('#chips').innerHTML=g?L.map((l,k)=>`<button type="button" class=chip data-i="${k}" aria-pressed="${sel.has(l)}" title="點選加入或移除這一組">${esc(l)} <small>${cnt.get(l)}</small></button>`).join('')+
     `<span class=gtools>${sel.size<L.length?'<button type="button" class=mini2 data-a="all">全選</button>':''}<details class=onlym><summary>只看…</summary><div>${L.map((l,k)=>`<button type="button" data-o="${k}">只看 ${esc(l)} <small>${cnt.get(l)}</small></button>`).join('')}</div></details>`+
     (sel.size>=2?`<span class=seg role=group aria-label="檢視方式"><button type="button" data-m="cmp" aria-pressed="${mode==='cmp'}">並排比較</button><button type="button" data-m="pool" aria-pressed="${mode==='pool'}">合併檢視</button></span>`:'')+`</span>`
@@ -643,10 +652,11 @@ const togglePanel=o=>{$('#panel').hidden=!o;$('#setb').setAttribute('aria-expand
 $('#setb').addEventListener('click',()=>togglePanel($('#panel').hidden));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#panel').hidden){togglePanel(false);$('#setb').focus()}});
 renderOpts();
-$('#glist').addEventListener('change',e=>{const n=e.target.dataset.gv;if(n==null)return;gvars=e.target.checked?[...gvars,n]:gvars.filter(x=>x!==n);
-  buildGV();sel=new Set(lvAll());mode='cmp';t1g=gvars.length?'__g':'';renderAll()});
-$('#glist').addEventListener('click',e=>{if(e.target.id==='gclear'){gvars=[];buildGV();t1g='';renderAll();$('#gpick').open=false}});
-document.addEventListener('click',e=>{for(const d of $$('details.gpick[open],details.onlym[open]'))if(!d.contains(e.target))d.open=false});
+$('#glist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='gclear')gvars=[];else{const n=b.dataset.gv;gvars=gvars.includes(n)?gvars.filter(x=>x!==n):[...gvars,n]}
+  buildGV();sel=new Set(lvAll());mode='cmp';t1g=gvars.length?'__g':'';renderAll();
+  const f=b.id==='gclear'?null:$$('#glist .gv').find(x=>x.dataset.gv===b.dataset.gv);(f||$('#glist .gv'))?.focus()});
+document.addEventListener('click',e=>{for(const d of $$('details.onlym[open]'))if(!d.contains(e.target))d.open=false});
 const keepFocus=q=>{renderAll();$(q)?.focus()};
 $('#chips').addEventListener('click',e=>{const L=lvAll(),b=e.target.closest('button');if(!b)return;
   if(b.classList.contains('chip')){const l=L[+b.dataset.i];if(sel.has(l)){if(sel.size===1)return;sel.delete(l)}else sel.add(l);keepFocus(`#chips .chip[data-i="${b.dataset.i}"]`)}
