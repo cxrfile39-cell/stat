@@ -90,7 +90,13 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
 .chip small{color:inherit;opacity:.75;font-weight:400}
 .chip[aria-pressed=true]::before{content:"✓ "}
 .gtools{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}
-.gtools select{min-height:40px;font-size:15px}
+.gpick,.onlym{position:relative}
+.gpick summary,.onlym summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:6px;padding:0 14px;border-radius:10px;background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;white-space:nowrap}
+.gpick summary::-webkit-details-marker,.onlym summary::-webkit-details-marker{display:none}
+.gpick summary::after,.onlym summary::after{content:"▾";font-size:12px}
+.gmenu,.onlym>div{position:absolute;top:calc(100% + 6px);left:0;z-index:30;background:var(--card);color:var(--ink);border-radius:12px;box-shadow:0 14px 36px rgb(0 0 0/.25);padding:12px 14px;min-width:240px;max-height:60vh;overflow:auto}
+.onlym>div{display:grid;gap:2px;padding:6px}.onlym>div button{border:0;text-align:left;min-height:38px;font-size:15px;font-weight:600;padding:0 10px;color:var(--ink)}.onlym>div button:hover{background:var(--soft)}
+.gmenu .mini2{color:var(--ink);border-color:var(--line);margin-top:8px}
 .mini2{min-height:40px;padding:0 12px;border-color:color-mix(in srgb,var(--bg) 45%,transparent);color:var(--bg);font-size:14px}
 .seg{display:inline-flex;border:1.5px solid color-mix(in srgb,var(--bg) 45%,transparent);border-radius:99px;overflow:hidden}
 .seg button{border:0;border-radius:0;min-height:38px;padding:0 14px;color:var(--bg);font-size:14px}
@@ -118,15 +124,16 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
 @media(max-width:860px){.panel{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="ctlband"><div class="wrap"><div class="ctl">
-  <label class="lab">分組變項 <select id="gsel" aria-label="分組變項"></select></label>
+  <details class="gpick" id="gpick"><summary id="gsum">分組變項</summary><div class="gmenu"><p class="note">可勾選多個，會依組合交叉分組（例如 組別 × 性別）。</p><div id="glist"></div></div></details>
   <div class="chips" id="chips" role="group" aria-label="子群"></div>
   <button type="button" class="tog" id="setb" aria-expanded="false" aria-controls="panel">顯示設定</button>
-  <div class="exp" id="exp" hidden>
+  <div class="exp" id="exp">
     <button type="button" class="pri" id="xx">匯出 Excel</button>
     <button type="button" id="xh">匯出 HTML 報告</button>
     <span id="emsg" role="status"></span>
   </div>
 </div>
+<nav class="secnav" id="secnav" aria-label="區塊捷徑"></nav>
 <div class="panel" id="panel" hidden>
   <div>
     <h4>要分析的變數 <span id="vcount"></span></h4>
@@ -220,13 +227,27 @@ table.mini{font-size:14px;background:transparent}table.mini th,table.mini td{pad
 #tocb{background:var(--ink);color:var(--bg);border:0;border-radius:99px;box-shadow:0 8px 24px rgb(0 0 0/.25);padding:0 20px}
 #tocb[aria-expanded=true]{background:var(--hot);color:#fff}
 #tocl{background:var(--card);border-radius:14px;box-shadow:0 14px 36px rgb(0 0 0/.22);padding:8px;width:230px;max-height:min(70vh,560px);overflow:auto;display:flex;flex-direction:column;gap:1px}
-#tocl[hidden]{display:none}
+#tocl[hidden]{display:none}#toc{z-index:20}
 #tocl a{color:var(--ink);text-decoration:none;padding:7px 10px;border-radius:8px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
 #tocl a small{font-weight:400}
 #tocl a.sub{font-weight:400;padding:4px 10px 4px 24px;color:var(--mute);font-size:13px}
 #tocl a:hover,#tocl a:focus-visible{background:var(--soft)}
 #tocl a[aria-current=true]{background:var(--soft);color:var(--hot);box-shadow:inset 3px 0 0 var(--hot)}
-@media(min-width:1720px){#toc{top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column}}
+#tocl .tt{font:700 15px "Space Grotesk",Inter,sans-serif;padding:4px 10px 8px;color:var(--ink)}
+@media(min-width:1280px){
+  body{padding-left:232px}
+  #toc{left:0;top:0;bottom:0;right:auto;width:232px;flex-direction:column;align-items:stretch;background:var(--card);border-right:1px solid var(--line);padding:18px 10px;gap:0}
+  #tocb{display:none}
+  #tocl,#tocl[hidden]{display:flex;box-shadow:none;width:auto;max-height:none;flex:1;padding:0;background:transparent}
+  .secnav{display:none!important}
+}
+.secnav{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 0;scrollbar-width:none}
+.secnav a{flex:none;color:var(--ink);background:var(--card);text-decoration:none;font-size:14px;font-weight:600;padding:7px 14px;border-radius:99px;box-shadow:0 2px 8px rgb(0 0 0/.08)}
+.secnav a[aria-current=true]{background:var(--hot);color:#fff}
+@media(max-width:899px){
+  .secnav{position:fixed;left:0;right:0;bottom:0;z-index:19;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgb(0 0 0/.1)}
+  body{padding-bottom:64px}#toc{bottom:72px}
+}
 </style>
 <nav id="toc" aria-label="頁面目錄"><button type="button" id="tocb" aria-expanded="false" aria-controls="tocl">目錄</button><div id="tocl" hidden></div></nav>
 
@@ -238,7 +259,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const MISS=new Set(['','na','n/a','nan','null','none','.','-','—','missing','缺失','無資料','#n/a']);
 const TL={cont:'連續',cat:'類別',skip:'排除'};
 const GC=['#ff2e7e','#1f8fbf','#e8a317','#23a26d','#7d5cf5','#e0642c','#3fb8c9','#b04f8a'];
-let wb=null,fname='',cols=[],N=0,ALL=[],src='',group='',sub='',t1g='',sel=new Set,mode='cmp';
+let wb=null,fname='',cols=[],N=0,ALL=[],src='',group='',sub='',t1g='',sel=new Set,mode='cmp',gvars=[],GV=null;
 const EX={cont:[],cat:[],catHead:[]};
 const DEF={sec:{ov:1,t1:1,cont:1,cat:1},t1:{p:1},st:{n:1,miss:1,mean:1,sd:1,med:1,iqr:1,range:1,sk:0,out:0},fig:{cf:1,kf:1,ksum:1,note:0}};
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -310,15 +331,20 @@ function cmpCont(gs,sk){const ne=gs.filter(x=>x.length);if(sk)return [kw(gs),'Kr
 
 /* ---------- profiling & subsets ---------- */
 function freq(c,ix=ALL){const m=new Map;for(const i of ix){const v=c.raw[i];if(v!==null){const k=String(v);m.set(k,(m.get(k)||0)+1)}}
-  const a=[...m];const allNum=a.every(([k])=>Number.isFinite(toNum(k)));
+  const a=[...m];if(c.order)return a.sort((x,y)=>c.order.get(x[0])-c.order.get(y[0]));const allNum=a.every(([k])=>Number.isFinite(toNum(k)));
   return allNum?a.sort((x,y)=>toNum(x[0])-toNum(y[0])):a.sort((x,y)=>y[1]-x[1])}
-const gcol=()=>group?cols.find(c=>c.name===group):null;
+const gcol=()=>GV;
+const isG=c=>gvars.includes(c.name);
+function buildGV(){gvars=gvars.filter(n=>cols.some(c=>c.name===n));if(!gvars.length){GV=null;group='';return}
+  const cs=gvars.map(n=>cols.find(c=>c.name===n)),ords=cs.map(c=>freq(c).map(x=>x[0])),order=new Map;
+  const walk=(k,pre,rank)=>{if(k===cs.length){order.set(pre.join(' × '),order.size);return}for(const l of ords[k])walk(k+1,[...pre,l])};walk(0,[]);
+  GV={name:gvars.join(' × '),type:'cat',virtual:true,order,raw:ALL.map(i=>cs.some(c=>c.raw[i]===null)?null:cs.map(c=>String(c.raw[i])).join(' × '))};group=GV.name}
 const act=()=>{const g=gcol();return g?ALL.filter(i=>g.raw[i]!==null&&sel.has(String(g.raw[i]))):ALL};
 const lvAll=()=>{const g=gcol();return g?freq(g,ALL).map(x=>x[0]):[]};
 const isCmp=()=>!!group&&mode==='cmp'&&sel.size>=2;
 function syncSel(){const L=lvAll();sel=new Set(L.filter(l=>sel.has(l)));if(group&&!sel.size)sel=new Set(L);
   sub=group&&!isCmp()?L.filter(l=>sel.has(l)).join('、'):'';
-  if(isCmp()){if(!t1g)t1g=group}else if(t1g===group)t1g=''}
+  if(isCmp()){if(!t1g)t1g='__g'}else if(t1g==='__g')t1g=''}
 const split=(g,ix)=>freq(g,ix).map(([l])=>({l,ix:ix.filter(i=>g.raw[i]!==null&&String(g.raw[i])===l)}));
 const groupable=(ix,except)=>cols.filter(c=>c.type==='cat'&&c!==except&&(k=>k>=2&&k<=8)(freq(c,ix).length));
 function scopeText(){const g=gcol();if(!g)return `範圍：全部資料（${N} 筆）`;
@@ -345,7 +371,7 @@ function loadRows(rows,label){
   for(let i=0;i<w;i++){let nm=head[i]==null||String(head[i]).trim()===''?`欄位${i+1}`:String(clean(head[i])??`欄位${i+1}`);
     seen[nm]=(seen[nm]||0)+1;if(seen[nm]>1)nm+=`_${seen[nm]}`;
     const c={name:nm,raw:body.map(r=>clean(r[i]))};profile(c);cols.push(c)}
-  N=body.length;ALL=[...Array(N).keys()];src=label;group='';sub='';t1g='';sel=new Set;mode='cmp';renderAll();
+  N=body.length;ALL=[...Array(N).keys()];src=label;group='';sub='';t1g='';sel=new Set;mode='cmp';gvars=[];GV=null;renderAll();
 }
 
 /* ---------- rendering ---------- */
@@ -353,13 +379,15 @@ const draws=new WeakMap;
 const ro=new ResizeObserver(es=>{for(const e of es)draws.get(e.target)?.()});
 function renderAll(){
   const gopts=groupable(ALL);
-  if(!gopts.some(c=>c.name===group))group='';
+  gvars=gvars.filter(n=>gopts.some(c=>c.name===n));buildGV();
   syncSel();const g=gcol(),L=lvAll(),cnt=g?new Map(freq(g,ALL)):null;
-  $('#gsel').innerHTML=`<option value="">不分組</option>`+gopts.map(c=>`<option${c.name===group?' selected':''}>${esc(c.name)}</option>`).join('');
+  $('#gsum').textContent=gvars.length?`分組：${group}`:'分組變項：不分組';
+  $('#glist').innerHTML=gopts.length?gopts.map(c=>`<label class=ck><input type=checkbox data-gv="${esc(c.name)}"${isG(c)?' checked':''}>${esc(c.name)} <small>${freq(c).length} 類</small></label>`).join('')+(gvars.length?'<button type="button" class=mini2 id=gclear>清除分組</button>':''):'<p class=note>沒有 2–8 類的類別變項可以分組。</p>';
+  if(g&&L.length>16)$('#gsum').textContent+=`（${L.length} 個組合）`;
   $('#chips').innerHTML=g?L.map((l,k)=>`<button type="button" class=chip data-i="${k}" aria-pressed="${sel.has(l)}" title="點選加入或移除這一組">${esc(l)} <small>${cnt.get(l)}</small></button>`).join('')+
-    `<span class=gtools>${sel.size<L.length?'<button type="button" class=mini2 data-a="all">全選</button>':''}<select id=only aria-label="只看單一子群"><option value="">只看…</option>${L.map((l,k)=>`<option value="${k}">只看 ${esc(l)}</option>`).join('')}</select>`+
+    `<span class=gtools>${sel.size<L.length?'<button type="button" class=mini2 data-a="all">全選</button>':''}<details class=onlym><summary>只看…</summary><div>${L.map((l,k)=>`<button type="button" data-o="${k}">只看 ${esc(l)} <small>${cnt.get(l)}</small></button>`).join('')}</div></details>`+
     (sel.size>=2?`<span class=seg role=group aria-label="檢視方式"><button type="button" data-m="cmp" aria-pressed="${mode==='cmp'}">並排比較</button><button type="button" data-m="pool" aria-pressed="${mode==='pool'}">合併檢視</button></span>`:'')+`</span>`
-    :`<span class=hint>選一個類別變項（2–8 類），可多選組別並排比較、合併檢視，或只看單一子群。</span>`;
+    :`<span class=hint>在「分組變項」勾選一個或多個類別變項，就能分組比較、合併檢視或只看單一子群。</span>`;
   const A=act(),cont=cols.filter(c=>c.type==='cont'),cat=cols.filter(c=>c.type==='cat'),cells=A.length*cols.length,miss=cols.reduce((a,c)=>a+A.filter(i=>c.raw[i]===null).length,0);
   $('#src').textContent=src?`目前資料：${src}`:'';
   $('#figs').innerHTML=[[A.length.toLocaleString(),sub?'子群資料列':'資料列'],[cols.length,'欄位'],[cont.length,'連續變項'],[cat.length,'類別變項'],[pct(miss,cells),'缺失比例']]
@@ -372,13 +400,13 @@ function renderAll(){
   renderVlist();applySec();renderAnalysis();
 }
 function renderT1(){
-  const A=act(),g=gcol(),opts=groupable(A,g&&sel.size===1?g:null);
-  if(!opts.some(c=>c.name===t1g))t1g='';
-  $('#grp').innerHTML=`<option value="">不分組</option>`+opts.map(c=>`<option${c.name===t1g?' selected':''}>${esc(c.name)}</option>`).join('');
-  const g2=t1g?cols.find(c=>c.name===t1g):null,parts=g2?split(g2,A):[],lv=parts.map(p=>p.l),idx=parts.map(p=>p.ix),used=new Set;;const sp=!!g2&&!!SH.t1.p;
+  const A=act(),g=gcol(),opts=groupable(A).filter(c=>!(g&&isG(c))),gv=!!g&&sel.size>=2;
+  if(t1g==='__g'?!gv:!opts.some(c=>c.name===t1g))t1g='';
+  $('#grp').innerHTML=`<option value="">不分組</option>`+(gv?`<option value="__g"${t1g==='__g'?' selected':''}>${esc(group)}（分組變項）</option>`:'')+opts.map(c=>`<option value="${esc(c.name)}"${c.name===t1g?' selected':''}>${esc(c.name)}</option>`).join('');
+  const g2=t1g==='__g'?g:t1g?cols.find(c=>c.name===t1g):null,parts=g2?split(g2,A):[],lv=parts.map(p=>p.l),idx=parts.map(p=>p.ix),used=new Set;;const sp=!!g2&&!!SH.t1.p;
   const ps=(p,m)=>{if(p==null)return '—';used.add(m);return `<span${p<.05?' class=sig':''}>${esc(pv(p))}</span><sup>${m}</sup>`};
   let h=`<thead><tr><th>變項</th><th>${!g?'全部':sub?(sel.size>1?'合併子群':'子群'):sel.size<lvAll().length?'所選各組':'全部'} (n=${A.length})</th>${lv.map((l,k)=>`<th>${esc(l)} (n=${idx[k].length})</th>`).join('')}${sp?'<th>p 值</th>':''}</tr></thead><tbody>`;
-  for(const c of cols){if(!c.show||c===g2||c.type==='skip'||(g&&sel.size===1&&c===g))continue;
+  for(const c of cols){if(!c.show||c===g2||(g2&&g2.virtual&&isG(c))||c.type==='skip'||(g&&sel.size===1&&isG(c)))continue;
     if(c.type==='cont'){const x=c.raw.map(toNum),pick=ix=>ix.map(i=>x[i]).filter(Number.isFinite),d=desc(pick(A));if(!d)continue;
       const sk=Math.abs(d.sk)>1,f=d=>!d?'—':sk?`${fmt(d.med)} [${fmt(d.q1)}, ${fmt(d.q3)}]`:`${fmt(d.m)} ± ${fmt(d.sd)}`,gs=idx.map(pick);
       let p='';if(sp){const [pp,,m]=cmpCont(gs,sk);p=ps(pp,m)}
@@ -418,14 +446,14 @@ function boxes(s,ds,labs){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)retur
 function renderCards(){
   ro.disconnect();
   const g=gcol(),A=act(),cmp=isCmp(),parts=cmp?split(g,A):null,scope=sub?`${group}=${sub}`:'全部';
-  const cont=cols.filter(c=>c.show&&c.type==='cont'&&c!==g),cat=cols.filter(c=>c.show&&c.type==='cat'&&c!==g),S=SH.st,F=SH.fig;
+  const cont=cols.filter(c=>c.show&&c.type==='cont'&&!isG(c)),cat=cols.filter(c=>c.show&&c.type==='cat'&&!isG(c)),S=SH.st,F=SH.fig;
   const lg=cmp?parts.map((p,k)=>`<span><i class=dot style="background:${GC[k%8]}"></i>${esc(p.l)}（${p.ix.length}）</span>`).join(''):'';
   const gnote=g?`<span class=mute style="font-weight:400">分組變項「${esc(group)}」${cmp?'用來分組':'用來篩選子群'}，不另列卡片。</span>`:'';
   $$('.lg').forEach(e=>{e.innerHTML=lg+gnote});
   const dl=a=>a.length?`<dl class=st>${a.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:'';
   const head=(c,t)=>`<header><h3>${esc(c.name)}</h3><span class="tag${t==='類別'?' c':''}">${t}</span></header>`;
   const xrow=(n,grp,d,miss,p,test)=>[n,grp,d?d.n:0,miss,r4(d?.m),r4(d?.sd),r4(d?.med),r4(d?.q1),r4(d?.q3),r4(d?.min),r4(d?.max),r4(d?.sk),d?d.out:'',p==null?'':r4(p),test];
-  const none=(k,t)=>`<p class=empty>${cols.some(c=>c.type===k&&c!==g)?`目前沒有勾選任何${t}變項，可在上方「顯示設定」勾選。`:`沒有${t}變項。可以在「顯示設定」把欄位改成「${t}」。`}</p>`;
+  const none=(k,t)=>`<p class=empty>${cols.some(c=>c.type===k&&!isG(c))?`目前沒有勾選任何${t}變項，可在上方「顯示設定」勾選。`:`沒有${t}變項。可以在「顯示設定」把欄位改成「${t}」。`}</p>`;
   const jobs=[];EX.cont=[];EX.cat=[];EX.cc=[];EX.kc=[];
   EX.catHead=cmp?['變項','類別',...parts.flatMap(p=>[`${p.l} n`,`${p.l} %`]),'p 值','檢定']:['變項','範圍','類別','n','%'];
   $('#cont').innerHTML=cont.length?cont.map((c,i)=>{
@@ -476,40 +504,42 @@ function renderCards(){
 }
 function renderToc(cont,cat){
   const L=[['top','↑ 回到頂部'],SH.sec.ov&&['ov','資料概覽'],SH.sec.t1&&['t1sec','描述統計總表'],SH.sec.cont&&['contsec','連續變項',cont],SH.sec.cat&&['catsec','類別變項',cat]].filter(Boolean);
-  $('#tocl').innerHTML=L.map(([id,t,vs])=>`<a href="#${id}">${t}${vs?` <small>${vs.length}</small>`:''}</a>`+(vs||[]).map(c=>`<a class=sub href="#v${cols.indexOf(c)}">${esc(c.name)}</a>`).join('')).join('');
+  $('#secnav').innerHTML=L.map(([id,t])=>`<a href="#${id}">${id==='top'?'↑ 頂部':t}</a>`).join('');
+  $('#tocl').innerHTML='<div class=tt>目錄</div>'+L.map(([id,t,vs])=>`<a href="#${id}">${t}${vs?` <small>${vs.length}</small>`:''}</a>`+(vs||[]).map(c=>`<a class=sub href="#v${cols.indexOf(c)}">${esc(c.name)}</a>`).join('')).join('');
   spy();
 }
 function spy(){
-  const links=$$('#tocl a');let cur=null;
-  for(const a of links){const el=document.getElementById(a.getAttribute('href').slice(1));if(el&&!el.closest('[hidden]')&&el.getBoundingClientRect().top<140)cur=a}
-  links.forEach(a=>a.setAttribute('aria-current',a===cur))
+  for(const sel of ['#tocl a','#secnav a']){const links=$$(sel);let cur=null;
+    for(const a of links){const el=document.getElementById(a.getAttribute('href').slice(1));if(el&&!el.closest('[hidden]')&&el.getBoundingClientRect().top<160)cur=a}
+    links.forEach(a=>a.setAttribute('aria-current',a===cur))}
 }
 let spyQ=0;addEventListener('scroll',()=>{if(!spyQ)spyQ=requestAnimationFrame(()=>{spyQ=0;spy()})},{passive:true});
 const tocOpen=o=>{$('#tocl').hidden=!o;$('#tocb').setAttribute('aria-expanded',o)};
 $('#tocb').addEventListener('click',()=>tocOpen($('#tocl').hidden));
-$('#tocl').addEventListener('click',e=>{if(e.target.closest('a')&&innerWidth<1720)tocOpen(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#tocl').hidden&&innerWidth<1720){tocOpen(false);$('#tocb').focus()}});
-if(innerWidth>=1720)tocOpen(true);
+$('#tocl').addEventListener('click',e=>{if(e.target.closest('a')&&innerWidth<1280)tocOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#tocl').hidden&&innerWidth<1280){tocOpen(false);$('#tocb').focus()}});
+
 
 /* ---------- export ---------- */
 let DL=null;
 const emsg=t=>{$('#emsg').textContent=t;clearTimeout(emsg.t);emsg.t=setTimeout(()=>{$('#emsg').textContent=''},4000)};
-const baseName=()=>((fname||'範例資料').replace(/\.[^.]+$/,'')+(sub?`_${group}-${sub}`:group?`_依${group}`:'')).replace(/[^\p{L}\p{N} ._-]/gu,'_').slice(0,80);
+const baseName=()=>((fname||'範例資料').replace(/\.[^.]+$/,'')+(sub?`_${group}-${sub}`:group?`_依${group}`:'')).replaceAll(' × ','x').replaceAll('、','+').replace(/[^\p{L}\p{N} ._+-]/gu,'_').slice(0,80);
 const cellText=c=>{const k=c.cloneNode(true);k.querySelectorAll('sup').forEach(s=>s.remove());return k.textContent.trim()};
 const t1AOA=()=>[...$('#t1').rows].map(r=>{const o=[];for(const c of r.cells){o.push(cellText(c));for(let i=1;i<c.colSpan;i++)o.push('')}return o});
 async function save(filename,data){
-  if(!DL){emsg('這個檢視不支援下載。');return}
+  if(!DL){try{const type=/\.html$/.test(filename)?'text/html;charset=utf-8':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');
+    a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);emsg('已下載：'+filename)}catch(e){emsg('無法下載：'+(e&&e.message||e))}return}
   try{await DL.save({filename,data});emsg('已下載：'+filename)}
   catch(e){emsg(e&&e.code==='declined'?'已取消下載。':e&&e.code==='rate_limited'?'請稍等一下再試。':'無法下載：'+(e&&(e.message||e.code)||e))}
 }
 async function exportXlsxPlain(){
   if(!window.XLSX){emsg('Excel 元件尚未載入。');return}
   const W=XLSX.utils.book_new(),add=(aoa,n)=>XLSX.utils.book_append_sheet(W,XLSX.utils.aoa_to_sheet(aoa),n);
-  add([['資料來源',src],['分析範圍',scopeText()],['總表分組欄',t1g||'不分組'],['匯出時間',new Date().toLocaleString('zh-TW')],[],
+  add([['資料來源',src],['分析範圍',scopeText()],['總表分組欄',t1g==='__g'?group:t1g||'不分組'],['匯出時間',new Date().toLocaleString('zh-TW')],[],
     ['方法','連續變項：平均 ± SD；偏態 |skew| > 1 者以中位數 [IQR] 描述並用 Kruskal–Wallis 檢定；常態者兩組用 Welch t 檢定、三組以上用 ANOVA。'],
     ['','類別變項：n (%)，百分比以有效值為分母；組間比較用卡方檢定。'],['','只包含「顯示設定」中勾選的變數與統計項目；完整欄位清單見「欄位概覽」。'],['','「原始資料」工作表為目前範圍內的資料列，只含勾選的變數（另加分組變項）；空白代表缺失。'],['','由 Excel 欄位分析器在瀏覽器中計算。']],'說明');
   add([['欄位','採用類型','自動判定','是否分析','有效 n','缺失','相異值','備註'],...cols.map(c=>[c.name,TL[c.type],TL[c.auto],c.show&&c.type!=='skip'?'是':'否',c.nValid,c.nMiss,c.uniq,c.type==='skip'?(c.why||'手動排除'):''])],'欄位概覽');
-  {const g=gcol(),g2=t1g?cols.find(c=>c.name===t1g):null,rc=cols.filter(c=>(c.show&&c.type!=='skip')||c===g||c===g2);
+  {const g=gcol(),g2=t1g&&t1g!=='__g'?cols.find(c=>c.name===t1g):null,rc=cols.filter(c=>(c.show&&c.type!=='skip')||isG(c)||c===g2);
     add([rc.map(c=>c.name),...act().map(i=>rc.map(c=>c.raw[i]??''))],'原始資料')}
   if(SH.sec.t1)add([...t1AOA(),[],[$('#t1note').textContent]],'描述統計總表');
   const cmp=isCmp(),CK=[0,0,'n','miss','mean','sd','med','iqr','iqr','range','range','sk','out','P','P'],keep=CK.map(k=>!k||(k==='P'?cmp:!!SH.st[k])),kf=r=>r.filter((_,i)=>keep[i]);
@@ -548,12 +578,12 @@ async function exportXlsx(){
       return [ws,n]};
     const place=(ws,col,imgs)=>{let row=0;for(const m of imgs){const id=wb.addImage({base64:m.url,extension:'png'});ws.addImage(id,{tl:{col,row},ext:{width:m.w,height:m.h}});row+=Math.ceil(m.h/20)+1}};
     const P=await chartPngs();
-    add('說明',[['資料來源',src],['分析範圍',scopeText()],['總表分組欄',t1g||'不分組'],['匯出時間',new Date().toLocaleString('zh-TW')],[],
+    add('說明',[['資料來源',src],['分析範圍',scopeText()],['總表分組欄',t1g==='__g'?group:t1g||'不分組'],['匯出時間',new Date().toLocaleString('zh-TW')],[],
       ['方法','連續變項：平均 ± SD；偏態 |skew| > 1 者以中位數 [IQR] 描述並用 Kruskal–Wallis 檢定；常態者兩組用 Welch t 檢定、三組以上用 ANOVA。'],
       ['','類別變項：n (%)，百分比以有效值為分母；組間比較用卡方檢定。'],['','只包含「顯示設定」中勾選的變數與統計項目；完整欄位清單見「欄位概覽」。'],
       ['','「原始資料」為目前範圍內的資料列，只含勾選的變數（另加分組變項）；空白代表缺失。'],['','圖表放在「連續變項」「類別變項」工作表的表格右側。'],['','由 Excel 欄位分析器在瀏覽器中計算。']],120);
     add('欄位概覽',[['欄位','採用類型','自動判定','是否分析','有效 n','缺失','相異值','備註'],...cols.map(c=>[c.name,TL[c.type],TL[c.auto],c.show&&c.type!=='skip'?'是':'否',c.nValid,c.nMiss,c.uniq,c.type==='skip'?(c.why||'手動排除'):''])]);
-    {const g=gcol(),g2=t1g?cols.find(c=>c.name===t1g):null,rc=cols.filter(c=>(c.show&&c.type!=='skip')||c===g||c===g2);
+    {const g=gcol(),g2=t1g&&t1g!=='__g'?cols.find(c=>c.name===t1g):null,rc=cols.filter(c=>(c.show&&c.type!=='skip')||isG(c)||c===g2);
       const [ws]=add('原始資料',[rc.map(c=>c.name),...act().map(i=>rc.map(c=>c.raw[i]??''))]);ws.views=[{state:'frozen',ySplit:1}]}
     if(SH.sec.t1)add('描述統計總表',[...t1AOA(),[],[$('#t1note').textContent]]);
     const cmp=isCmp(),CK=[0,0,'n','miss','mean','sd','med','iqr','iqr','range','range','sk','out','P','P'],keep=CK.map(k=>!k||(k==='P'?cmp:!!SH.st[k])),kf=r=>r.filter((_,i)=>keep[i]);
@@ -573,7 +603,7 @@ async function exportHtml(){
   await save(baseName()+'_分析報告.html',html);
 }
 (async()=>{try{DL=typeof claude!=='undefined'&&claude.use?await claude.use('downloads'):null}catch{DL=null}
-  $('#exp').hidden=false;if(!DL){$('#xx').hidden=$('#xh').hidden=true;$('#emsg').textContent='此檢視無法下載檔案，可用「複製表格」帶走總表。'}})();
+})();
 
 /* ---------- input ---------- */
 function sample(){let s=20261204;const r=()=>(s=s*16807%2147483647)/2147483647,z=()=>Math.sqrt(-2*Math.log(r()))*Math.cos(2*Math.PI*r());
@@ -612,13 +642,17 @@ const togglePanel=o=>{$('#panel').hidden=!o;$('#setb').setAttribute('aria-expand
 $('#setb').addEventListener('click',()=>togglePanel($('#panel').hidden));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#panel').hidden){togglePanel(false);$('#setb').focus()}});
 renderOpts();
-$('#gsel').addEventListener('change',e=>{group=e.target.value;sel=new Set(lvAll());mode='cmp';t1g=group;renderAll()});
+$('#glist').addEventListener('change',e=>{const n=e.target.dataset.gv;if(n==null)return;gvars=e.target.checked?[...gvars,n]:gvars.filter(x=>x!==n);
+  buildGV();sel=new Set(lvAll());mode='cmp';t1g=gvars.length?'__g':'';renderAll()});
+$('#glist').addEventListener('click',e=>{if(e.target.id==='gclear'){gvars=[];buildGV();t1g='';renderAll();$('#gpick').open=false}});
+document.addEventListener('click',e=>{for(const d of $$('details.gpick[open],details.onlym[open]'))if(!d.contains(e.target))d.open=false});
 const keepFocus=q=>{renderAll();$(q)?.focus()};
 $('#chips').addEventListener('click',e=>{const L=lvAll(),b=e.target.closest('button');if(!b)return;
   if(b.classList.contains('chip')){const l=L[+b.dataset.i];if(sel.has(l)){if(sel.size===1)return;sel.delete(l)}else sel.add(l);keepFocus(`#chips .chip[data-i="${b.dataset.i}"]`)}
   else if(b.dataset.a==='all'){sel=new Set(L);keepFocus('#chips .chip')}
-  else if(b.dataset.m){mode=b.dataset.m;keepFocus(`#chips [data-m="${mode}"]`)}});
-$('#chips').addEventListener('change',e=>{if(e.target.id!=='only'||e.target.value==='')return;sel=new Set([lvAll()[+e.target.value]]);mode='cmp';keepFocus('#only')});
+  else if(b.dataset.m){mode=b.dataset.m;keepFocus(`#chips [data-m="${mode}"]`)}
+  else if(b.dataset.o!=null){sel=new Set([L[+b.dataset.o]]);mode='cmp';keepFocus(`#chips .chip[data-i="${b.dataset.o}"]`)}});
+
 $('#grp').addEventListener('change',e=>{t1g=e.target.value;renderT1()});
 $('#xx').addEventListener('click',exportXlsx);
 $('#xh').addEventListener('click',exportHtml);
