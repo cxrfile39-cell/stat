@@ -277,7 +277,8 @@ function renderVlist(){
   filterV();vcount()}
 const filterV=()=>{const q=$('#vq').value.trim().toLowerCase();$$('#vlist .vr').forEach(r=>{r.hidden=!!q&&!r.dataset.n.includes(q)})};
 const vcount=()=>{const n=cols.filter(c=>c.show).length,off=cols.filter(c=>!c.show&&c.type!=='skip').length;$('#vcount').textContent=`已選 ${n} / ${cols.length}`;$('#setb').textContent=off?`顯示設定（${off} 個未選）`:'顯示設定'};
-const renderAnalysis=()=>{renderT1();renderCards()};
+const showErr=(where,e)=>{console.error(e);const m=`<p class=empty style="color:var(--hot)">${where}產生時發生錯誤：${esc(e&&e.message||e)}。請把這段訊息回報給開發者。</p>`;if(where==='總表')$('#t1').innerHTML=`<tbody><tr><td>${m}</td></tr></tbody>`;else{$('#cont').innerHTML=m;$('#cat').innerHTML=''}};
+const renderAnalysis=()=>{try{renderT1()}catch(e){showErr('總表',e)}try{renderCards()}catch(e){showErr('變項卡片',e)}};
 const status=t=>{$('#status').textContent=t};
 const pad=n=>String(n).padStart(2,'0');
 const clean=v=>{
