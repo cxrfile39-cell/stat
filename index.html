@@ -47,6 +47,21 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
 <header class="band top" id="top"><div class="wrap">
   <h1>Excel 欄位分析器</h1>
   <p class="warnbar" role="note"><b>⚠ 使用提醒</b>此網頁僅供教學與快速瀏覽資料表格使用；如需進行學術研究分析或發表，請使用專業統計軟體（如 R、SAS、SPSS、Stata）進行統計分析。</p>
+  <details class="offdl" id="offdl"><summary>⬇ 下載離線版（單一 HTML 檔）</summary>
+    <div class="offin">
+      <p>離線版是一個 HTML 檔，下載後用瀏覽器直接開啟即可使用，完全不連線到任何外部網站，適合在斷網或資安要求較高的電腦上使用。</p>
+      <div class="scroll"><table class="offtab"><thead><tr><th>項目</th><th>網頁版（本頁）</th><th>離線版 HTML</th></tr></thead><tbody>
+        <tr><td>需要網路</td><td>需要（載入讀寫 Excel 的元件與字型）</td><td>不需要，完全不連外部網站</td></tr>
+        <tr><td>可讀取的檔案</td><td>.xlsx、.xls、.csv</td><td>.xlsx、.csv（不支援舊版 .xls，請先另存為 .xlsx）</td></tr>
+        <tr><td>匯出 Excel</td><td>含各項統計表與圖表圖片</td><td>含各項統計表，<b>不含圖表圖片</b>（圖表請改匯出 HTML 報告）</td></tr>
+        <tr><td>匯出 HTML 報告</td><td>✓</td><td>✓（含圖表）</td></tr>
+        <tr><td>統計功能與教學頁</td><td>✓</td><td>✓ 完全相同</td></tr>
+        <tr><td>字型</td><td>網路字型</td><td>電腦內建字型，外觀略有差異</td></tr>
+        <tr><td>更新</td><td>自動使用最新版</td><td>下載當下的版本；有新功能時需重新下載</td></tr>
+      </tbody></table></div>
+      <p class="mute" style="font-size:14px">兩個版本都只在你的瀏覽器裡處理資料，不會上傳檔案。</p>
+      <button type="button" class="pri2" id="offbtn">下載離線版 HTML</button> <span id="offmsg" role="status"></span>
+    </div></details>
   <nav class="vtabs" aria-label="頁面"><a href="#top" id="tab-tool">分析工具</a><a href="#learn" id="tab-learn">統計分析教學</a></nav>
   <p class="lead tool">上傳 Excel 或 CSV，自動判斷每個欄位是<b>連續變項（continuous variable）</b>或<b>類別變項（categorical variable）</b>並分別分析。可以選一個類別變項當<b>分組</b>，各組並排比較，或只看某個<b>子群</b>；結果可匯出成 Excel 或 HTML 報告。檔案只在你的瀏覽器裡處理，不會上傳。</p>
   <div class="drop tool" id="drop">
@@ -296,6 +311,10 @@ table.mini{font-size:14px;background:transparent}table.mini th,table.mini td{pad
 <style>
 .warnbar{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:light-dark(#fff4d6,#3a2e0a);border:1.5px solid #e8a317;font-size:14.5px;line-height:1.6;max-width:90ch}
 .warnbar b{color:light-dark(#8a5a00,#ffcf66);margin-right:6px}
+.offdl{margin:10px 0 0;max-width:90ch}.offdl summary{cursor:pointer;font-weight:700;font-size:15px;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;background:var(--card);border:1.5px solid var(--line)}
+.offin{background:var(--card);border-radius:12px;padding:14px 16px;margin-top:8px;font-size:15px}.offin p{margin:0 0 10px}
+.offtab{font-size:14px}.offtab td:first-child{font-weight:600;white-space:nowrap}
+.pri2{background:var(--hot);color:#fff;border-color:var(--hot)}#offmsg{font-size:14px;font-weight:600}
 .vtabs{display:flex;gap:6px;margin:14px 0 4px;flex-wrap:wrap}
 .vtabs a{text-decoration:none;color:var(--ink);font-weight:600;padding:10px 18px;border-radius:99px;background:var(--card);min-height:44px;display:inline-flex;align-items:center}
 .vtabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
@@ -1297,21 +1316,7 @@ async function save(filename,data){
   try{await DL.save({filename,data});emsg('已下載：'+filename)}
   catch(e){emsg(e&&e.code==='declined'?'已取消下載。':e&&e.code==='rate_limited'?'請稍等一下再試。':'無法下載：'+(e&&(e.message||e.code)||e))}
 }
-async function exportXlsxPlain(){
-  if(!window.XLSX){emsg('Excel 元件尚未載入。');return}
-  const W=XLSX.utils.book_new(),add=(aoa,n)=>XLSX.utils.book_append_sheet(W,XLSX.utils.aoa_to_sheet(aoa),n);
-  add([['使用提醒','此網頁僅供教學與快速瀏覽資料表格使用；如需進行學術研究分析或發表，請使用專業統計軟體（如 R、SAS、SPSS、Stata）進行統計分析。'],['資料來源',src],['分析範圍',scopeText()],['總表分組欄',t1g==='__g'?group:t1g||'不分組'],['匯出時間',new Date().toLocaleString('zh-TW')],[],
-    ['方法','連續變項：平均 ± SD；偏態 |skew| > 1 者以中位數 [IQR] 描述並用 Kruskal–Wallis 檢定；常態者兩組用 Welch t 檢定、三組以上用 ANOVA。'],
-    ['','類別變項：n (%)，百分比以有效值為分母；組間比較用卡方檢定。'],['','只包含「顯示設定」中勾選的變數與統計項目；完整欄位清單見「欄位概覽」。'],['','「原始資料」工作表為目前範圍內的資料列，只含勾選的變數（另加分組變項）；空白代表缺失。'],['','由 Excel 欄位分析器在瀏覽器中計算。製作者：JH CHIU｜Made with Claude Opus 5.5'],[],['參考資料',''],...$$('#learn-refs li').map((li,i)=>[`[${i+1}]`,li.textContent.trim()])],'說明');
-  add([['欄位','採用類型','自動判定','是否分析','有效 n','缺失','相異值','備註'],...cols.map(c=>[c.name,TL[c.type],TL[c.auto],c.show&&c.type!=='skip'?'是':'否',c.nValid,c.nMiss,c.uniq,c.type==='skip'?(c.why||'手動排除'):''])],'欄位概覽');
-  {const g=gcol(),g2=t1g&&t1g!=='__g'?cols.find(c=>c.name===t1g):null,rc=cols.filter(c=>(c.show&&c.type!=='skip')||isG(c)||c===g2);
-    add([rc.map(c=>c.name),...act().map(i=>rc.map(c=>c.raw[i]??''))],'原始資料')}
-  if(SH.sec.t1)add([...t1AOA(),[],[$('#t1note').dataset.plain||$('#t1note').textContent]],'描述統計總表');
-  const cmp=isCmp(),CK=[0,0,'n','miss','mean','sd','med','iqr','iqr','range','range','sk','out','sw','P','P'],keep=CK.map(k=>!k||(k==='P'?cmp:!!SH.st[k])),kf=r=>r.filter((_,i)=>keep[i]);
-  if(SH.sec.cont)add([kf(['變項',cmp?'組別':'範圍','有效 n','缺失','平均','標準差','中位數','Q1','Q3','最小','最大','偏態','離群值','Shapiro-Wilk p','p 值','檢定']),...EX.cont.map(kf)],'連續變項');
-  if(SH.sec.cat)add([EX.catHead,...EX.cat],'類別變項');
-  await save(baseName()+'_分析結果.xlsx',new Uint8Array(XLSX.write(W,{bookType:'xlsx',type:'array'})));
-}
+async function exportXlsxPlain(){return exportXlsx(true)}
 /* chart images for Excel */
 const XCSS=`.bar{fill:#06222e;opacity:.85}.wh{stroke:#3f5c68;stroke-width:1.5}.bx{fill:#eef8fb;stroke:#06222e;stroke-width:1.5}.md{stroke:#ff2e7e;stroke-width:3}.mn{fill:#ff2e7e}.ol{fill:none;stroke:#3f5c68}.ax{stroke:#b9dbe6}text{font:12px "PingFang TC","Microsoft JhengHei","Noto Sans TC",Inter,sans-serif;fill:#3f5c68}.tt{font-size:15px;font-weight:700;fill:#06222e}.st{font-size:12.5px;fill:#06222e}.fn{font-size:11.5px;fill:#5b7682}.vl{fill:#06222e;font-weight:600}.gd{stroke:#dbe9ee;stroke-dasharray:2 3}.ink{stroke:#06222e}.inkf{fill:#06222e}.lbl{fill:#06222e;font-weight:600}`;
 const wrapLines=(t,max=50)=>{const out=[];let cur='',w=0;for(const ch of t){const cw=ch.charCodeAt(0)>255?1:.55;if(w+cw>max){out.push(cur);cur='';w=0}cur+=ch;w+=cw}if(cur)out.push(cur);return out};
@@ -1339,17 +1344,17 @@ async function chartPngs(){const W=640,out={cont:[],cat:[]},off=document.createE
   finally{off.remove()}return out}
 let EJP=null;
 const loadEJ=()=>EJP||(EJP=new Promise((res,rej)=>{if(window.ExcelJS)return res(window.ExcelJS);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';sc.onload=()=>window.ExcelJS?res(window.ExcelJS):rej(new Error('ExcelJS 無法使用'));sc.onerror=()=>{EJP=null;rej(new Error('ExcelJS 載入失敗'))};document.head.appendChild(sc)}));
-async function exportXlsx(){
+async function exportXlsx(liteOnly){
   const btn=$('#xx');btn.disabled=true;emsg('正在產生圖表與活頁簿…');
   try{
-    let EJ;try{EJ=await loadEJ()}catch(e){emsg('圖表元件載入失敗，改匯出不含圖的版本。');await exportXlsxPlain();return}
-    const wb=new EJ.Workbook();wb.created=new Date();
-    const add=(name,aoa,maxW=40)=>{const ws=wb.addWorksheet(name);for(const r of aoa)ws.addRow(r.map(v=>v===''||v==null?null:v));ws.getRow(1).font={bold:true};
+    let EJ=null;if(!liteOnly&&!window.OFFLINE){try{EJ=await loadEJ()}catch(e){emsg('圖表元件載入失敗，改匯出不含圖的版本。')}}
+    const lite=!EJ,LS=[],wb=lite?null:new EJ.Workbook();if(wb)wb.created=new Date();
+    const add=(name,aoa,maxW=40)=>{if(lite){LS.push({name,aoa,maxW});return [{},aoa.reduce((a,r)=>Math.max(a,r.length),0)]}const ws=wb.addWorksheet(name);for(const r of aoa)ws.addRow(r.map(v=>v===''||v==null?null:v));ws.getRow(1).font={bold:true};
       const n=aoa.reduce((a,r)=>Math.max(a,r.length),0);
       for(let i=1;i<=n;i++){let w=6;for(const r of aoa.slice(0,300)){const v=String(r[i-1]??'');w=Math.max(w,[...v].reduce((a,ch)=>a+(ch.charCodeAt(0)>255?2:1.1),0))}ws.getColumn(i).width=Math.min(maxW,w+2)}
       return [ws,n]};
-    const place=(ws,col,imgs)=>{let row=0;for(const m of imgs){const id=wb.addImage({base64:m.url,extension:'png'});ws.addImage(id,{tl:{col,row},ext:{width:m.w,height:m.h}});row+=Math.ceil(m.h/20)+1}};
-    const P=await chartPngs();
+    const place=(ws,col,imgs)=>{if(lite)return;let row=0;for(const m of imgs){const id=wb.addImage({base64:m.url,extension:'png'});ws.addImage(id,{tl:{col,row},ext:{width:m.w,height:m.h}});row+=Math.ceil(m.h/20)+1}};
+    const P=lite?{cont:[],cat:[],adv:[]}:await chartPngs();
     add('說明',[['使用提醒','此網頁僅供教學與快速瀏覽資料表格使用；如需進行學術研究分析或發表，請使用專業統計軟體（如 R、SAS、SPSS、Stata）進行統計分析。'],['資料來源',src],['分析範圍',scopeText()],['總表分組欄',t1g==='__g'?group:t1g||'不分組'],['匯出時間',new Date().toLocaleString('zh-TW')],[],
       ['方法','連續變項：平均 ± SD；偏態 |skew| > 1 者以中位數 [IQR] 描述並用 Kruskal–Wallis 檢定；常態者兩組用 Welch t 檢定、三組以上用 ANOVA。'],
       ['','類別變項：n (%)，百分比以有效值為分母；組間比較用卡方檢定。'],['','只包含「顯示設定」中勾選的變數與統計項目；完整欄位清單見「欄位概覽」。'],
@@ -1363,7 +1368,8 @@ async function exportXlsx(){
     if(SH.sec.cat){const [ws,n]=add('類別變項',[EX.catHead,...EX.cat]);place(ws,n+1,P.cat)}
     if(SH.sec.ai&&EX.ai&&EX.ai.length)add('方法建議',[['分析','方法','判定','原因','結果'],...EX.ai]);
     if(SH.sec.cont&&EX.ph.length)add('事後比較',[['變項','方法','比較','差異','p（校正後）'],...EX.ph]);
-    if(SH.sec.adv&&P.adv.length){const ws=wb.addWorksheet('進階圖表');ws.getColumn(1).width=4;place(ws,1,P.adv)}
+    if(!lite&&SH.sec.adv&&P.adv.length){const ws=wb.addWorksheet('進階圖表');ws.getColumn(1).width=4;place(ws,1,P.adv)}
+    if(lite){await save(baseName()+'_分析結果.xlsx',LITE.writeXlsx(LS));if(window.OFFLINE)emsg('已下載（離線版的 Excel 不含圖表，圖表請匯出 HTML 報告）');return}
     const buf=await wb.xlsx.writeBuffer();
     await save(baseName()+'_分析結果.xlsx',new Uint8Array(buf));
   }catch(e){emsg('匯出失敗：'+(e&&e.message||e))}
@@ -1381,6 +1387,57 @@ async function exportHtml(){
 (async()=>{try{DL=typeof claude!=='undefined'&&claude.use?await claude.use('downloads'):null}catch{DL=null}
 })();
 
+/* ---------- built-in xlsx/csv reader & xlsx writer (no external libraries) ---------- */
+const LITE={};
+LITE.unzip=async buf=>{const u=new Uint8Array(buf),dv=new DataView(buf);let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('不是有效的 .xlsx 檔');const cnt=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={},td=new TextDecoder();
+  for(let k=0;k<cnt;k++){const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true),name=td.decode(u.subarray(p+46,p+46+nl));p+=46+nl+el+cl;
+    const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),raw=u.subarray(ds,ds+csz);
+    out[name]={meth,raw}}
+  return {files:out,async text(n){const f=out[n];if(!f)return null;if(f.meth===0)return td.decode(f.raw);const s=new Blob([f.raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(s).text()}}};
+LITE.xml=t=>new DOMParser().parseFromString(t,'application/xml');
+LITE.col=ref=>{let n=0;for(const ch of ref){const c=ch.charCodeAt(0);if(c<65||c>90)break;n=n*26+c-64}return n-1};
+LITE.readXlsx=async buf=>{const z=await LITE.unzip(buf),X=LITE.xml,tx=el=>[...el.getElementsByTagName('t')].map(t=>t.textContent).join('');
+  const ss=(await z.text('xl/sharedStrings.xml')),SS=ss?[...X(ss).getElementsByTagName('si')].map(tx):[];
+  const st=await z.text('xl/styles.xml'),DATEID=new Set([14,15,16,17,18,19,20,21,22,27,30,36,45,46,47,50,57]),dateX=[];
+  if(st){const d=X(st),cf={};for(const n of d.getElementsByTagName('numFmt'))cf[n.getAttribute('numFmtId')]=n.getAttribute('formatCode')||'';
+    const xfs=d.getElementsByTagName('cellXfs')[0];if(xfs)for(const x of xfs.getElementsByTagName('xf')){const id=+x.getAttribute('numFmtId')||0,code=(cf[id]||'').replace(/"[^"]*"|\[[^\]]*\]/g,'');dateX.push(DATEID.has(id)||(id>=164&&/[dy]/i.test(code)&&!/^[#0.,%]+$/.test(code)))}}
+  const wb=X(await z.text('xl/workbook.xml')),rel=X(await z.text('xl/_rels/workbook.xml.rels')||'<x/>'),rm={};for(const r of rel.getElementsByTagName('Relationship'))rm[r.getAttribute('Id')]=r.getAttribute('Target');
+  const res={SheetNames:[],Sheets:{}};
+  for(const sh of wb.getElementsByTagName('sheet')){const name=sh.getAttribute('name'),rid=sh.getAttribute('r:id')||sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');let tg=rm[rid]||'';tg=tg.replace(/^\/?xl\//,'').replace(/^\//,'');
+    const t=await z.text('xl/'+tg);if(!t)continue;const d=X(t),rows=[];
+    for(const r of d.getElementsByTagName('row')){const ri=(+r.getAttribute('r')||rows.length+1)-1,row=rows[ri]=rows[ri]||[];let ci=0;
+      for(const c of r.getElementsByTagName('c')){const ref=c.getAttribute('r');if(ref)ci=LITE.col(ref);const ty=c.getAttribute('t'),s=+c.getAttribute('s')||0,v=c.getElementsByTagName('v')[0],vt=v?v.textContent:null;let val=null;
+        if(ty==='s')val=vt!=null?SS[+vt]:null;else if(ty==='inlineStr'){const is=c.getElementsByTagName('is')[0];val=is?tx(is):null}else if(ty==='str')val=vt;else if(ty==='b')val=vt==='1';else if(ty==='e')val=null;
+        else if(vt!=null&&vt!==''){const n=+vt;val=dateX[s]&&Number.isFinite(n)?new Date(1899,11,30+Math.floor(n),0,0,Math.round((n%1)*86400)):n}
+        row[ci]=val;ci++}}
+    for(let i=0;i<rows.length;i++)if(!rows[i])rows[i]=[];res.SheetNames.push(name);res.Sheets[name]=rows}
+  return res};
+LITE.readCsv=text=>{text=text.replace(/^﻿/,'');const first=text.split(/\r?\n/,1)[0]||'',delim=[',','\t',';'].map(d=>[d,first.split(d).length]).sort((a,b)=>b[1]-a[1])[0][0];
+  const rows=[];let row=[],f='',q=false;for(let i=0;i<text.length;i++){const ch=text[i];if(q){if(ch==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
+    else if(ch==='"')q=true;else if(ch===delim){row.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=ch}
+  if(f!==''||row.length){row.push(f);rows.push(row)}return {SheetNames:['CSV'],Sheets:{CSV:rows.map(r=>r.map(v=>v===''?null:v))}}};
+LITE.crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+LITE.crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=LITE.crcT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+LITE.zip=files=>{const te=new TextEncoder(),parts=[],cen=[];let off=0;
+  for(const [name,data] of files){const nb=te.encode(name),d=typeof data==='string'?te.encode(data):data,crc=LITE.crc(d),h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nb.length,true);
+    parts.push(new Uint8Array(h.buffer),nb,d);const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);
+    cen.push(new Uint8Array(c.buffer),nb);off+=30+nb.length+d.length}
+  const cs=cen.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  const all=[...parts,...cen,new Uint8Array(e.buffer)],out=new Uint8Array(all.reduce((a,b)=>a+b.length,0));let p=0;for(const a of all){out.set(a,p);p+=a.length}return out};
+LITE.writeXlsx=sheets=>{const ex=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,''),cn=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+  const used=new Set,names=sheets.map(s=>{let n=String(s.name).replace(/[\\\/?*\[\]:]/g,'_').slice(0,31)||'Sheet';let b=n,k=2;while(used.has(n))n=(b.slice(0,28)+'_'+k++);used.add(n);return n});
+  const F=[['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${names.map((n,i)=>`<sheet name="${ex(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf fontId="0"/><xf fontId="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>']];
+  sheets.forEach((sh,i)=>{const aoa=sh.aoa,nc=aoa.reduce((a,r)=>Math.max(a,r.length),0),wd=[];for(let j=0;j<nc;j++){let w=6;for(const r of aoa.slice(0,300)){const v=r[j]==null?'':String(r[j]);w=Math.max(w,[...v].reduce((a,ch)=>a+(ch.charCodeAt(0)>255?2:1.1),0))}wd.push(Math.min(sh.maxW||40,w+2))}
+    const rows=aoa.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>{if(v==null||v==='')return '';const ref=cn(ci)+(ri+1),s=ri===0?' s="1"':'';return typeof v==='number'&&Number.isFinite(v)?`<c r="${ref}"${s}><v>${v}</v></c>`:typeof v==='boolean'?`<c r="${ref}" t="b"${s}><v>${v?1:0}</v></c>`:`<c r="${ref}" t="inlineStr"${s}><is><t xml:space="preserve">${ex(v)}</t></is></c>`}).join('')}</row>`).join('');
+    F.push([`xl/worksheets/sheet${i+1}.xml`,`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${nc?`<cols>${wd.map((w,j)=>`<col min="${j+1}" max="${j+1}" width="${w.toFixed(1)}" customWidth="1"/>`).join('')}</cols>`:''}<sheetData>${rows}</sheetData></worksheet>`])});
+  return LITE.zip(F)};
+
 /* ---------- input ---------- */
 function sample(){let s=20261204;const r=()=>(s=s*16807%2147483647)/2147483647,z=()=>Math.sqrt(-2*Math.log(r()))*Math.cos(2*Math.PI*r());
   const rows=[['病歷號','組別','性別','年齡','BMI','收縮壓','吸菸','糖尿病','住院天數','滿意度']];
@@ -1390,14 +1447,14 @@ function sample(){let s=20261204;const r=()=>(s=s*16807%2147483647)/2147483647,z
   wb=null;fname='';$('#sheetBox').style.display='none';loadRows(rows,'範例資料（虛構的 180 位病人，僅供示範）');status('');
 }
 async function handleFile(f){
-  if(!f)return;if(!window.XLSX){status('讀取元件還在載入，請稍候幾秒再試一次。');return}
-  status(`讀取中：${f.name}…`);
-  try{wb=/\.(csv|tsv|txt)$/i.test(f.name)?XLSX.read(await f.text(),{type:'string',cellDates:true}):XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});
+  if(!f)return;status(`讀取中：${f.name}…`);const isCsv=/\.(csv|tsv|txt)$/i.test(f.name);
+  try{if(window.XLSX&&!window.OFFLINE){wb=isCsv?XLSX.read(await f.text(),{type:'string',cellDates:true}):XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true})}
+    else{if(/\.xls$/i.test(f.name))throw new Error('離線版不支援舊版 .xls，請在 Excel 另存為 .xlsx 或 .csv 後再上傳');wb=isCsv?LITE.readCsv(await f.text()):await LITE.readXlsx(await f.arrayBuffer());wb.lite=true}
     fname=f.name;$('#sheet').innerHTML=wb.SheetNames.map(n=>`<option>${esc(n)}</option>`).join('');
     $('#sheetBox').style.display=wb.SheetNames.length>1?'inline-flex':'none';useSheet(wb.SheetNames[0]);if(cols.length)status(`已分析：${f.name}`);
   }catch(e){status('無法讀取這個檔案：'+(e&&e.message||e))}
 }
-function useSheet(n){const rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:null,raw:true});loadRows(rows,fname+(wb.SheetNames.length>1?` › ${n}`:''))}
+function useSheet(n){const rows=wb.lite?wb.Sheets[n]:XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:null,raw:true});loadRows(rows,fname+(wb.SheetNames.length>1?` › ${n}`:''))}
 
 const dz=$('#drop');
 dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('on')});
@@ -1439,6 +1496,8 @@ $('#adv').addEventListener('change',e=>{const t=e.target;if(t.dataset.adv){SH.ad
   else if(t.dataset.ap){AP[t.dataset.ap]=t.value;renderAdv();$(`#advcards select[data-ap="${t.dataset.ap}"]`)?.focus()}});
 $('#xx').addEventListener('click',exportXlsx);
 $('#xh').addEventListener('click',exportHtml);
+$('#offbtn')?.addEventListener('click',async()=>{const m=$('#offmsg');m.textContent='準備中…';try{const r=await fetch('offline.html',{cache:'no-store'});if(!r.ok)throw new Error(r.status);const t=await r.text();await save('Excel欄位分析器_離線版.html',t);m.textContent=''}
+  catch(e){m.innerHTML='這個環境無法直接下載，請到 <a href="https://github.com/cxrfile39-cell/stat/blob/main/offline.html">GitHub 下載 offline.html</a>（點右上角的下載按鈕）。'}});
 $('#copy').addEventListener('click',async()=>{const t=t1AOA().map(r=>r.join('\t')).join('\n');
   try{await navigator.clipboard.writeText(t);$('#flash').textContent='已複製，可直接貼到 Excel 或 Word。'}catch{$('#flash').textContent='瀏覽器不允許自動複製，請直接選取表格複製。'}
   setTimeout(()=>{$('#flash').textContent=''},3000)});

@@ -34,10 +34,19 @@
 
 ## 使用方式
 
-直接用瀏覽器開啟 `index.html` 即可。讀取 Excel 需要連網從 cdnjs 載入 [SheetJS](https://sheetjs.com/)；匯出含圖的 Excel 會再載入 [ExcelJS](https://github.com/exceljs/exceljs)。
+- **網頁版**：用瀏覽器開啟 `index.html`。讀取 Excel 時會從 cdnjs 載入 [SheetJS](https://sheetjs.com/)，匯出含圖的 Excel 時會載入 [ExcelJS](https://github.com/exceljs/exceljs)；若載入失敗會自動改用內建的讀寫器。
+- **離線版**：下載 `offline.html`，用瀏覽器直接開啟，完全不連線到任何外部網站。
 
-> 在一般網頁（例如 GitHub Pages）開啟時，匯出會以瀏覽器下載的方式存檔；在 Claude artifact 中則使用平台的下載確認。
+| 項目 | 網頁版 | 離線版 |
+|---|---|---|
+| 需要網路 | 需要（元件與字型） | 不需要 |
+| 可讀取的檔案 | .xlsx、.xls、.csv | .xlsx、.csv（不支援 .xls） |
+| 匯出 Excel | 含統計表與圖表圖片 | 含統計表，不含圖表圖片 |
+| 匯出 HTML 報告 | ✓ | ✓（含圖表） |
+| 統計功能與教學頁 | ✓ | ✓ 完全相同 |
+| 字型 | 網路字型 | 電腦內建字型 |
+| 更新 | 自動最新版 | 需重新下載 |
 
----
+離線版由 `tools/build_offline.py index.html offline.html` 從網頁版產生。兩個版本都只在瀏覽器中處理資料，不會上傳檔案。
 
-製作者：JH CHIU｜Made with Claude Opus 5.5
+> 在 Claude artifact 中開啟時，匯出使用平台的下載確認；在一般網頁或離線版中則直接以瀏覽器下載。
