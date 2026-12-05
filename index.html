@@ -45,6 +45,7 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
 @media(max-width:760px){.drop{grid-template-columns:minmax(0,1fr)}.drop .pic{order:-1;max-width:420px}}
 </style>
 <header class="band top" id="top"><div class="wrap">
+  <div class="nojs" id="nojs">⚠ <b>網頁程式目前沒有執行，所以無法上傳與分析。</b>常見原因是用手機的「檔案」App、檔案管理員或郵件附件預覽開啟了這個 HTML 檔，這些預覽不會執行網頁程式。請改用<b>電腦的瀏覽器</b>（Chrome、Edge、Safari、Firefox）開啟這個檔案；在手機上請使用網頁版：<a href="https://claude.ai/artifact/DSwK4QURkfWqPFdRHbQSXj">https://claude.ai/artifact/DSwK4QURkfWqPFdRHbQSXj</a></div>
   <h1>Excel 欄位分析器</h1>
   <p class="warnbar" role="note"><b>⚠ 使用提醒</b>此網頁僅供教學與快速瀏覽資料表格使用；如需進行學術研究分析或發表，請使用專業統計軟體（如 R、SAS、SPSS、Stata）進行統計分析。</p>
   <p class="updbar" id="updbar" role="status" hidden></p>
@@ -58,6 +59,7 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
         <tr><td>匯出 HTML 報告</td><td>✓</td><td>✓（含圖表）</td></tr>
         <tr><td>統計功能與教學頁</td><td>✓</td><td>✓ 完全相同</td></tr>
         <tr><td>字型</td><td>網路字型</td><td>電腦內建字型，外觀略有差異</td></tr>
+        <tr><td>手機使用</td><td>✓ 可以直接使用</td><td>不建議：手機打開下載的 HTML 檔通常是「預覽」模式，不會執行網頁程式，無法上傳分析</td></tr>
         <tr><td>更新</td><td>自動使用最新版</td><td>下載當下的版本；有新功能時需重新下載</td></tr>
       </tbody></table></div>
       <p class="mute" style="font-size:14px">兩個版本都只在你的瀏覽器裡處理資料，不會上傳檔案。</p>
@@ -314,6 +316,8 @@ table.mini{font-size:14px;background:transparent}table.mini th,table.mini td{pad
 </div></section>
 
 <style>
+.nojs{margin:0 0 12px;padding:12px 16px;border-radius:12px;background:#ffe3ec;color:#5a0020;border:2px solid #ff2e7e;font-size:15px;line-height:1.6}.nojs a{color:#5a0020;word-break:break-all}
+.mobtip{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:light-dark(#fff4d6,#3a2e0a);border:1.5px solid #e8a317;font-size:14.5px;max-width:90ch}
 .warnbar{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:light-dark(#fff4d6,#3a2e0a);border:1.5px solid #e8a317;font-size:14.5px;line-height:1.6;max-width:90ch}
 .warnbar b{color:light-dark(#8a5a00,#ffcf66);margin-right:6px}
 .offver{font-weight:400;color:var(--mute);margin-left:8px;font-size:13.5px}.newb{display:inline-block;background:var(--hot);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:1px 8px;margin-left:6px;vertical-align:middle}
@@ -636,7 +640,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
-const APPVER={"v": "202612050859", "date": "2026-12-05 08:59", "notes": [{"date": "2026-12-05 08:59", "text": "修正離線版在部分瀏覽器無法讀取 Excel 的問題：內建解壓縮功能、相容更多 .xlsx 格式，讀取失敗時顯示原因"}, {"date": "2026-12-05 08:55", "text": "分組變項可各自選擇類別：選 2 類以上用來分組比較，只選 1 類則作為篩選（例如依組別比較、只看女性）；修正網頁版匯出 Excel 沒有圖表的問題"}, {"date": "2026-12-05 08:49", "text": "新增版本時間顯示、更新提醒與「檢查更新」功能"}, {"date": "2026-12-05 08:45", "text": "首次推出離線版：內建 .xlsx／.csv 讀寫器，完全不連外部網站"}]};/*APPVER*/
+const APPVER={"v": "202612050901", "date": "2026-12-05 09:01", "notes": [{"date": "2026-12-05 09:01", "text": "手機開啟說明：網頁程式未執行時（如手機檔案預覽）會顯示原因與改用方式；手機上開啟離線版時建議改用網頁版"}, {"date": "2026-12-05 08:59", "text": "修正離線版在部分瀏覽器無法讀取 Excel 的問題：內建解壓縮功能、相容更多 .xlsx 格式，讀取失敗時顯示原因"}, {"date": "2026-12-05 08:55", "text": "分組變項可各自選擇類別：選 2 類以上用來分組比較，只選 1 類則作為篩選（例如依組別比較、只看女性）；修正網頁版匯出 Excel 沒有圖表的問題"}, {"date": "2026-12-05 08:49", "text": "新增版本時間顯示、更新提醒與「檢查更新」功能"}, {"date": "2026-12-05 08:45", "text": "首次推出離線版：內建 .xlsx／.csv 讀寫器，完全不連外部網站"}]};/*APPVER*/
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MISS=new Set(['','na','n/a','nan','null','none','.','-','—','missing','缺失','無資料','#n/a']);
@@ -1545,6 +1549,8 @@ async function checkUpdate(){const m=$('#chkmsg');m.textContent='檢查中…';t
   m.innerHTML=`<b>有新版本（更新於 ${esc(v.date)}）</b>，你目前的版本是 ${esc(APPVER.date)}。<a href="https://github.com/cxrfile39-cell/stat/blob/main/offline.html">到 GitHub 下載新版 offline.html</a>（點右上角的下載按鈕）。${newer.length?`<ul class="chlog">${newer.slice(0,6).map(n=>`<li><b>${esc(n.date)}</b>　${esc(n.text)}</li>`).join('')}</ul>`:''}`}
   catch(e){m.textContent='無法連線到 GitHub 檢查更新（可能目前沒有網路）。'}}
 $('#chkbtn')?.addEventListener('click',checkUpdate);
+{const nj=$('#nojs');if(nj)nj.remove();
+  if(window.OFFLINE&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){const t=document.createElement('p');t.className='mobtip';t.innerHTML='📱 偵測到你在手機上使用離線版。離線版是為電腦設計的；手機上建議改用網頁版：<a href="'+'https://claude.ai/artifact/DSwK4QURkfWqPFdRHbQSXj'+'">網頁版連結</a>。若要繼續使用，請確認是用瀏覽器（例如 Android 的 Chrome）開啟，而不是檔案預覽。';$('.warnbar').after(t)}}
 versionUI();
 $('#offbtn')?.addEventListener('click',async()=>{const m=$('#offmsg');m.textContent='準備中…';try{const r=await fetch('offline.html',{cache:'no-store'});if(!r.ok)throw new Error(r.status);const t=await r.text();await save('Excel欄位分析器_離線版.html',t);m.textContent='';try{localStorage.setItem(VKEY,JSON.stringify({v:APPVER.v,date:APPVER.date}))}catch{};$('#updbar')&&($('#updbar').hidden=true)}
   catch(e){m.innerHTML='這個環境無法直接下載，請到 <a href="https://github.com/cxrfile39-cell/stat/blob/main/offline.html">GitHub 下載 offline.html</a>（點右上角的下載按鈕）。'}});
