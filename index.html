@@ -172,6 +172,8 @@ td.ex{color:var(--mute);font-size:14px;max-width:280px;overflow:hidden;text-over
 select.ty{min-height:40px;font-weight:600}select.ty.cont{border-color:var(--bar)}select.ty.cat{border-color:var(--hot)}select.ty.skip{opacity:.6}
 .rule{font-size:14px;margin-top:12px;max-width:80ch}
 .scope{margin:8px 0 0;font-weight:600;color:var(--mute)}
+.refline{margin:6px 0 0;font-size:14px;color:var(--mute)}
+sup.rf a{color:var(--hot);text-decoration:none;font-weight:700;font-size:11.5px;padding:0 1px}sup.rf a:hover{text-decoration:underline}
 h2 .en{font:500 .6em Inter,sans-serif;color:var(--mute);margin-left:6px;white-space:nowrap}
 #coldet summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 16px;background:var(--card);border-radius:12px;list-style-position:inside}
 #coldet[open] summary{border-radius:12px 12px 0 0}
@@ -183,7 +185,7 @@ h2 .en{font:500 .6em Inter,sans-serif;color:var(--mute);margin-left:6px;white-sp
   <div class="figs" id="figs"></div>
   <details id="coldet"><summary id="colsum">欄位清單</summary>
   <div class="scroll" style="margin-top:12px"><table id="cols"></table></div>
-  <p class="rule mute">判斷規則：有效值中 ≥95% 為數字、且相異值 &gt;10 個（或超過有效筆數一半）→ 連續；數字但相異值少（如 0/1、1–5 量表）或文字 → 類別；幾乎每筆都不同的文字（如病歷號、姓名）→ 排除。要改判類型或挑選變數，請到上方「顯示設定」。此表永遠以全部資料計算。</p>
+  <p class="rule mute">判斷規則：有效值中 ≥95% 為數字、且相異值 &gt;10 個（或超過有效筆數一半）→ 連續；數字但相異值少（如 0/1、1–5 量表）或文字 → 類別；幾乎每筆都不同的文字（如病歷號、姓名）→ 排除。要改判類型或挑選變數，請到上方「顯示設定」。此表永遠以全部資料計算。參考：描述統計與常態性<sup class=rf><a href="#learn-ref-1">1</a>,<a href="#learn-ref-4">4</a></sup>。</p>
   </details>
 </div></section>
 
@@ -232,12 +234,12 @@ table.mini{font-size:14px;background:transparent}table.mini th,table.mini td{pad
 </style>
 <section class="band tool" id="contsec" style="padding-top:0"><div class="wrap">
   <h2>連續變項 <small class=en>Continuous variables</small></h2>
-  <p class="scope"></p><div class="lgd lg"></div>
+  <p class="scope"></p><p class="refline">方法依據：平均 ± SD／中位數 [IQR]<sup class=rf><a href="#learn-ref-1">1</a>,<a href="#learn-ref-2">2</a></sup>；偏態判斷<sup class=rf><a href="#learn-ref-3">3</a></sup>；盒鬚圖離群值<sup class=rf><a href="#learn-ref-17">17</a></sup>；Welch t 檢定<sup class=rf><a href="#learn-ref-6">6</a>,<a href="#learn-ref-15">15</a></sup>；Kruskal–Wallis 檢定<sup class=rf><a href="#learn-ref-7">7</a>,<a href="#learn-ref-16">16</a></sup>。點數字可看完整文獻。</p><div class="lgd lg"></div>
   <div class="cards" id="cont"></div>
 </div></section>
 <section class="band tool" id="catsec" style="padding-top:0"><div class="wrap">
   <h2>類別變項 <small class=en>Categorical variables</small></h2>
-  <p class="scope"></p><div class="lgd lg"></div>
+  <p class="scope"></p><p class="refline">方法依據：卡方檢定與 Fisher 精確檢定<sup class=rf><a href="#learn-ref-8">8</a></sup>；描述方式<sup class=rf><a href="#learn-ref-1">1</a></sup>。點數字可看完整文獻。</p><div class="lgd lg"></div>
   <div class="cards" id="cat"></div>
 </div></section>
 
@@ -255,7 +257,7 @@ table.mini{font-size:14px;background:transparent}table.mini th,table.mini td{pad
 <section class="band tool" id="adv" style="padding-top:0"><div class="wrap">
   <h2>進階圖表</h2>
   <p class="scope"></p>
-  <p class="mute" style="margin:6px 0 0;max-width:80ch">勾選想看的圖表種類，下方就會出現對應的圖。每種圖都會跟著目前的分組與範圍變化，也會一起匯出到 Excel 與 HTML 報告。</p>
+  <p class="mute" style="margin:6px 0 0;max-width:80ch">勾選想看的圖表種類，下方就會出現對應的圖。每種圖都會跟著目前的分組與範圍變化，也會一起匯出到 Excel 與 HTML 報告。各圖的說明後方附有參考文獻編號，點數字可看完整文獻。</p>
   <div class="advpick" id="advpick"></div>
   <div class="acards" id="advcards"></div>
 </div></section>
@@ -271,36 +273,57 @@ body:not([data-view=learn]) #learn{display:none}
 #learn h2{margin:18px 0 10px}
 #learn h3{font-size:18px;margin:18px 0 6px}
 #learn p,#learn li{font-size:16.5px;line-height:1.75;max-width:72ch}
-#learn p a,#learn li a{color:var(--hot)}#learn sup a{color:var(--hot);text-decoration:none;font-weight:700;font-size:12px}
+#learn sup a{color:var(--hot);text-decoration:none;font-weight:700;font-size:12px}
 #learn table{font-size:15px;margin:10px 0}#learn td,#learn th{vertical-align:top}
 .tipbox{background:var(--card);border-left:4px solid var(--hot);border-radius:10px;padding:12px 16px;margin:12px 0}
 .tipbox p{margin:0}
 .refs li{font-size:15px;margin:6px 0;overflow-wrap:anywhere}
 .refs a{color:var(--ink)}
-.flow td:first-child{font-weight:600;white-space:nowrap}
+.flow td:first-child{font-weight:600}
+#learn h3 .en{font:500 .78em Inter,sans-serif;color:var(--mute);margin-left:6px}
+@media(max-width:600px){
+  #learn .flow thead{display:none}
+  #learn .flow tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+  #learn .flow td{display:block;border:0;padding:3px 14px}
+  #learn .flow td::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--mute)}
+  #learn table{font-size:14.5px}
+  #learn p,#learn li{font-size:16px}
+}
+.demo{background:var(--card);border-radius:14px;padding:16px 18px;margin:16px 0;border:1.5px solid var(--line)}
+.dtag{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--hot);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.dctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:6px 0 10px;font-size:15px}.dctl select{min-height:40px}.dctl input[type=range]{width:min(260px,70vw);accent-color:var(--hot);vertical-align:middle}
+.dctl button{min-height:40px;font-size:15px}
+#learn p.dout{font-size:15px;margin:8px 0 0;line-height:1.6}
+.pbar{height:14px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:6px}.pbar i{display:block;height:100%;background:var(--hot);border-radius:99px;transition:width .2s}
+.credit{padding:28px max(5vw,16px) 40px;text-align:center;font-size:14px;color:var(--mute)}.credit b{color:var(--ink)}
 .chip2{display:inline-block;padding:1px 9px;border-radius:99px;background:var(--soft);font-size:13.5px;font-weight:600;white-space:nowrap}
 </style>
 <main class="band" id="learn" style="padding-top:8px"><div class="wrap">
-  <h2 id="learn-intro" style="margin-top:4px">統計分析教學</h2>
+  <h2 id="learn-intro" style="margin-top:4px">統計分析教學 <small class=en>Statistics guide</small></h2>
   <p>這一頁說明分析工具背後用到的統計觀念：怎麼判斷變項類型、怎麼描述資料、什麼情況用哪一種檢定、p 值與相關係數怎麼解讀，以及各種圖怎麼看。每段後面的上標數字對應頁尾的<a href="#learn-refs">參考資料</a>。</p>
 
   <section id="learn-flow">
-    <h2>一張表選對方法</h2>
+    <h2>一張表選對方法 <small class=en>Choosing a method</small></h2>
     <p>先決定變項類型，再看分幾組、資料分布是否接近常態。工具會依這張表自動選擇描述方式與檢定。</p>
     <div class="scroll"><table class="flow">
-      <thead><tr><th>情境</th><th>描述方式</th><th>建議檢定</th></tr></thead>
+      <thead><tr><th>情境 Situation</th><th>描述方式 Summary</th><th>建議檢定 Test</th></tr></thead>
       <tbody>
-        <tr><td>連續變項，2 組，接近常態</td><td>平均 ± 標準差</td><td>Welch t 檢定<sup><a href="#learn-ref-6">6</a>,<a href="#learn-ref-15">15</a></sup></td></tr>
-        <tr><td>連續變項，3 組以上，接近常態</td><td>平均 ± 標準差</td><td>單因子變異數分析（ANOVA）</td></tr>
-        <tr><td>連續變項，明顯偏態或離群值多</td><td>中位數 [IQR]</td><td>2 組：Mann-Whitney U；3 組以上：Kruskal-Wallis<sup><a href="#learn-ref-7">7</a>,<a href="#learn-ref-16">16</a></sup></td></tr>
-        <tr><td>類別變項，比較各組比例</td><td>n（%）</td><td>卡方檢定；期望值小於 5 的格子超過 20% 時改用 Fisher 精確檢定<sup><a href="#learn-ref-8">8</a></sup></td></tr>
-        <tr><td>兩個連續變項的關係</td><td>散佈圖</td><td>Pearson r（線性、近似常態）或 Spearman ρ（單調關係、偏態或序位資料）<sup><a href="#learn-ref-11">11</a></sup></td></tr>
+        <tr><td data-l="情境 Situation">連續變項，2 組，接近常態</td><td data-l="描述方式 Summary">平均 ± 標準差（mean ± SD）</td><td data-l="建議檢定 Test">Welch t 檢定（Welch's t-test）<sup><a href="#learn-ref-6">6</a>,<a href="#learn-ref-15">15</a></sup></td></tr>
+        <tr><td data-l="情境 Situation">連續變項，3 組以上，接近常態</td><td data-l="描述方式 Summary">平均 ± 標準差（mean ± SD）</td><td data-l="建議檢定 Test">單因子變異數分析（one-way ANOVA）</td></tr>
+        <tr><td data-l="情境 Situation">連續變項，明顯偏態或離群值多</td><td data-l="描述方式 Summary">中位數 [四分位距]（median [IQR]）</td><td data-l="建議檢定 Test">2 組：Mann-Whitney U 檢定（Mann-Whitney U test）；3 組以上：Kruskal-Wallis 檢定（Kruskal-Wallis H test）<sup><a href="#learn-ref-7">7</a>,<a href="#learn-ref-16">16</a></sup></td></tr>
+        <tr><td data-l="情境 Situation">類別變項，比較各組比例</td><td data-l="描述方式 Summary">個數（百分比）n (%)</td><td data-l="建議檢定 Test">卡方檢定（chi-square test）；期望值小於 5 的格子超過 20% 時改用 Fisher 精確檢定（Fisher's exact test）<sup><a href="#learn-ref-8">8</a></sup></td></tr>
+        <tr><td data-l="情境 Situation">兩個連續變項的關係</td><td data-l="描述方式 Summary">散佈圖（scatter plot）</td><td data-l="建議檢定 Test">Pearson 相關係數 r（Pearson correlation，線性、近似常態）或 Spearman 等級相關 ρ（Spearman rank correlation，單調關係、偏態或序位資料）<sup><a href="#learn-ref-11">11</a></sup></td></tr>
       </tbody></table></div>
-    <div class="tipbox"><p>本工具以「偏態絕對值大於 1」作為改用中位數與無母數檢定的經驗門檻。兩組時用的 Kruskal-Wallis 檢定，結果等同 Mann-Whitney U 檢定（常態近似）。</p></div>
+<div class="demo"><div class="dtag">互動練習 Try it</div><h3 style="margin-top:0">檢定選擇小幫手 <small class=en>Test chooser</small></h3>
+      <div class="dctl"><label>變項類型 <select id="wz-type"><option value="cont">連續 Continuous</option><option value="cat">類別 Categorical</option></select></label>
+      <label>比較什麼 <select id="wz-g"><option value="2">2 組</option><option value="3">3 組以上</option><option value="rel">兩個連續變項的關係</option></select></label>
+      <label>接近常態？ <select id="wz-n"><option value="yes">是（偏態不大）</option><option value="no">否（明顯偏態／離群值多）</option></select></label></div>
+      <p class="dout" id="wz-out"></p></div>
+    <div class="tipbox"><p>本工具以「偏態（skewness）絕對值大於 1」作為改用中位數與無母數檢定（nonparametric test）的經驗門檻。兩組時用的 Kruskal-Wallis 檢定，結果等同 Mann-Whitney U 檢定（常態近似）。</p></div>
   </section>
 
   <section id="learn-types">
-    <h2>變項類型</h2>
+    <h2>變項類型 <small class=en>Variable types</small></h2>
     <h3>連續變項 Continuous variable</h3>
     <p>可以測量、數值之間的差距有意義的資料，例如年齡、血壓、BMI、住院天數。可以計算平均、標準差，也可以畫直方圖。</p>
     <h3>類別變項 Categorical variable</h3>
@@ -313,99 +336,110 @@ body:not([data-view=learn]) #learn{display:none}
   </section>
 
   <section id="learn-desc">
-    <h2>描述統計</h2>
-    <h3>平均 ± 標準差，還是中位數 [IQR]？</h3>
-    <p>資料接近常態、左右對稱時，平均與標準差（SD）能完整描述中心與離散程度。資料明顯偏斜或有極端值時，平均會被拉走，改用中位數與四分位距（IQR，第 25 到第 75 百分位）比較能代表大多數人的狀況<sup><a href="#learn-ref-1">1</a></sup>。</p>
-    <h3>標準差（SD）與標準誤（SE）不一樣</h3>
-    <p>SD 描述個體之間的差異有多大；SE 等於 SD 除以樣本數的平方根，描述「平均值」這個估計有多精確。描述資料本身應該用 SD，不要用 SE 讓資料看起來比較集中<sup><a href="#learn-ref-2">2</a></sup>。</p>
-    <h3>離群值</h3>
-    <p>盒鬚圖沿用 Tukey 的定義：低於 Q1 − 1.5×IQR 或高於 Q3 + 1.5×IQR 的值標成離群值<sup><a href="#learn-ref-17">17</a></sup>。離群值不一定是錯誤，先回頭確認是否為輸入錯誤，再決定是否保留。</p>
-    <h3>缺失值</h3>
+    <h2>描述統計 <small class=en>Descriptive statistics</small></h2>
+    <h3>平均 ± 標準差，還是中位數 [IQR]？<small class=en>Mean ± SD vs. median [IQR]</small></h3>
+    <p>資料接近常態分布（normal distribution）、左右對稱時，平均（mean）與標準差（standard deviation, SD）能完整描述中心與離散程度。資料明顯偏斜或有極端值時，平均會被拉走，改用中位數（median）與四分位距（interquartile range, IQR，第 25 到第 75 百分位）比較能代表大多數人的狀況<sup><a href="#learn-ref-1">1</a></sup>。</p>
+<div class="demo"><div class="dtag">互動練習 Try it</div><h3 style="margin-top:0">偏態如何影響平均與中位數</h3>
+      <div class="dctl"><label>偏態程度 <input type="range" id="dm-skew" min="0" max="3" step="0.1" value="0.3"></label></div><div class="fig" style="height:220px;min-height:0"><svg id="dm-skew-svg" role="img"></svg></div><p class="dout" id="dm-skew-out"></p></div>
+    <h3>標準差（SD）與標準誤（SE）不一樣 <small class=en>Standard deviation vs. standard error</small></h3>
+    <p>SD 描述個體之間的差異有多大；標準誤（standard error, SE）等於 SD 除以樣本數的平方根，描述「平均值」這個估計有多精確。描述資料本身應該用 SD，不要用 SE 讓資料看起來比較集中<sup><a href="#learn-ref-2">2</a></sup>。</p>
+    <h3>離群值 <small class=en>Outliers</small></h3>
+    <p>盒鬚圖（box plot）沿用 Tukey 的定義：低於 Q1 − 1.5×IQR 或高於 Q3 + 1.5×IQR 的值標成離群值<sup><a href="#learn-ref-17">17</a></sup>。離群值不一定是錯誤，先回頭確認是否為輸入錯誤，再決定是否保留。</p>
+    <h3>缺失值 <small class=en>Missing data</small></h3>
     <p>每個變項都應報告缺失筆數。工具在計算時會略過缺失值，所以不同變項的有效 n 可能不同；缺失比例很高時，結果可能有偏誤<sup><a href="#learn-ref-13">13</a></sup>。</p>
   </section>
 
   <section id="learn-normal">
-    <h2>檢查常態性</h2>
+    <h2>檢查常態性 <small class=en>Checking normality</small></h2>
     <p>t 檢定與 ANOVA 假設資料（或殘差）接近常態。檢查方法分成看圖與看數字兩類，各有優缺點，最好一起使用<sup><a href="#learn-ref-1">1</a>,<a href="#learn-ref-4">4</a></sup>。</p>
     <ul>
-      <li><b>直方圖</b>：看形狀是否大致對稱、單峰。</li>
-      <li><b>Q-Q 圖</b>：把排序後的資料對應到常態分布的理論分位數；點大致落在直線上代表接近常態，偏離直線代表偏離常態<sup><a href="#learn-ref-5">5</a></sup>。</li>
-      <li><b>偏態與峰度</b>：常態分布的偏態為 0、超額峰度為 0（工具顯示的是超額峰度）。Kim 建議依樣本數採用不同標準：樣本數大於 300 時，偏態絕對值大於 2 或峰度大於 7 可視為明顯偏離常態<sup><a href="#learn-ref-3">3</a></sup>。</li>
-      <li><b>正式檢定</b>（如 Shapiro-Wilk，本工具未提供）：樣本小時檢定力不足，樣本大時又容易對很小的偏離也判定顯著，因此不能只看檢定結果<sup><a href="#learn-ref-4">4</a></sup>。</li>
+      <li><b>直方圖（histogram）</b>：看形狀是否大致對稱、單峰。</li>
+      <li><b>Q-Q 圖（quantile-quantile plot）</b>：把排序後的資料對應到常態分布的理論分位數；點大致落在直線上代表接近常態，偏離直線代表偏離常態<sup><a href="#learn-ref-5">5</a></sup>。</li>
+      <li><b>偏態與峰度（skewness &amp; kurtosis）</b>：常態分布的偏態為 0、超額峰度（excess kurtosis）為 0（工具顯示的是超額峰度）。Kim 建議依樣本數採用不同標準：樣本數大於 300 時，偏態絕對值大於 2 或峰度大於 7 可視為明顯偏離常態<sup><a href="#learn-ref-3">3</a></sup>。</li>
+      <li><b>正式常態檢定（normality test）</b>（如 Shapiro-Wilk 檢定，本工具未提供）：樣本小時檢定力（statistical power）不足，樣本大時又容易對很小的偏離也判定顯著，因此不能只看檢定結果<sup><a href="#learn-ref-4">4</a></sup>。</li>
     </ul>
-    <div class="tipbox"><p>樣本夠大（每組約 30–40 筆以上）時，輕度偏離常態通常不會造成大問題<sup><a href="#learn-ref-4">4</a></sup>；但明顯偏態或極端值仍會影響平均與 t 檢定，此時改用中位數與無母數檢定較穩健。</p></div>
+<div class="demo"><div class="dtag">互動練習 Try it</div><h3 style="margin-top:0">看 Q-Q 圖認形狀</h3>
+      <div class="dctl"><label>資料分布 <select id="dm-qq"><option value="norm">常態 normal</option><option value="right">右偏 right-skewed</option><option value="heavy">厚尾 heavy-tailed</option><option value="unif">均勻 uniform</option></select></label></div><div class="fig" style="height:300px;min-height:0"><svg id="dm-qq-svg" role="img"></svg></div><p class="dout" id="dm-qq-out"></p></div>
+    <div class="tipbox"><p>樣本夠大（每組約 30–40 筆以上）時，輕度偏離常態通常不會造成大問題（中央極限定理，central limit theorem）<sup><a href="#learn-ref-4">4</a></sup>；但明顯偏態或極端值仍會影響平均與 t 檢定，此時改用中位數與無母數檢定較穩健。</p></div>
   </section>
 
   <section id="learn-tests">
-    <h2>組間比較的檢定</h2>
-    <h3>Welch t 檢定（兩組）</h3>
-    <p>傳統的 Student t 檢定假設兩組變異數相等，這個假設常常不成立。Welch t 檢定不需要這個假設，在變異數不等時更能控制第一型錯誤，在變異數相等時損失也很小，因此建議作為預設選擇<sup><a href="#learn-ref-6">6</a>,<a href="#learn-ref-15">15</a></sup>。</p>
-    <h3>單因子 ANOVA（三組以上）</h3>
-    <p>檢定「各組平均是否全部相等」。結果顯著只代表至少有一組不同，要知道是哪兩組不同，需要再做事後比較（例如 Tukey HSD 或 Games-Howell，本工具未提供）。</p>
-    <h3>Mann-Whitney U 與 Kruskal-Wallis（無母數）</h3>
-    <p>以排序（rank）取代原始數值，不受極端值影響，適合偏態資料<sup><a href="#learn-ref-16">16</a></sup>。要注意：Mann-Whitney 不只是比較中位數，兩組分布的離散程度或形狀不同時，即使中位數相同也可能顯著<sup><a href="#learn-ref-7">7</a></sup>。</p>
-    <h3>卡方檢定與 Fisher 精確檢定（類別）</h3>
-    <p>比較各組的類別比例是否相同。卡方檢定依賴大樣本近似；當期望次數小於 5 的格子超過 20% 時，近似不準確，應改用 Fisher 精確檢定<sup><a href="#learn-ref-8">8</a></sup>。工具遇到這種情況會在 p 值旁註記提醒，但不會自動計算 Fisher 檢定。</p>
+    <h2>組間比較的檢定 <small class=en>Group comparison tests</small></h2>
+    <h3>Welch t 檢定（兩組）<small class=en>Welch's t-test</small></h3>
+    <p>傳統的 Student t 檢定（Student's t-test）假設兩組變異數相等（equal variances），這個假設常常不成立。Welch t 檢定不需要這個假設，在變異數不等時更能控制第一型錯誤（type I error），在變異數相等時損失也很小，因此建議作為預設選擇<sup><a href="#learn-ref-6">6</a>,<a href="#learn-ref-15">15</a></sup>。</p>
+    <h3>單因子變異數分析（三組以上）<small class=en>One-way ANOVA</small></h3>
+    <p>檢定「各組平均是否全部相等」。結果顯著只代表至少有一組不同，要知道是哪兩組不同，需要再做事後比較（post hoc test，例如 Tukey HSD 或 Games-Howell，本工具未提供）。</p>
+    <h3>Mann-Whitney U 與 Kruskal-Wallis（無母數）<small class=en>Nonparametric tests</small></h3>
+    <p>以等級（rank）取代原始數值，不受極端值影響，適合偏態資料<sup><a href="#learn-ref-16">16</a></sup>。要注意：Mann-Whitney 不只是比較中位數，兩組分布的離散程度或形狀不同時，即使中位數相同也可能顯著<sup><a href="#learn-ref-7">7</a></sup>。</p>
+    <h3>卡方檢定與 Fisher 精確檢定（類別）<small class=en>Chi-square test &amp; Fisher's exact test</small></h3>
+    <p>比較各組的類別比例是否相同。卡方檢定依賴大樣本近似；當期望次數（expected count）小於 5 的格子超過 20% 時，近似不準確，應改用 Fisher 精確檢定<sup><a href="#learn-ref-8">8</a></sup>。工具遇到這種情況會在 p 值旁註記提醒，但不會自動計算 Fisher 檢定。</p>
   </section>
 
   <section id="learn-p">
-    <h2>p 值怎麼解讀</h2>
+    <h2>p 值怎麼解讀 <small class=en>Interpreting p-values</small></h2>
     <p>美國統計學會（ASA）對 p 值提出六項原則，重點包括<sup><a href="#learn-ref-9">9</a></sup>：</p>
     <ul>
-      <li>p 值不是「虛無假設為真的機率」，也不是「結果出於偶然的機率」。</li>
+      <li>p 值（p-value）不是「虛無假設（null hypothesis）為真的機率」，也不是「結果出於偶然的機率」。</li>
       <li>科學結論不應只依 p 值是否小於某個門檻（如 0.05）來決定。</li>
       <li>p 值不代表效果大小或重要性；樣本很大時，微小的差異也會顯著。</li>
       <li>需要完整報告分析過程，不能只挑顯著的結果。</li>
     </ul>
-    <p>因此除了 p 值，也要報告效果大小（例如兩組平均差、比例差）與信賴區間，並以研究脈絡判斷意義<sup><a href="#learn-ref-10">10</a></sup>。</p>
-    <div class="tipbox"><p><b>多重比較</b>：總表一次比較很多變項，即使各組其實沒有差異，平均每 20 個檢定也會有約 1 個 p &lt; 0.05。檢定數量多時，解讀要保守，或用 Bonferroni 等方法校正。</p></div>
+    <p>因此除了 p 值，也要報告效果大小（effect size，例如兩組平均差、比例差）與信賴區間（confidence interval, CI），並以研究脈絡判斷意義<sup><a href="#learn-ref-10">10</a></sup>。</p>
+<div class="demo"><div class="dtag">互動練習 Try it</div><h3 style="margin-top:0">多重比較的偽陽性</h3>
+      <div class="dctl"><label>檢定個數 k = <b id="dm-k-v"></b> <input type="range" id="dm-k" min="1" max="50" step="1" value="10"></label><button type="button" id="dm-sim">模擬 1000 次研究</button></div>
+      <div class="pbar"><i id="dm-multi-bar"></i></div><p class="dout" id="dm-multi-out"></p><p class="dout mute" id="dm-sim-out"></p></div>
+    <div class="tipbox"><p><b>多重比較（multiple comparisons）</b>：總表一次比較很多變項，即使各組其實沒有差異，平均每 20 個檢定也會有約 1 個 p &lt; 0.05。檢定數量多時，解讀要保守，或用 Bonferroni 校正（Bonferroni correction）等方法調整。</p></div>
   </section>
 
   <section id="learn-corr">
-    <h2>相關分析</h2>
-    <p><b>Pearson r</b> 衡量線性關係，對極端值敏感；<b>Spearman ρ</b> 以排序計算，衡量單調關係，適合偏態或序位資料。Mukaka 整理的經驗分級如下<sup><a href="#learn-ref-11">11</a></sup>：</p>
-    <div class="scroll"><table style="max-width:420px"><thead><tr><th>|r|</th><th>相關強度</th></tr></thead><tbody>
-      <tr><td>0.90 – 1.00</td><td>非常高</td></tr><tr><td>0.70 – 0.90</td><td>高</td></tr><tr><td>0.50 – 0.70</td><td>中等</td></tr><tr><td>0.30 – 0.50</td><td>低</td></tr><tr><td>0.00 – 0.30</td><td>可忽略</td></tr></tbody></table></div>
-    <div class="tipbox"><p>相關不等於因果。計算前先看散佈圖：非線性關係、少數極端值或不同子群混在一起，都可能讓 r 誤導<sup><a href="#learn-ref-11">11</a></sup>。</p></div>
+    <h2>相關分析 <small class=en>Correlation</small></h2>
+    <p><b>Pearson 相關係數 r（Pearson correlation coefficient）</b>衡量線性關係，對極端值敏感；<b>Spearman 等級相關 ρ（Spearman rank correlation）</b>以等級計算，衡量單調關係，適合偏態或序位資料。Mukaka 整理的經驗分級如下<sup><a href="#learn-ref-11">11</a></sup>：</p>
+    <div class="scroll"><table style="max-width:420px"><thead><tr><th>|r|</th><th>相關強度 Strength</th></tr></thead><tbody>
+      <tr><td>0.90 – 1.00</td><td>非常高 very high</td></tr><tr><td>0.70 – 0.90</td><td>高 high</td></tr><tr><td>0.50 – 0.70</td><td>中等 moderate</td></tr><tr><td>0.30 – 0.50</td><td>低 low</td></tr><tr><td>0.00 – 0.30</td><td>可忽略 negligible</td></tr></tbody></table></div>
+<div class="demo"><div class="dtag">互動練習 Try it</div><h3 style="margin-top:0">拖動看相關係數</h3>
+      <div class="dctl"><label>真實相關 r = <b id="dm-r-v"></b> <input type="range" id="dm-r" min="-1" max="1" step="0.05" value="0.6"></label><label class="ck"><input type="checkbox" id="dm-out">加入一個極端值</label></div><div class="fig" style="height:300px;min-height:0"><svg id="dm-corr-svg" role="img"></svg></div><p class="dout" id="dm-corr-out"></p></div>
+    <div class="tipbox"><p>相關不等於因果（correlation is not causation）。計算前先看散佈圖：非線性關係、少數極端值或不同子群混在一起，都可能讓 r 誤導<sup><a href="#learn-ref-11">11</a></sup>。</p></div>
   </section>
 
   <section id="learn-charts">
-    <h2>各種圖怎麼看</h2>
+    <h2>各種圖怎麼看 <small class=en>Reading the charts</small></h2>
     <ul>
-      <li><b>直方圖</b>：資料分布的形狀，看是否對稱、單峰。</li>
-      <li><b>盒鬚圖</b>：盒子是 IQR，中線是中位數，鬚延伸到 1.5×IQR 以內的最遠值，之外的點是離群值<sup><a href="#learn-ref-17">17</a></sup>。</li>
-      <li><b>長條圖／分組長條圖</b>：類別的次數與比例；分組時比較的是「組內百分比」。</li>
-      <li><b>散佈圖</b>：兩個連續變項的關係，搭配迴歸線與相關係數。</li>
-      <li><b>相關係數熱圖</b>：多個連續變項兩兩相關的總覽，用來找出高度相關的變項。</li>
-      <li><b>平均值加誤差線圖</b>：先確認誤差線代表什麼。SD 表示個體差異，SE 與 95% 信賴區間表示平均值的精確度，三者長度差很多，圖說必須註明<sup><a href="#learn-ref-2">2</a></sup>。</li>
-      <li><b>小提琴圖</b>：盒鬚圖加上兩側的密度曲線，能看出雙峰或分群等盒鬚圖看不到的形狀<sup><a href="#learn-ref-12">12</a></sup>。密度曲線以 Silverman 經驗法則決定平滑程度<sup><a href="#learn-ref-18">18</a></sup>。</li>
-      <li><b>Q-Q 圖</b>：檢查常態性，點越貼近對角線越接近常態<sup><a href="#learn-ref-5">5</a></sup>。</li>
-      <li><b>堆疊百分比長條圖</b>：每條加總 100%，比較各組的組成結構。</li>
+      <li><b>直方圖（histogram）</b>：資料分布的形狀，看是否對稱、單峰。</li>
+      <li><b>盒鬚圖（box plot）</b>：盒子是 IQR，中線是中位數，鬚延伸到 1.5×IQR 以內的最遠值，之外的點是離群值<sup><a href="#learn-ref-17">17</a></sup>。</li>
+      <li><b>長條圖／分組長條圖（bar chart / grouped bar chart）</b>：類別的次數與比例；分組時比較的是「組內百分比」。</li>
+      <li><b>散佈圖（scatter plot）</b>：兩個連續變項的關係，搭配迴歸線（regression line）與相關係數。</li>
+      <li><b>相關係數熱圖（correlation heatmap）</b>：多個連續變項兩兩相關的總覽，用來找出高度相關的變項。</li>
+      <li><b>平均值加誤差線圖（mean with error bars）</b>：先確認誤差線代表什麼。SD 表示個體差異，SE 與 95% 信賴區間表示平均值的精確度，三者長度差很多，圖說必須註明<sup><a href="#learn-ref-2">2</a></sup>。</li>
+      <li><b>小提琴圖（violin plot）</b>：盒鬚圖加上兩側的核密度估計曲線（kernel density estimation, KDE），能看出雙峰或分群等盒鬚圖看不到的形狀<sup><a href="#learn-ref-12">12</a></sup>。密度曲線以 Silverman 經驗法則決定平滑程度<sup><a href="#learn-ref-18">18</a></sup>。</li>
+      <li><b>Q-Q 圖（quantile-quantile plot）</b>：檢查常態性，點越貼近對角線越接近常態<sup><a href="#learn-ref-5">5</a></sup>。</li>
+      <li><b>堆疊百分比長條圖（100% stacked bar chart）</b>：每條加總 100%，比較各組的組成結構。</li>
     </ul>
+    <div class="demo"><div class="dtag">互動練習 Try it</div><h3 style="margin-top:0">SD、SE 與 95% CI 隨樣本數的變化</h3>
+      <div class="dctl"><label>樣本數 n = <b id="dm-n-v"></b> <input type="range" id="dm-n" min="5" max="200" step="1" value="20"></label></div><div class="fig" style="height:180px;min-height:0"><svg id="dm-err-svg" role="img"></svg></div><p class="dout" id="dm-err-out"></p></div>
   </section>
 
   <section id="learn-report">
-    <h2>撰寫報告與 Table 1</h2>
+    <h2>撰寫報告與 Table 1 <small class=en>Reporting</small></h2>
     <ul>
       <li>描述研究對象的基本特性：連續變項寫平均（SD）或中位數（IQR），類別變項寫 n（%），並註明每個變項的缺失筆數<sup><a href="#learn-ref-13">13</a></sup>。</li>
       <li>在方法段寫清楚使用的檢定，以及何時改用無母數檢定。</li>
-      <li>隨機分派試驗的基線表不建議做顯著性檢定，因為組間差異本來就是隨機造成的<sup><a href="#learn-ref-14">14</a></sup>；可在「顯示設定」關掉總表的 p 值欄。</li>
-      <li>觀察性研究的組間差異可能來自干擾因子，單變項比較的結果不能直接解讀為因果<sup><a href="#learn-ref-13">13</a></sup>。需要調整干擾因子時，應使用迴歸等多變項方法（本工具未提供）。</li>
+      <li>隨機分派試驗（randomised controlled trial, RCT）的基線表（baseline table）不建議做顯著性檢定（significance test），因為組間差異本來就是隨機造成的<sup><a href="#learn-ref-14">14</a></sup>；可在「顯示設定」關掉總表的 p 值欄。</li>
+      <li>觀察性研究（observational study）的組間差異可能來自干擾因子（confounder），單變項比較的結果不能直接解讀為因果<sup><a href="#learn-ref-13">13</a></sup>。需要調整干擾因子時，應使用迴歸等多變項方法（multivariable regression，本工具未提供）。</li>
     </ul>
   </section>
 
   <section id="learn-limits">
-    <h2>本工具的限制</h2>
+    <h2>本工具的限制 <small class=en>Limitations</small></h2>
     <ul>
-      <li>沒有提供事後比較、Fisher 精確檢定、Shapiro-Wilk 常態檢定、配對資料檢定與迴歸分析。</li>
-      <li>所有檢定都假設各筆資料彼此獨立；同一人重複測量的資料不適用。</li>
+      <li>沒有提供事後比較（post hoc test）、Fisher 精確檢定（Fisher's exact test）、Shapiro-Wilk 常態檢定、配對資料檢定（paired test）與迴歸分析（regression）。</li>
+      <li>所有檢定都假設各筆資料彼此獨立（independent observations）；同一人重複測量的資料不適用。</li>
       <li>欄位類型是自動判斷的，分析前請確認每個欄位的類型是否正確。</li>
       <li>結果適合作為探索與初步整理；正式發表前，建議用統計軟體複核或諮詢統計人員。</li>
     </ul>
   </section>
 
   <section id="learn-refs">
-    <h2>參考資料</h2>
+    <h2>參考資料 <small class=en>References</small></h2>
     <ol class="refs">
       <li id="learn-ref-1">Mishra P, Pandey CM, Singh U, et al. Descriptive statistics and normality tests for statistical data. <i>Ann Card Anaesth</i>. 2019;22(1):67–72. <a href="https://doi.org/10.4103/aca.ACA_157_18">doi:10.4103/aca.ACA_157_18</a></li>
       <li id="learn-ref-2">Altman DG, Bland JM. Standard deviations and standard errors. <i>BMJ</i>. 2005;331(7521):903. <a href="https://doi.org/10.1136/bmj.331.7521.903">doi:10.1136/bmj.331.7521.903</a></li>
@@ -430,6 +464,7 @@ body:not([data-view=learn]) #learn{display:none}
   </section>
 </div></main>
 
+<footer class="credit">製作者：<b>JH CHIU</b>｜Made with <b>Claude Opus 5.5</b></footer>
 <style>
 #toc{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px}
 #tocb{background:var(--ink);color:var(--bg);border:0;border-radius:99px;box-shadow:0 8px 24px rgb(0 0 0/.25);padding:0 20px}
@@ -536,7 +571,10 @@ function chisq(tab){const rows=tab.filter(r=>r.some(v=>v>0));if(!rows.length)ret
   t.forEach((r,i)=>r.forEach((o,j)=>{const e=rs[i]*c2[j]/n;if(e<5)low++;x+=(o-e)**2/e}));
   return {p:pChi(x,df),warn:low/(t.length*c2.length)>.2}}
 /* continuous comparison: skewed → Kruskal–Wallis; 2 groups → Welch; else ANOVA */
-function cmpCont(gs,sk){const ne=gs.filter(x=>x.length);if(sk)return [kw(gs),'Kruskal–Wallis','c'];return ne.length===2?[welch(...ne),'Welch t 檢定','a']:[anova(gs),'ANOVA','b']}
+const rf=(...n)=>n.length?`<sup class=rf>${n.map(k=>`<a href="#learn-ref-${k}" title="參考資料 ${k}（統計分析教學頁）">${k}</a>`).join(',')}</sup>`:'';
+const TR={a:[6,15],b:[],c:[7,16],d:[8],e:[8]};
+const unref=t=>t.replace(/<sup class=rf>.*?<\/sup>/g,'');
+function cmpCont(gs,sk){const ne=gs.filter(x=>x.length);if(sk)return [kw(gs),'Kruskal–Wallis 檢定（Kruskal-Wallis H test）','c'];return ne.length===2?[welch(...ne),'Welch t 檢定（Welch\'s t-test）','a']:[anova(gs),'單因子變異數分析（one-way ANOVA）','b']}
 
 /* ---------- profiling & subsets ---------- */
 function freq(c,ix=ALL){const m=new Map;for(const i of ix){const v=c.raw[i];if(v!==null){const k=String(v);m.set(k,(m.get(k)||0)+1)}}
@@ -628,8 +666,10 @@ function renderT1(){
       if(fr.length>15)h+=`<tr class=sub><td>其他 ${fr.length-15} 類</td><td colspan="${1+G.length+(sp?1:0)}"></td></tr>`;
     }}
   $('#t1').innerHTML=h+'</tbody>';
-  const notes={a:'a Welch t 檢定',b:'b 單因子變異數分析 (ANOVA)',c:'c Kruskal–Wallis 檢定（偏態 |skew| > 1 的變項）',d:'d 卡方檢定',e:'e 卡方檢定，但期望值 < 5 的格子超過 20%，建議改用 Fisher 精確檢定'};
-  $('#t1note').textContent=(sp?[...used].sort().map(k=>notes[k]).join('；')+'。':g2?'':'可在「總表分組欄」選一個類別變項，產生各組欄位與 p 值；選了子群後，也可以在子群內再分組。')+' 百分比以該變項的有效值為分母；p < 0.05 以粉紅色標示。';
+  const notes={a:'a Welch t 檢定（Welch\'s t-test）',b:'b 單因子變異數分析（one-way ANOVA）',c:'c Kruskal–Wallis 檢定（Kruskal-Wallis H test；偏態 |skew| > 1 的變項）',d:'d 卡方檢定（chi-square test）',e:'e 卡方檢定，但期望值 < 5 的格子超過 20%，建議改用 Fisher 精確檢定（Fisher\'s exact test）'};
+  const base=(sp?[...used].sort().map(k=>notes[k]).join('；')+'。':g2?'':'可在「總表分組欄」選一個類別變項，產生各組欄位與 p 值；選了子群後，也可以在子群內再分組。')+' 百分比以該變項的有效值為分母；p < 0.05 以粉紅色標示。';
+  $('#t1note').dataset.plain=base+' 連續變項以平均 ± SD 描述，偏態明顯時改用中位數 [IQR]。';
+  $('#t1note').innerHTML=(sp?[...used].sort().map(k=>esc(notes[k])+rf(...TR[k])).join('；')+'。':g2?'':'可在「總表分組欄」選一個類別變項，產生各組欄位與 p 值；選了子群後，也可以在子群內再分組。')+' 百分比以該變項的有效值為分母；p &lt; 0.05 以粉紅色標示。連續變項以平均 ± SD 描述，偏態明顯時改用中位數 [IQR]'+rf(1,2,3)+'；p 值解讀請參考'+rf(9)+'。';
 }
 function hist(s,d){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
   const L=6,R=6,T=34,B=22,w=W-L-R,h=H-T-B,lo=d.min,span=d.max-d.min||1,k=Math.min(30,Math.max(5,Math.ceil(Math.log2(d.n)+1))),bw=span/k,cnt=new Array(k).fill(0);
@@ -652,7 +692,7 @@ function boxes(s,ds,labs){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)retur
   o+=`<line class=ax x1="${L}" x2="${W-R}" y1="${H-B+4}" y2="${H-B+4}"/><text x="${L}" y="${H-5}">${esc(fmt(lo))}</text><text x="${W-R}" y="${H-5}" text-anchor="end">${esc(fmt(hi))}</text>`;
   s.innerHTML=o}
 function renderCards(){
-  ro.disconnect();
+  ro.disconnect();for(const id in (typeof demoDraw==='object'?demoDraw:{})){const v=document.getElementById(id);if(v)ro.observe(v)}
   const g=gcol(),A=act(),cmp=isCmp(),parts=cmp?split(g,A):null,scope=sub?`${group}=${sub}`:'全部';
   const cont=cols.filter(c=>c.show&&c.type==='cont'&&!isG(c)),cat=cols.filter(c=>c.show&&c.type==='cat'&&!isG(c)),S=SH.st,F=SH.fig;
   const lg=cmp?parts.map((p,k)=>`<span><i class=dot style="background:${GC[k%8]}"></i>${esc(p.l)}（${p.ix.length}）</span>`).join(''):'';
@@ -669,19 +709,19 @@ function renderCards(){
     if(!d)return `<article class=card>${head(c,'連續')}<p class=note>這個範圍內沒有有效數值。</p></article>`;
     const a=Math.abs(d.sk),sk=a>1;
     if(cmp){
-      const gs=parts.map(p=>num(p.ix)),dd=gs.map(desc),[p,test]=cmpCont(gs,sk),cm=S.mean||S.sd,cq=S.med||S.iqr;
+      const gs=parts.map(p=>num(p.ix)),dd=gs.map(desc),[p,test,tc]=cmpCont(gs,sk),cm=S.mean||S.sd,cq=S.med||S.iqr;
       parts.forEach((pp,k)=>EX.cont.push(xrow(c.name,pp.l,dd[k],mis(pp.ix),k?null:p,k?'':test)));
       if(F.cf)jobs[i]=s=>boxes(s,dd,parts.map(p=>p.l));meta[i]={s:`${test}：p = ${pv(p)}${sk?'（整體偏態明顯，採無母數檢定）':''}`,f:'盒子為 IQR（Q1–Q3），粗直線＝中位數，空心圓＝平均，小圈＝離群值（超出 1.5×IQR）。'};
       return `<article class=card>${head(c,'連續')}${F.cf?`<div class=fig style="min-height:${40+parts.length*36}px"><svg data-k="${i}" role="img" aria-label="${esc(c.name)} 各組盒鬚圖"></svg></div>`:''}
         ${S.n||cm||cq?`<div class=scroll><table class=mini><thead><tr><th>組別</th>${S.n?'<th class=n>n</th>':''}${cm?'<th class=n>平均 ± SD</th>':''}${cq?'<th class=n>中位數 [IQR]</th>':''}</tr></thead><tbody>${parts.map((pp,k)=>{const e=dd[k];return `<tr><td><i class=dot style="background:${GC[k%8]}"></i>${esc(pp.l)}</td>${S.n?`<td class=n>${e?e.n:0}</td>`:''}${cm?`<td class=n>${e?`${esc(fmt(e.m))} ± ${esc(fmt(e.sd))}`:'—'}</td>`:''}${cq?`<td class=n>${e?`${esc(fmt(e.med))} [${esc(fmt(e.q1))}, ${esc(fmt(e.q3))}]`:'—'}</td>`:''}</tr>`}).join('')}</tbody></table></div>`:''}
-        <p class=note>${test}：p = <b${p!=null&&p<.05?' class=sig':''}>${esc(pv(p))}</b>${F.note?`${sk?'（整體偏態明顯，採無母數檢定）':''}。盒子為 IQR，粗線為中位數，空心圓為平均。`:''}</p></article>`;
+        <p class=note>${test}${rf(...TR[tc])}：p = <b${p!=null&&p<.05?' class=sig':''}>${esc(pv(p))}</b>${F.note?`${sk?'（整體偏態明顯，採無母數檢定）':''}。盒子為 IQR，粗線為中位數，空心圓為平均。`:''}</p></article>`;
     }
     EX.cont.push(xrow(c.name,scope,d,mis(A),null,''));
     if(F.cf)jobs[i]=s=>hist(s,d);meta[i]={s:`n = ${d.n}，平均 ${fmt(d.m)} ± ${fmt(d.sd)}，中位數 ${fmt(d.med)} [${fmt(d.q1)}, ${fmt(d.q3)}]`,f:'上方盒鬚圖：盒子為 IQR，粉紅線＝中位數，圓點＝平均，空心圈＝離群值（超出 1.5×IQR）。下方為直方圖，縱軸為筆數，橫軸標示最小與最大值。'};
     const bad=A.length-mis(A)-d.n,shape=a<.5?'近似對稱':a<1?'輕度偏斜':'明顯偏斜，建議用中位數 [IQR] 描述、無母數檢定';
     const items=[['n','有效 n',d.n],['miss','缺失',`${mis(A)} (${pct(mis(A),A.length)})`],['mean','平均',fmt(d.m)],['sd','標準差',fmt(d.sd)],['med','中位數',fmt(d.med)],['iqr','IQR',`${fmt(d.q1)} – ${fmt(d.q3)}`],['range','最小 – 最大',`${fmt(d.min)} – ${fmt(d.max)}`],['sk','偏態',fmt(d.sk)],['out','離群值',`${d.out} 筆`]].filter(x=>S[x[0]]).map(x=>[x[1],x[2]]);
     return `<article class=card>${head(c,'連續')}${F.cf?`<div class=fig><svg data-k="${i}" role="img" aria-label="${esc(c.name)} 的直方圖與盒鬚圖"></svg></div>`:''}`+dl(items)+
-      (F.note?`<p class=note>分布：${d.sk>0&&a>=.5?'右':d.sk<0&&a>=.5?'左':''}${shape}。${F.cf?'上方盒鬚圖：粉紅線為中位數、圓點為平均。':''}${bad?` 另有 ${bad} 筆非數字已略過。`:''}</p>`:'')+`</article>`}).join(''):none('cont','連續');
+      (F.note?`<p class=note>分布：${d.sk>0&&a>=.5?'右':d.sk<0&&a>=.5?'左':''}${shape}。${F.cf?'上方盒鬚圖：粉紅線為中位數、圓點為平均。':''}${bad?` 另有 ${bad} 筆非數字已略過。`:''}${rf(3,17)}</p>`:'')+`</article>`}).join(''):none('cont','連續');
   cont.forEach((c,i)=>{if(jobs[i])EX.cc.push({t:c.name,f:jobs[i],h:cmp?40+parts.length*36:220,s:meta[i].s,n:meta[i].f})});
   $$('#cont svg[data-k]').forEach(s=>{const f=jobs[+s.dataset.k];if(f){draws.set(s,()=>f(s));ro.observe(s)}});
   $('#cat').innerHTML=cat.length?cat.map(c=>{
@@ -690,14 +730,14 @@ function renderCards(){
     const top=fr.slice(0,15),mode=[...fr].sort((a,b)=>b[1]-a[1])[0];
     if(cmp){
       const G=parts.map(p=>{const m=new Map;let t=0;for(const j of p.ix){const v=c.raw[j];if(v===null)continue;t++;m.set(String(v),(m.get(String(v))||0)+1)}return {m,t}});
-      const r=chisq(fr.map(([k])=>G.map(s=>s.m.get(k)||0))),test=r?.warn?'卡方檢定（期望值偏小，建議 Fisher）':'卡方檢定';
+      const r=chisq(fr.map(([k])=>G.map(s=>s.m.get(k)||0))),test=r?.warn?'卡方檢定（chi-square test；期望值偏小，建議 Fisher\'s exact test）':'卡方檢定（chi-square test）';
       fr.forEach(([l],k)=>EX.cat.push([c.name,l,...G.flatMap(s=>[s.m.get(l)||0,s.t?r4((s.m.get(l)||0)/s.t*100):'']),k?'':r?r4(r.p):'',k?'':test]));
       const mxp=Math.max(...top.flatMap(([l])=>G.map(s=>s.t?(s.m.get(l)||0)/s.t:0)))||1;
       if(F.kf)EX.kc.push({t:c.name,s:`${test}：p = ${pv(r?r.p:null)}`,n:`數字為 n（組內 %），百分比以各組的有效值為分母。${fr.length>15?`只列前 15 類，另有 ${fr.length-15} 類。`:''}`,groups:parts.map(p=>p.l),rows:top.map(([l])=>[l,G.map(s=>{const n=s.m.get(l)||0;return [n,s.t?n/s.t:0]})])});
       const body=F.kf?`<div>${top.map(([l])=>`<div class=lv><span class=bl title="${esc(l)}">${esc(l)}</span><div class=gbs>${G.map((s,k)=>{const n=s.m.get(l)||0,q=s.t?n/s.t:0;return `<div class=gb><span class=bt><i style="width:${(q/mxp*100).toFixed(1)}%;background:${GC[k%8]}"></i></span><span class=bv>${n} <small>${pct(n,s.t)}</small></span></div>`}).join('')}</div></div>`).join('')}</div>`
         :`<div class=scroll><table class=mini><thead><tr><th>類別</th>${parts.map((p,k)=>`<th class=n><i class=dot style="background:${GC[k%8]}"></i>${esc(p.l)}</th>`).join('')}</tr></thead><tbody>${top.map(([l])=>`<tr><td>${esc(l)}</td>${G.map(s=>`<td class=n>${s.m.get(l)||0} <small>${pct(s.m.get(l)||0,s.t)}</small></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
       return `<article class=card>${head(c,'類別')}${body}
-        <p class=note>${test}：p = <b${r&&r.p<.05?' class=sig':''}>${esc(pv(r?r.p:null))}</b>${F.note?`。百分比為組內比例。${fr.length>15?` 只列前 15 類，另有 ${fr.length-15} 類。`:''}`:''}</p></article>`;
+        <p class=note>${test}${rf(8)}：p = <b${r&&r.p<.05?' class=sig':''}>${esc(pv(r?r.p:null))}</b>${F.note?`。百分比為組內比例。${fr.length>15?` 只列前 15 類，另有 ${fr.length-15} 類。`:''}`:''}</p></article>`;
     }
     fr.forEach(([l,n])=>EX.cat.push([c.name,scope,l,n,r4(n/nv*100)]));
     const mx=Math.max(...top.map(x=>x[1])),rest=fr.slice(15).reduce((a,x)=>a+x[1],0),few=fr.filter(x=>x[1]<5).length;
@@ -714,7 +754,7 @@ function setView(){const h=location.hash.slice(1),v=h==='learn'||h.startsWith('l
   if(v!==VIEW){VIEW=v;document.body.dataset.view=v;renderToc();if(h==='learn')scrollTo(0,0)}
   $('#tab-tool').toggleAttribute('aria-current',v==='tool');$('#tab-learn').toggleAttribute('aria-current',v==='learn');
   if(v==='tool')$('#tab-tool').setAttribute('aria-current','page');else $('#tab-learn').setAttribute('aria-current','page')}
-function renderToc(){if(VIEW==='learn'){const L=$$('#learn section').map(s=>[s.id,s.querySelector('h2').textContent]);
+function renderToc(){if(VIEW==='learn'){const L=$$('#learn section').filter(x=>x.querySelector('h2')).map(s=>[s.id,s.querySelector('h2').textContent]);
     $('#secnav').innerHTML=`<a href="#learn">↑ 頂部</a>`+L.map(([id,t])=>`<a href="#${id}">${esc(t)}</a>`).join('');
     $('#tocl').innerHTML='<div class=tt>統計分析教學</div><a href="#learn">↑ 回到頂部</a>'+L.map(([id,t])=>`<a href="#${id}">${esc(t)}</a>`).join('')+'<a href="#top" style="margin-top:10px">← 回到分析工具</a>';spy();return}
 const sub=q=>$$(q).filter(e=>e.id).map(e=>[e.id,e.querySelector('h3')?.textContent||'']);
@@ -833,35 +873,83 @@ function renderAdv(){
   const out=[],jobs=[];
   const card=(k,ctrls,h,draw,info,note,sub)=>{const t=ADV.find(a=>a[0]===k)[1];out.push(`<article class="card acard" id="adv-${k}"><header><h3>${t}</h3></header>${ctrls?`<div class=actl>${ctrls}</div>`:''}`+
       (draw?`<div class=fig style="height:${h}px;min-height:0"><svg data-adv="${k}" role="img" aria-label="${t}"></svg></div>`:'')+(info?`<p class=ainfo>${info}</p>`:'')+`<p class=note>${note}</p></article>`);
-    if(draw){jobs.push([k,draw]);EX.ac.push({t:t+(sub?`：${sub}`:''),f:draw,h,s:info.replace(/<[^>]+>/g,''),n:note.replace(/<[^>]+>/g,'')})}};
+    if(draw){jobs.push([k,draw]);EX.ac.push({t:t+(sub?`：${sub}`:''),f:draw,h,s:unref(info).replace(/<[^>]+>/g,''),n:unref(note).replace(/<[^>]+>/g,'')})}};
   const need=(k,msg)=>card(k,'',0,null,'',`<span class=empty style="display:block;padding:12px">${msg}</span>`);
   if(SH.adv.sc){if(CV.length<2)need('sc','需要至少 2 個勾選的連續變項。');else{const cx=pick('scX',CV,0),cy=pick('scY',CV,1);
     const [x,y]=pairs(cx,cy,G.flatMap(g=>g.ix)),R=corr(x,y),S=R?corr(rank(x),rank(y)):null;
-    card('sc',sel('scX',CV,'X 軸')+sel('scY',CV,'Y 軸'),360,s=>drawScatter(s,G,cx,cy),R?`n = ${R.n}；Pearson r = ${R.r.toFixed(3)}（p = ${esc(pv(R.p))}）；Spearman ρ = ${S.r.toFixed(3)}（p = ${esc(pv(S.p))}）；迴歸線 Y = ${fmt(R.a)} ${R.b<0?'−':'+'} ${fmt(Math.abs(R.b))} × X`:'有效配對不足 3 筆，無法計算相關。',
-      `${gnote}黑色實線為全部資料的迴歸線${cmp?'，虛線為各組迴歸線':''}。|r| 接近 1 代表關係越強；Spearman ρ 不受離群值與非線性影響較小。`,`${cy.name} vs ${cx.name}`)}}
+    card('sc',sel('scX',CV,'X 軸')+sel('scY',CV,'Y 軸'),360,s=>drawScatter(s,G,cx,cy),R?`n = ${R.n}；Pearson 相關係數 r = ${R.r.toFixed(3)}（p = ${esc(pv(R.p))}）；Spearman 等級相關 ρ = ${S.r.toFixed(3)}（p = ${esc(pv(S.p))}）；迴歸線 Y = ${fmt(R.a)} ${R.b<0?'−':'+'} ${fmt(Math.abs(R.b))} × X`:'有效配對不足 3 筆，無法計算相關。',
+      `${gnote}黑色實線為全部資料的迴歸線${cmp?'，虛線為各組迴歸線':''}。|r| 接近 1 代表關係越強；Spearman ρ 不受離群值與非線性影響較小。${rf(11)}`,`${cy.name} vs ${cx.name}`)}}
   if(SH.adv.hm){if(CV.length<2)need('hm','需要至少 2 個勾選的連續變項。');else{AP.hmM=AP.hmM||'p';const A=act(),vs=CV.slice(0,20),M=vs.map((a,i)=>vs.map((b,j)=>{const [x,y]=pairs(a,b,A);if(i===j)return {r:1,p:0,n:x.length};return AP.hmM==='s'?(x.length>=3?corr(rank(x),rank(y)):null):corr(x,y)}));
     let best=null;M.forEach((r,i)=>r.forEach((m,j)=>{if(j>i&&m&&(!best||Math.abs(m.r)>Math.abs(best.r)))best={...m,a:vs[i].name,b:vs[j].name}}));
     card('hm',opt('hmM',[['p','Pearson'],['s','Spearman']],'方法'),Math.min(620,40+vs.length*42),s=>drawHeat(s,vs,M),best?`最強相關：${esc(best.a)} × ${esc(best.b)}，r = ${best.r.toFixed(3)}（p = ${esc(pv(best.p))}）`:'',
-      `以目前範圍的全部資料計算（不分組），每格使用兩變項都有值的資料。粉紅＝正相關、藍＝負相關，* 表示 p < 0.05。${CV.length>20?'變項超過 20 個，只列前 20 個。':''}`,AP.hmM==='s'?'Spearman':'Pearson')}}
+      `以目前範圍的全部資料計算（不分組），每格使用兩變項都有值的資料。粉紅＝正相關、藍＝負相關，* 表示 p < 0.05。${CV.length>20?'變項超過 20 個，只列前 20 個。':''}${rf(11)}`,AP.hmM==='s'?'Spearman':'Pearson')}}
   if(SH.adv.eb){if(!CV.length)need('eb','需要至少 1 個勾選的連續變項。');else{const c=pick('ebV',CV);AP.ebE=AP.ebE||'ci';const et=AP.ebE,en={ci:'95% 信賴區間',sd:'標準差',se:'標準誤'}[et];
-    const gs=G.map(g=>numIx(c,g.ix)),d=desc(gs.flat()),sk=d&&Math.abs(d.sk)>1,[p,test]=cmp?cmpCont(gs,sk):[null,''];
-    card('eb',sel('ebV',CV,'變項')+opt('ebE',[['ci','95% 信賴區間'],['sd','標準差 (SD)'],['se','標準誤 (SE)']],'誤差線'),320,s=>drawEB(s,G,c,et),cmp?`${test}：p = ${esc(pv(p))}`:'',
-      `${gnote}圓點為平均值，誤差線為${en}。${et==='ci'?'兩組的 95% 信賴區間完全不重疊時，通常代表差異顯著（重疊不一定代表不顯著）。':''}${cmp?'':'目前沒有分組，只顯示一組；在控制列選分組變項即可比較。'}`,`${c.name}（${en}）`)}}
-  if(SH.adv.vi){if(!CV.length)need('vi','需要至少 1 個勾選的連續變項。');else{const c=pick('viV',CV),gs=G.map(g=>numIx(c,g.ix)),d=desc(gs.flat()),sk=d&&Math.abs(d.sk)>1,[p,test]=cmp?cmpCont(gs,sk):[null,''];
-    card('vi',sel('viV',CV,'變項'),340,s=>drawViolin(s,G,c),cmp?`${test}：p = ${esc(pv(p))}`:'',
-      `${gnote}外框寬度代表該數值附近資料的密集程度（核密度估計），中間粗線為 IQR，白點為中位數。每組至少要 3 筆才會畫出形狀。`,c.name)}}
+    const gs=G.map(g=>numIx(c,g.ix)),d=desc(gs.flat()),sk=d&&Math.abs(d.sk)>1,[p,test,tc]=cmp?cmpCont(gs,sk):[null,'',null];
+    card('eb',sel('ebV',CV,'變項')+opt('ebE',[['ci','95% 信賴區間'],['sd','標準差 (SD)'],['se','標準誤 (SE)']],'誤差線'),320,s=>drawEB(s,G,c,et),cmp?`${test}${rf(...TR[tc])}：p = ${esc(pv(p))}`:'',
+      `${gnote}圓點為平均值，誤差線為${en}。${et==='ci'?'兩組的 95% 信賴區間完全不重疊時，通常代表差異顯著（重疊不一定代表不顯著）。':''}${cmp?'':'目前沒有分組，只顯示一組；在控制列選分組變項即可比較。'}${rf(2)}`,`${c.name}（${en}）`)}}
+  if(SH.adv.vi){if(!CV.length)need('vi','需要至少 1 個勾選的連續變項。');else{const c=pick('viV',CV),gs=G.map(g=>numIx(c,g.ix)),d=desc(gs.flat()),sk=d&&Math.abs(d.sk)>1,[p,test,tc]=cmp?cmpCont(gs,sk):[null,'',null];
+    card('vi',sel('viV',CV,'變項'),340,s=>drawViolin(s,G,c),cmp?`${test}${rf(...TR[tc])}：p = ${esc(pv(p))}`:'',
+      `${gnote}外框寬度代表該數值附近資料的密集程度（核密度估計），中間粗線為 IQR，白點為中位數。每組至少要 3 筆才會畫出形狀。${rf(12,18)}`,c.name)}}
   if(SH.adv.qq){if(!CV.length)need('qq','需要至少 1 個勾選的連續變項。');else{const c=pick('qqV',CV);
     const info=G.map(g=>{const x=numIx(c,g.ix),d=desc(x);if(!d||d.n<4||!d.sd)return `${esc(g.l)}：資料不足`;const ku=x.reduce((a,v)=>a+((v-d.m)/d.sd)**4,0)/d.n-3;return `${esc(g.l)}：偏態 ${d.sk.toFixed(2)}、峰度 ${ku.toFixed(2)}`}).join('；');
     card('qq',sel('qqV',CV,'變項'),360,s=>drawQQ(s,G,c),info,
-      `${gnote}點落在虛線附近＝接近常態。右上往上翹、左下往下彎＝厚尾；整條呈弧形＝偏態。偏態或峰度絕對值大於 1 時，建議改用無母數檢定。`,c.name)}}
+      `${gnote}點落在虛線附近＝接近常態。右上往上翹、左下往下彎＝厚尾；整條呈弧形＝偏態。偏態或峰度絕對值大於 1 時，建議改用無母數檢定。${rf(5,3)}`,c.name)}}
   if(SH.adv.st){if(!KV.length)need('st','需要至少 1 個勾選的類別變項（分組變項本身除外）。');else{const c=pick('stV',KV),lv=freq(c,act()).map(x=>x[0]);let info='';
-    if(cmp){const r=chisq(lv.map(l=>G.map(g=>g.ix.filter(i=>c.raw[i]!==null&&String(c.raw[i])===l).length)));info=r?`卡方檢定：p = ${esc(pv(r.p))}${r.warn?'（期望值偏小，建議 Fisher）':''}`:''}
+    if(cmp){const r=chisq(lv.map(l=>G.map(g=>g.ix.filter(i=>c.raw[i]!==null&&String(c.raw[i])===l).length)));info=r?`卡方檢定（chi-square test）：p = ${esc(pv(r.p))}${r.warn?'（期望值偏小，建議 Fisher\'s exact test）':''}`:''}
     card('st',sel('stV',KV,'變項'),Math.min(900,40+Math.ceil(lv.length/4)*20+G.length*40),s=>drawStack(s,G,c,lv),info,
-      `${gnote}每條代表一組，各色塊為該類別在組內所佔的百分比，加總為 100%。${cmp?'':'目前沒有分組，只顯示一條；在控制列選分組變項即可比較各組組成。'}`,c.name)}}
+      `${gnote}每條代表一組，各色塊為該類別在組內所佔的百分比，加總為 100%。${cmp?'':'目前沒有分組，只顯示一條；在控制列選分組變項即可比較各組組成。'}${cmp?rf(8):''}`,c.name)}}
   $('#advcards').innerHTML=out.join('')||`<p class=empty>勾選上方的圖表種類，就會在這裡顯示。</p>`;
   for(const [k,f] of jobs){const s=$(`svg[data-adv="${k}"]`);if(s){draws.set(s,()=>f(s));ro.observe(s);advSv.push(s)}}
   renderToc();
 }
+
+/* ---------- tutorial demos ---------- */
+const mul32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const gauss=r=>{let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())};
+const demoDraw={};
+function demoHook(id,f){const s=$('#'+id);if(!s)return;demoDraw[id]=f;draws.set(s,()=>f(s));ro.observe(s);f(s)}
+function dSkew(s){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const k=+$('#dm-skew').value,r=mul32(7),sg=.05+k*.3;
+  let x=Array.from({length:500},()=>Math.exp(sg*gauss(r)));const d0=desc(x);x=x.map(v=>50+10*(v-d0.m)/d0.sd);const d=desc(x);
+  const nb=24,lo=d.min,bw=(d.max-lo)/nb||1,cnt=new Array(nb).fill(0);for(const v of x)cnt[Math.min(nb-1,Math.floor((v-lo)/bw))]++;
+  const F=frame(W,H,{l:40,r:10,t:10,b:30},[lo,d.max],[0,mxv(cnt)]);let o=F.o;
+  cnt.forEach((c,i)=>{o+=`<rect x="${F.X(lo+i*bw)+1}" y="${F.Y(c)}" width="${Math.max(1,F.X(lo+(i+1)*bw)-F.X(lo+i*bw)-2)}" height="${F.Y(0)-F.Y(c)}" fill="#8fb8c8"/>`});
+  o+=`<line x1="${F.X(d.m)}" x2="${F.X(d.m)}" y1="10" y2="${H-30}" stroke="#ff2e7e" stroke-width="3"/><line x1="${F.X(d.med)}" x2="${F.X(d.med)}" y1="10" y2="${H-30}" stroke="#1f8fbf" stroke-width="3" stroke-dasharray="6 4"/>`;
+  s.innerHTML=o;const big=Math.abs(d.sk)>1;
+  $('#dm-skew-out').innerHTML=`偏態 skewness = <b>${d.sk.toFixed(2)}</b>｜<span style="color:#ff2e7e">平均 mean = ${d.m.toFixed(1)}</span>｜<span style="color:#1f8fbf">中位數 median = ${d.med.toFixed(1)}</span><br>${big?'偏態明顯：平均被長尾拉走，建議用 <b>中位數 [IQR]</b> 與無母數檢定。':'接近對稱：平均與中位數接近，可用 <b>平均 ± SD</b>。'}`}
+function dCorr(s){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const rr=+$('#dm-r').value,out=$('#dm-out').checked,g=mul32(11);
+  const x=[],y=[];for(let i=0;i<120;i++){const a=gauss(g),b=gauss(g);x.push(a);y.push(rr*a+Math.sqrt(Math.max(0,1-rr*rr))*b)}if(out){x.push(5);y.push(rr>=0?-5:5)}
+  const P=corr(x,y),S=corr(rank(x),rank(y)),F=frame(W,H,{l:36,r:10,t:10,b:28},[-5.5,5.5],[-5.5,5.5]);let o=F.o;
+  x.forEach((v,i)=>{const isO=out&&i===x.length-1;o+=`<circle cx="${F.X(v)}" cy="${F.Y(y[i])}" r="${isO?7:3.5}" fill="${isO?'#e8a317':'#1f8fbf'}" fill-opacity="${isO?1:.6}"/>`});
+  if(P)o+=`<line class=ink stroke-width="2" x1="${F.X(-5.5)}" y1="${F.Y(P.a-5.5*P.b)}" x2="${F.X(5.5)}" y2="${F.Y(P.a+5.5*P.b)}"/>`;s.innerHTML=o;
+  const lvl=v=>{const a=Math.abs(v);return a>=.9?'非常高 very high':a>=.7?'高 high':a>=.5?'中等 moderate':a>=.3?'低 low':'可忽略 negligible'};
+  $('#dm-r-v').textContent=rr.toFixed(2);
+  $('#dm-corr-out').innerHTML=P?`Pearson r = <b>${P.r.toFixed(2)}</b>（${lvl(P.r)}）｜Spearman ρ = <b>${S.r.toFixed(2)}</b>（${lvl(S.r)}）${out?'<br>橘色點是一個極端值：它對 Pearson r 的影響比對 Spearman ρ 大得多。':''}`:''}
+function dErr(s){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const n=+$('#dm-n').value,sd=10,se=sd/Math.sqrt(n),ci=tcrit(n-1)*se;$('#dm-n-v').textContent=n;
+  const rows=[['標準差 SD',sd,'#06222e'],['標準誤 SE',se,'#1f8fbf'],['95% 信賴區間 CI',ci,'#ff2e7e']],F=frame(W,H,{l:118,r:14,t:8,b:26},[25,75],[0,3],{});let o='';
+  const X=F.X;o+=`<line class=ax x1="118" x2="${W-14}" y1="${H-26}" y2="${H-26}"/>`;for(const t of [30,40,50,60,70])o+=`<text x="${X(t)}" y="${H-10}" text-anchor="middle">${t}</text><line class=gd x1="${X(t)}" x2="${X(t)}" y1="8" y2="${H-26}"/>`;
+  rows.forEach(([l,h,c],i)=>{const y=8+(H-34)*(i+.5)/3;o+=`<text class=lbl x="110" y="${y+4}" text-anchor="end">${l}</text><line x1="${X(50-h)}" x2="${X(50+h)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="3"/><line x1="${X(50-h)}" x2="${X(50-h)}" y1="${y-8}" y2="${y+8}" stroke="${c}" stroke-width="3"/><line x1="${X(50+h)}" x2="${X(50+h)}" y1="${y-8}" y2="${y+8}" stroke="${c}" stroke-width="3"/><circle cx="${X(50)}" cy="${y}" r="5" fill="${c}"/><text x="${Math.min(W-20,X(50+h)+8)}" y="${y-8}">±${h.toFixed(2)}</text>`});
+  s.innerHTML=o;$('#dm-err-out').innerHTML=`樣本數 n = <b>${n}</b>：SD 固定約 10（個體差異不會因為樣本變多而變小），SE 與 95% CI 隨 n 增加而縮短（平均值估計越來越精確）。`}
+function dMulti(){const k=+$('#dm-k').value,p=1-.95**k;$('#dm-k-v').textContent=k;
+  $('#dm-multi-out').innerHTML=`同時做 <b>${k}</b> 個檢定、且各組其實都沒有差異時，至少出現一個 p &lt; 0.05 的機率 = 1 − 0.95<sup>${k}</sup> = <b style="color:var(--hot);font-size:1.3em">${(p*100).toFixed(1)}%</b>。Bonferroni 校正會把門檻改成 0.05 ÷ ${k} = ${(0.05/k).toPrecision(2)}。`;
+  $('#dm-multi-bar').style.width=(p*100).toFixed(1)+'%'}
+function dSim(){const k=+$('#dm-k').value,r=mul32(Date.now()%1e9);let hit=0;for(let i=0;i<1000;i++){let a=false;for(let j=0;j<k;j++)if(r()<.05){a=true;break}if(a)hit++}
+  $('#dm-sim-out').textContent=`模擬 1000 個「其實沒有差異」的研究，每個做 ${k} 個檢定：有 ${hit} 個（${(hit/10).toFixed(1)}%）至少出現一個「顯著」結果。`}
+function dQQ(s){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const t=$('#dm-qq').value,r=mul32(5),n=200;
+  const x=Array.from({length:n},()=>{const z=gauss(r);return t==='norm'?z:t==='right'?Math.exp(.8*z):t==='heavy'?z/Math.sqrt(-2*Math.log(r()||1e-9)/1.5):r()});
+  const q=qqData(x),lim=Math.max(3,...q.map(p=>Math.max(Math.abs(p[0]),Math.abs(p[1])))),F=frame(W,H,{l:36,r:10,t:10,b:30},[-lim,lim],[-lim,lim],{xl:'理論分位數 theoretical quantiles'});
+  let o=F.o+`<line class=ink stroke-dasharray="6 4" x1="${F.X(-lim)}" y1="${F.Y(-lim)}" x2="${F.X(lim)}" y2="${F.Y(lim)}"/>`;for(const [a,b] of q)o+=`<circle cx="${F.X(a)}" cy="${F.Y(b)}" r="3" fill="#1f8fbf" fill-opacity=".65"/>`;s.innerHTML=o;
+  const d=desc(x),ku=x.reduce((a,v)=>a+((v-d.m)/d.sd)**4,0)/n-3;
+  $('#dm-qq-out').innerHTML=`偏態 skewness = <b>${d.sk.toFixed(2)}</b>，超額峰度 excess kurtosis = <b>${ku.toFixed(2)}</b>。`+({norm:'點幾乎貼著虛線：接近常態。',right:'點呈向上彎的弧形：右偏（right-skewed），平均會大於中位數。',heavy:'兩端點偏離虛線、往外翹：厚尾（heavy-tailed），極端值比常態多。',unif:'兩端點往內收、呈 S 形：短尾（light-tailed），例如均勻分布。'}[t])}
+function dWiz(){const ty=$('#wz-type').value,g=$('#wz-g').value,nm=$('#wz-n').value;let r;
+  if(ty==='cat')r=['n（%）','卡方檢定（chi-square test）；期望值小於 5 的格子超過 20% 時用 Fisher 精確檢定（Fisher\'s exact test）','learn-tests'];
+  else if(g==='rel')r=['散佈圖（scatter plot）',nm==='yes'?'Pearson 相關係數 r（Pearson correlation）':'Spearman 等級相關 ρ（Spearman rank correlation）','learn-corr'];
+  else if(nm==='yes')r=['平均 ± 標準差（mean ± SD）',g==='2'?'Welch t 檢定（Welch\'s t-test）':'單因子變異數分析（one-way ANOVA），顯著後做事後比較（post hoc test）','learn-tests'];
+  else r=['中位數 [四分位距]（median [IQR]）',g==='2'?'Mann-Whitney U 檢定（Mann-Whitney U test）':'Kruskal-Wallis 檢定（Kruskal-Wallis H test）','learn-tests'];
+  $('#wz-n').disabled=ty==='cat';$('#wz-out').innerHTML=`描述方式：<b>${r[0]}</b><br>建議方法：<b>${r[1]}</b><br><a href="#${r[2]}">看詳細說明 →</a>`}
+function initDemos(){demoHook('dm-skew-svg',dSkew);demoHook('dm-corr-svg',dCorr);demoHook('dm-err-svg',dErr);demoHook('dm-qq-svg',dQQ);dMulti();dWiz();
+  $('#learn').addEventListener('input',e=>{const id=e.target.id;
+    if(id==='dm-skew')dSkew($('#dm-skew-svg'));else if(id==='dm-r'||id==='dm-out')dCorr($('#dm-corr-svg'));else if(id==='dm-n')dErr($('#dm-err-svg'));else if(id==='dm-k')dMulti();else if(id==='dm-qq')dQQ($('#dm-qq-svg'));else if(id.startsWith('wz-'))dWiz()});
+  $('#dm-sim').addEventListener('click',dSim)}
 
 /* ---------- export ---------- */
 let DL=null;
@@ -880,11 +968,11 @@ async function exportXlsxPlain(){
   const W=XLSX.utils.book_new(),add=(aoa,n)=>XLSX.utils.book_append_sheet(W,XLSX.utils.aoa_to_sheet(aoa),n);
   add([['資料來源',src],['分析範圍',scopeText()],['總表分組欄',t1g==='__g'?group:t1g||'不分組'],['匯出時間',new Date().toLocaleString('zh-TW')],[],
     ['方法','連續變項：平均 ± SD；偏態 |skew| > 1 者以中位數 [IQR] 描述並用 Kruskal–Wallis 檢定；常態者兩組用 Welch t 檢定、三組以上用 ANOVA。'],
-    ['','類別變項：n (%)，百分比以有效值為分母；組間比較用卡方檢定。'],['','只包含「顯示設定」中勾選的變數與統計項目；完整欄位清單見「欄位概覽」。'],['','「原始資料」工作表為目前範圍內的資料列，只含勾選的變數（另加分組變項）；空白代表缺失。'],['','由 Excel 欄位分析器在瀏覽器中計算。']],'說明');
+    ['','類別變項：n (%)，百分比以有效值為分母；組間比較用卡方檢定。'],['','只包含「顯示設定」中勾選的變數與統計項目；完整欄位清單見「欄位概覽」。'],['','「原始資料」工作表為目前範圍內的資料列，只含勾選的變數（另加分組變項）；空白代表缺失。'],['','由 Excel 欄位分析器在瀏覽器中計算。製作者：JH CHIU｜Made with Claude Opus 5.5'],[],['參考資料',''],...$$('#learn-refs li').map((li,i)=>[`[${i+1}]`,li.textContent.trim()])],'說明');
   add([['欄位','採用類型','自動判定','是否分析','有效 n','缺失','相異值','備註'],...cols.map(c=>[c.name,TL[c.type],TL[c.auto],c.show&&c.type!=='skip'?'是':'否',c.nValid,c.nMiss,c.uniq,c.type==='skip'?(c.why||'手動排除'):''])],'欄位概覽');
   {const g=gcol(),g2=t1g&&t1g!=='__g'?cols.find(c=>c.name===t1g):null,rc=cols.filter(c=>(c.show&&c.type!=='skip')||isG(c)||c===g2);
     add([rc.map(c=>c.name),...act().map(i=>rc.map(c=>c.raw[i]??''))],'原始資料')}
-  if(SH.sec.t1)add([...t1AOA(),[],[$('#t1note').textContent]],'描述統計總表');
+  if(SH.sec.t1)add([...t1AOA(),[],[$('#t1note').dataset.plain||$('#t1note').textContent]],'描述統計總表');
   const cmp=isCmp(),CK=[0,0,'n','miss','mean','sd','med','iqr','iqr','range','range','sk','out','P','P'],keep=CK.map(k=>!k||(k==='P'?cmp:!!SH.st[k])),kf=r=>r.filter((_,i)=>keep[i]);
   if(SH.sec.cont)add([kf(['變項',cmp?'組別':'範圍','有效 n','缺失','平均','標準差','中位數','Q1','Q3','最小','最大','偏態','離群值','p 值','檢定']),...EX.cont.map(kf)],'連續變項');
   if(SH.sec.cat)add([EX.catHead,...EX.cat],'類別變項');
@@ -931,11 +1019,11 @@ async function exportXlsx(){
     add('說明',[['資料來源',src],['分析範圍',scopeText()],['總表分組欄',t1g==='__g'?group:t1g||'不分組'],['匯出時間',new Date().toLocaleString('zh-TW')],[],
       ['方法','連續變項：平均 ± SD；偏態 |skew| > 1 者以中位數 [IQR] 描述並用 Kruskal–Wallis 檢定；常態者兩組用 Welch t 檢定、三組以上用 ANOVA。'],
       ['','類別變項：n (%)，百分比以有效值為分母；組間比較用卡方檢定。'],['','只包含「顯示設定」中勾選的變數與統計項目；完整欄位清單見「欄位概覽」。'],
-      ['','「原始資料」為目前範圍內的資料列，只含勾選的變數（另加分組變項）；空白代表缺失。'],['','圖表放在「連續變項」「類別變項」工作表的表格右側；勾選的進階圖表放在「進階圖表」工作表。'],['','由 Excel 欄位分析器在瀏覽器中計算。']],120);
+      ['','「原始資料」為目前範圍內的資料列，只含勾選的變數（另加分組變項）；空白代表缺失。'],['','圖表放在「連續變項」「類別變項」工作表的表格右側；勾選的進階圖表放在「進階圖表」工作表。'],['','由 Excel 欄位分析器在瀏覽器中計算。製作者：JH CHIU｜Made with Claude Opus 5.5'],[],['參考資料',''],...$$('#learn-refs li').map((li,i)=>[`[${i+1}]`,li.textContent.trim()])],120);
     add('欄位概覽',[['欄位','採用類型','自動判定','是否分析','有效 n','缺失','相異值','備註'],...cols.map(c=>[c.name,TL[c.type],TL[c.auto],c.show&&c.type!=='skip'?'是':'否',c.nValid,c.nMiss,c.uniq,c.type==='skip'?(c.why||'手動排除'):''])]);
     {const g=gcol(),g2=t1g&&t1g!=='__g'?cols.find(c=>c.name===t1g):null,rc=cols.filter(c=>(c.show&&c.type!=='skip')||isG(c)||c===g2);
       const [ws]=add('原始資料',[rc.map(c=>c.name),...act().map(i=>rc.map(c=>c.raw[i]??''))]);ws.views=[{state:'frozen',ySplit:1}]}
-    if(SH.sec.t1)add('描述統計總表',[...t1AOA(),[],[$('#t1note').textContent]]);
+    if(SH.sec.t1)add('描述統計總表',[...t1AOA(),[],[$('#t1note').dataset.plain||$('#t1note').textContent]]);
     const cmp=isCmp(),CK=[0,0,'n','miss','mean','sd','med','iqr','iqr','range','range','sk','out','P','P'],keep=CK.map(k=>!k||(k==='P'?cmp:!!SH.st[k])),kf=r=>r.filter((_,i)=>keep[i]);
     if(SH.sec.cont){const [ws,n]=add('連續變項',[kf(['變項',cmp?'組別':'範圍','有效 n','缺失','平均','標準差','中位數','Q1','Q3','最小','最大','偏態','離群值','p 值','檢定']),...EX.cont.map(kf)]);place(ws,n+1,P.cont)}
     if(SH.sec.cat){const [ws,n]=add('類別變項',[EX.catHead,...EX.cat]);place(ws,n+1,P.cat)}
@@ -950,7 +1038,8 @@ async function exportHtml(){
   const body=['#ov','#t1sec','#contsec','#catsec','#adv'].filter(id=>!$(id).hidden&&!(id==='#adv'&&!EX.ac.length)).map(id=>{const k=$(id).cloneNode(true);k.querySelectorAll('details').forEach(d=>{d.open=true});
     k.querySelectorAll('select').forEach(s=>{const b=document.createElement('b');b.textContent=(s.selectedOptions[0]?.textContent||'').replace('（自動）','');s.replaceWith(b)});
     k.querySelectorAll('button,#flash,.advpick').forEach(b=>b.remove());k.querySelectorAll('#adv > .wrap > p.mute').forEach(b=>b.remove());return k.outerHTML}).join('\n')+($('#ov').hidden?`<section class="band"><div class="wrap"><h2>欄位清單</h2><div class="scroll" style="margin-top:16px">${$('#cols').outerHTML}</div></div></section>`:'');
-  const html=`<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分析報告</title><style>${css}</style></head><body><header class="band top"><div class="wrap"><h1>分析報告</h1><p class="lead">資料來源：${esc(src)}<br>${esc(scopeText())}<br>匯出時間：${esc(new Date().toLocaleString('zh-TW'))}</p></div></header>${body}</body></html>`;
+  const refsHtml=`<section class="band"><div class="wrap"><h2>參考資料</h2>${$('#learn-refs ol').outerHTML}</div></section><footer class="credit">${$('.credit').innerHTML}</footer>`;
+  const html=`<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分析報告</title><style>${css}</style></head><body><header class="band top"><div class="wrap"><h1>分析報告</h1><p class="lead">資料來源：${esc(src)}<br>${esc(scopeText())}<br>匯出時間：${esc(new Date().toLocaleString('zh-TW'))}</p></div></header>${body}${refsHtml}</body></html>`;
   await save(baseName()+'_分析報告.html',html);
 }
 (async()=>{try{DL=typeof claude!=='undefined'&&claude.use?await claude.use('downloads'):null}catch{DL=null}
@@ -1013,7 +1102,7 @@ $('#xh').addEventListener('click',exportHtml);
 $('#copy').addEventListener('click',async()=>{const t=t1AOA().map(r=>r.join('\t')).join('\n');
   try{await navigator.clipboard.writeText(t);$('#flash').textContent='已複製，可直接貼到 Excel 或 Word。'}catch{$('#flash').textContent='瀏覽器不允許自動複製，請直接選取表格複製。'}
   setTimeout(()=>{$('#flash').textContent=''},3000)});
-sample();setView();
+sample();setView();initDemos();
 }
 </script>
 </body>
