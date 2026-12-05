@@ -52,19 +52,19 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
   <details class="offdl" id="offdl"><summary>⬇ 下載離線版（單一 HTML 檔）<span class="offver" id="offver"></span></summary>
     <div class="offin">
       <p>離線版是一個 HTML 檔，下載後用瀏覽器直接開啟即可使用，完全不連線到任何外部網站，適合在斷網或資安要求較高的電腦上使用。</p>
+      <p class="offact"><button type="button" class="pri2" id="offbtn">下載離線版 HTML</button> <span id="offmsg" role="status"></span></p>
       <div class="scroll"><table class="offtab"><thead><tr><th>項目</th><th>網頁版（本頁）</th><th>離線版 HTML</th></tr></thead><tbody>
-        <tr><td>需要網路</td><td>需要（載入讀寫 Excel 的元件與字型）</td><td>不需要，完全不連外部網站</td></tr>
-        <tr><td>可讀取的檔案</td><td>.xlsx、.xls、.csv</td><td>.xlsx、.csv（不支援舊版 .xls，請先另存為 .xlsx）</td></tr>
-        <tr><td>匯出 Excel</td><td>含各項統計表與圖表圖片</td><td>含各項統計表，<b>不含圖表圖片</b>（圖表請改匯出 HTML 報告）</td></tr>
-        <tr><td>匯出 HTML 報告</td><td>✓</td><td>✓（含圖表）</td></tr>
-        <tr><td>統計功能與教學頁</td><td>✓</td><td>✓ 完全相同</td></tr>
-        <tr><td>字型</td><td>網路字型</td><td>電腦內建字型，外觀略有差異</td></tr>
-        <tr><td>手機使用</td><td>✓ 可以直接使用</td><td>不建議：手機打開下載的 HTML 檔通常是「預覽」模式，不會執行網頁程式，無法上傳分析</td></tr>
-        <tr><td>更新</td><td>自動使用最新版</td><td>下載當下的版本；有新功能時需重新下載</td></tr>
+        <tr><td>需要網路</td><td data-l="網頁版"><span>需要（載入讀寫 Excel 的元件與字型）</span></td><td data-l="離線版"><span>不需要，完全不連外部網站</span></td></tr>
+        <tr><td>可讀取的檔案</td><td data-l="網頁版"><span>.xlsx、.xls、.csv</span></td><td data-l="離線版"><span>.xlsx、.csv（不支援舊版 .xls，請先另存為 .xlsx）</span></td></tr>
+        <tr><td>匯出 Excel</td><td data-l="網頁版"><span>含各項統計表與圖表圖片</span></td><td data-l="離線版"><span>含各項統計表，<b>不含圖表圖片</b>（圖表請改匯出 HTML 報告）</span></td></tr>
+        <tr><td>匯出 HTML 報告</td><td data-l="網頁版"><span>✓</span></td><td data-l="離線版"><span>✓（含圖表）</span></td></tr>
+        <tr><td>統計功能與教學頁</td><td data-l="網頁版"><span>✓</span></td><td data-l="離線版"><span>✓ 完全相同</span></td></tr>
+        <tr><td>字型</td><td data-l="網頁版"><span>網路字型</span></td><td data-l="離線版"><span>電腦內建字型，外觀略有差異</span></td></tr>
+        <tr><td>手機使用</td><td data-l="網頁版"><span>✓ 可以直接使用</span></td><td data-l="離線版"><span>不建議：手機打開下載的 HTML 檔通常是「預覽」模式，不會執行網頁程式，無法上傳分析</span></td></tr>
+        <tr><td>更新</td><td data-l="網頁版"><span>自動使用最新版</span></td><td data-l="離線版"><span>下載當下的版本；有新功能時需重新下載</span></td></tr>
       </tbody></table></div>
       <p class="mute" style="font-size:14px">兩個版本都只在你的瀏覽器裡處理資料，不會上傳檔案。</p>
       <div id="offlog"></div>
-      <button type="button" class="pri2" id="offbtn">下載離線版 HTML</button> <span id="offmsg" role="status"></span>
     </div></details>
   <nav class="vtabs" aria-label="頁面"><a href="#top" id="tab-tool">分析工具</a><a href="#learn" id="tab-learn">統計分析教學</a></nav>
   <p class="lead tool">上傳 Excel 或 CSV，自動判斷每個欄位是<b>連續變項（continuous variable）</b>或<b>類別變項（categorical variable）</b>並分別分析。可以選一個類別變項當<b>分組</b>，各組並排比較，或只看某個<b>子群</b>；結果可匯出成 Excel 或 HTML 報告。檔案只在你的瀏覽器裡處理，不會上傳。</p>
@@ -321,7 +321,7 @@ table.mini{font-size:14px;background:transparent}table.mini th,table.mini td{pad
 .offver{font-weight:400;color:var(--mute);margin-left:8px;font-size:13.5px}.newb{display:inline-block;background:var(--hot);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:1px 8px;margin-left:6px;vertical-align:middle}
 .updbar{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:light-dark(#e7f6ee,#0f3a2a);border:1.5px solid #23a26d;font-size:14.5px;max-width:90ch}.updbar button{min-height:36px;font-size:14px;margin-left:8px}
 .chlog{margin:4px 0 10px;padding-left:20px;font-size:14px}.chlog li{margin:2px 0}.chlog b{white-space:nowrap}
-.offdl{margin:10px 0 0;max-width:90ch}.offdl summary{cursor:pointer;font-weight:700;font-size:15px;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;background:var(--card);border:1.5px solid var(--line)}
+.offdl{margin:10px 0 0;max-width:90ch}.offact{margin:12px 0}#offbtn.hl{outline:3px solid var(--hot);outline-offset:3px}@media(max-width:600px){table.offtab thead{display:none}table.offtab tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}table.offtab td{display:block;border:0;padding:2px 0}table.offtab td:first-child{font-weight:700}table.offtab td[data-l]{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px}table.offtab td[data-l]::before{content:attr(data-l);font-size:13px;color:var(--mute)}}.offdl summary{cursor:pointer;font-weight:700;font-size:15px;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;background:var(--card);border:1.5px solid var(--line)}
 .offin{background:var(--card);border-radius:12px;padding:14px 16px;margin-top:8px;font-size:15px}.offin p{margin:0 0 10px}
 .offtab{font-size:14px}.offtab td:first-child{font-weight:600;white-space:nowrap}
 .pri2{background:var(--hot);color:#fff;border-color:var(--hot)}#offmsg{font-size:14px;font-weight:600}
@@ -638,7 +638,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
-const APPVER={"v": "202612050912", "date": "2026-12-05 09:12", "notes": [{"date": "2026-12-05 09:12", "text": "手機直式：統計方法建議的表格加上欄位名稱；修正 p < 0.001 的組合不顯示建議方法"}, {"date": "2026-12-05 09:10", "text": "網頁版連結改為 GitHub Pages"}, {"date": "2026-12-05 09:03", "text": "減少畫面閃爍：點選分組時不再讓結果區變淡，圖表直接更新；計算超過 0.3 秒才顯示「計算中」"}, {"date": "2026-12-05 09:01", "text": "手機開啟說明：網頁程式未執行時（如手機檔案預覽）會顯示原因與改用方式；手機上開啟離線版時建議改用網頁版"}, {"date": "2026-12-05 08:59", "text": "修正離線版在部分瀏覽器無法讀取 Excel 的問題：內建解壓縮功能、相容更多 .xlsx 格式，讀取失敗時顯示原因"}, {"date": "2026-12-05 08:55", "text": "分組變項可各自選擇類別：選 2 類以上用來分組比較，只選 1 類則作為篩選（例如依組別比較、只看女性）；修正網頁版匯出 Excel 沒有圖表的問題"}, {"date": "2026-12-05 08:49", "text": "新增版本時間顯示、更新提醒與「檢查更新」功能"}, {"date": "2026-12-05 08:45", "text": "首次推出離線版：內建 .xlsx／.csv 讀寫器，完全不連外部網站"}]};/*APPVER*/
+const APPVER={"v": "202612050914", "date": "2026-12-05 09:14", "notes": [{"date": "2026-12-05 09:14", "text": "「查看並下載」改為直接捲到下載按鈕；手機上的版本比較表改為直式排列"}, {"date": "2026-12-05 09:12", "text": "手機直式：統計方法建議的表格加上欄位名稱；修正 p < 0.001 的組合不顯示建議方法"}, {"date": "2026-12-05 09:10", "text": "網頁版連結改為 GitHub Pages"}, {"date": "2026-12-05 09:03", "text": "減少畫面閃爍：點選分組時不再讓結果區變淡，圖表直接更新；計算超過 0.3 秒才顯示「計算中」"}, {"date": "2026-12-05 09:01", "text": "手機開啟說明：網頁程式未執行時（如手機檔案預覽）會顯示原因與改用方式；手機上開啟離線版時建議改用網頁版"}, {"date": "2026-12-05 08:59", "text": "修正離線版在部分瀏覽器無法讀取 Excel 的問題：內建解壓縮功能、相容更多 .xlsx 格式，讀取失敗時顯示原因"}, {"date": "2026-12-05 08:55", "text": "分組變項可各自選擇類別：選 2 類以上用來分組比較，只選 1 類則作為篩選（例如依組別比較、只看女性）；修正網頁版匯出 Excel 沒有圖表的問題"}, {"date": "2026-12-05 08:49", "text": "新增版本時間顯示、更新提醒與「檢查更新」功能"}, {"date": "2026-12-05 08:45", "text": "首次推出離線版：內建 .xlsx／.csv 讀寫器，完全不連外部網站"}]};/*APPVER*/
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MISS=new Set(['','na','n/a','nan','null','none','.','-','—','missing','缺失','無資料','#n/a']);
@@ -1539,7 +1539,7 @@ const logHtml=()=>APPVER.notes.length?`<p style="margin:0"><b>更新紀錄</b></
 function versionUI(){if($('#offver'))$('#offver').innerHTML=APPVER.date?`更新於 ${esc(APPVER.date)}${fresh(APPVER.date)?'<span class=newb>NEW</span>':''}`:'';if($('#offlog'))$('#offlog').innerHTML=logHtml();
   let last=null;try{last=JSON.parse(localStorage.getItem(VKEY)||'null')}catch{}
   if(!window.OFFLINE&&last&&APPVER.v!=='dev'&&last.v!==APPVER.v&&$('#updbar')){const b=$('#updbar');b.hidden=false;b.innerHTML=`🔔 你在 ${esc(last.date||'先前')} 下載的離線版已有新版本（更新於 ${esc(APPVER.date)}），建議重新下載。<button type="button" id="updgo">查看並下載</button><button type="button" id="updx">知道了</button>`;
-    $('#updgo').onclick=()=>{$('#offdl').open=true;$('#offdl').scrollIntoView({block:'center'})};$('#updx').onclick=()=>{b.hidden=true;try{localStorage.setItem(VKEY,JSON.stringify({v:APPVER.v,date:APPVER.date}))}catch{}}}
+    $('#updgo').onclick=()=>{const d=$('#offdl'),k=$('#offbtn');d.open=true;d.scrollIntoView({block:'start'});k.classList.add('hl');k.focus({preventScroll:true});setTimeout(()=>k.classList.remove('hl'),2400)};$('#updx').onclick=()=>{b.hidden=true;try{localStorage.setItem(VKEY,JSON.stringify({v:APPVER.v,date:APPVER.date}))}catch{}}}
   $$('.appver').forEach(e=>{e.textContent=APPVER.date?`版本 ${APPVER.date}`:''})}
 async function checkUpdate(){const m=$('#chkmsg');m.textContent='檢查中…';try{const r=await fetch('https://raw.githubusercontent.com/cxrfile39-cell/stat/main/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const v=await r.json();
   if(v.v===APPVER.v){m.textContent=`已是最新版（${APPVER.date}）。`;return}
