@@ -640,7 +640,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 #tocl[hidden]{display:none}#toc{z-index:20}
 #tocl a{color:var(--ink);text-decoration:none;padding:7px 10px;border-radius:8px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
 #tocl a small{font-weight:400}
-#tocl a.sub{font-weight:400;padding:4px 10px 4px 24px;color:var(--mute);font-size:13px}
+#tocl a.sub{font-weight:400;padding:4px 10px 4px 24px;color:var(--mute);font-size:13px}.trow{display:flex;align-items:center;gap:2px}.trow>a{flex:1;min-width:0}.tx{flex:none;width:30px;height:30px;border:0;background:transparent;border-radius:8px;color:var(--mute);font-size:13px;cursor:pointer;transition:transform .15s}.tx:hover{background:var(--soft)}.tx[aria-expanded=true]{transform:rotate(90deg)}.tsub[hidden]{display:none}.tsub{display:flex;flex-direction:column;gap:1px}.tg{border-top:1px solid var(--line);padding:4px 0}.tt+.tg{border-top:0}.tgh>a{font:700 14.5px Inter,sans-serif;color:var(--ink)}.tg.cur .tgh>a{color:var(--hot)}.tg>.tsub{padding-left:6px}.tg>.tsub .tsub{padding-left:4px}
 #tocl a:hover,#tocl a:focus-visible{background:var(--soft)}
 #tocl a[aria-current=true]{background:var(--soft);color:var(--hot);box-shadow:inset 3px 0 0 var(--hot)}
 #tocl .tt{font:700 15px "Space Grotesk",Inter,sans-serif;padding:4px 10px 8px;color:var(--ink)}
@@ -664,7 +664,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
-const APPVER={"v": "202612060411", "date": "2026-12-06 04:11", "notes": [{"date": "2026-12-06 04:11", "text": "每個統計分析加上對應的 SAS 程式碼（可複製、可下載完整 .sas）；教學頁對照表加入 SAS 欄"}, {"date": "2026-12-05 20:39", "text": "每個統計分析加上 SPSS 操作路徑（依目前變數與分組）；教學頁對照表加入 SPSS 選單"}, {"date": "2026-12-05 12:28", "text": "每個統計分析加上對應的 R 程式碼（可複製、可下載完整 R 腳本）；教學頁新增 R 函式對照表；註明卡方不做 Yates 校正、Dunn 的 Holm 與 p.adjust() 相同"}, {"date": "2026-12-05 09:57", "text": "移除 GoatCounter 瀏覽人次統計"}, {"date": "2026-12-05 09:29", "text": "網頁版加入 GoatCounter 匿名瀏覽人次統計，頁尾顯示今日瀏覽人次（離線版不含）"}, {"date": "2026-12-05 09:14", "text": "「查看並下載」改為直接捲到下載按鈕；手機上的版本比較表改為直式排列"}, {"date": "2026-12-05 09:12", "text": "手機直式：統計方法建議的表格加上欄位名稱；修正 p < 0.001 的組合不顯示建議方法"}, {"date": "2026-12-05 09:10", "text": "網頁版連結改為 GitHub Pages"}, {"date": "2026-12-05 09:03", "text": "減少畫面閃爍：點選分組時不再讓結果區變淡，圖表直接更新；計算超過 0.3 秒才顯示「計算中」"}, {"date": "2026-12-05 09:01", "text": "手機開啟說明：網頁程式未執行時（如手機檔案預覽）會顯示原因與改用方式；手機上開啟離線版時建議改用網頁版"}]};/*APPVER*/
+const APPVER={"v": "202612060423", "date": "2026-12-06 04:23", "notes": [{"date": "2026-12-06 04:23", "text": "目錄同時列出「分析工具」與「統計分析教學」兩個分頁，各層細項點 ▸ 才展開；點另一分頁的項目會直接切換並跳到該處"}, {"date": "2026-12-06 04:11", "text": "每個統計分析加上對應的 SAS 程式碼（可複製、可下載完整 .sas）；教學頁對照表加入 SAS 欄"}, {"date": "2026-12-05 20:39", "text": "每個統計分析加上 SPSS 操作路徑（依目前變數與分組）；教學頁對照表加入 SPSS 選單"}, {"date": "2026-12-05 12:28", "text": "每個統計分析加上對應的 R 程式碼（可複製、可下載完整 R 腳本）；教學頁新增 R 函式對照表；註明卡方不做 Yates 校正、Dunn 的 Holm 與 p.adjust() 相同"}, {"date": "2026-12-05 09:57", "text": "移除 GoatCounter 瀏覽人次統計"}, {"date": "2026-12-05 09:29", "text": "網頁版加入 GoatCounter 匿名瀏覽人次統計，頁尾顯示今日瀏覽人次（離線版不含）"}, {"date": "2026-12-05 09:14", "text": "「查看並下載」改為直接捲到下載按鈕；手機上的版本比較表改為直式排列"}, {"date": "2026-12-05 09:12", "text": "手機直式：統計方法建議的表格加上欄位名稱；修正 p < 0.001 的組合不顯示建議方法"}, {"date": "2026-12-05 09:10", "text": "網頁版連結改為 GitHub Pages"}, {"date": "2026-12-05 09:03", "text": "減少畫面閃爍：點選分組時不再讓結果區變淡，圖表直接更新；計算超過 0.3 秒才顯示「計算中」"}]};/*APPVER*/
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MISS=new Set(['','na','n/a','nan','null','none','.','-','—','missing','缺失','無資料','#n/a']);
@@ -1119,22 +1119,30 @@ function renderCards(){
 }
 let VIEW='tool';
 function setView(){const h=location.hash.slice(1),v=h==='learn'||h.startsWith('learn-')?'learn':'tool';
-  if(v!==VIEW){VIEW=v;document.body.dataset.view=v;renderToc();if(h==='learn')scrollTo(0,0)}
+  if(v!==VIEW){VIEW=v;document.body.dataset.view=v;TOCX.add('g:'+v);renderToc();if(h==='learn'||h==='top'||!h)scrollTo(0,0);else{const el=document.getElementById(h);if(el)el.scrollIntoView()}}
   $('#tab-tool').toggleAttribute('aria-current',v==='tool');$('#tab-learn').toggleAttribute('aria-current',v==='learn');
   if(v==='tool')$('#tab-tool').setAttribute('aria-current','page');else $('#tab-learn').setAttribute('aria-current','page')}
-function renderToc(){if(VIEW==='learn'){const L=$$('#learn section').filter(x=>x.querySelector('h2')).map(s=>[s.id,s.querySelector('h2').textContent]);
-    $('#learnnav').innerHTML=`<a href="#learn">↑ 頂部</a>`+L.map(([id,t])=>`<a href="#${id}">${esc(t.replace(/\s+[A-Za-z][^]*$/,''))}</a>`).join('')+`<a href="#top">← 分析工具</a>`;
-    $('#tocl').innerHTML='<div class=tt>統計分析教學</div><a href="#learn">↑ 回到頂部</a>'+L.map(([id,t])=>`<a href="#${id}">${esc(t)}</a>`).join('')+'<a href="#top" style="margin-top:10px">← 回到分析工具</a>';spy();return}
-const sub=q=>$$(q).filter(e=>e.id).map(e=>[e.id,e.querySelector('h3')?.textContent||'']);
-  const L=[['top','↑ 回到頂部'],SH.sec.ov&&['ov','資料概覽'],SH.sec.ai&&['advise','統計方法建議'],SH.sec.t1&&['t1sec','描述統計總表'],SH.sec.cont&&['contsec','連續變項 Continuous',sub('#cont .card')],SH.sec.cat&&['catsec','類別變項 Categorical',sub('#cat .card')],SH.sec.adv&&['adv','進階圖表',sub('#advcards .card')]].filter(Boolean);
-  $('#secnav').innerHTML=L.map(([id,t])=>`<a href="#${id}">${id==='top'?'↑ 頂部':t}</a>`).join('');
-  $('#tocl').innerHTML='<div class=tt>目錄</div>'+L.map(([id,t,vs])=>`<a href="#${id}">${t}${vs?` <small>${vs.length}</small>`:''}</a>`+(vs||[]).map(([h,n])=>`<a class=sub href="#${h}">${esc(n)}</a>`).join('')).join('');
+const TOCX=new Set(['g:'+(location.hash.slice(1)==='learn'||location.hash.startsWith('#learn-')?'learn':'tool')]);
+function tocRow(href,label,kids,key,cnt){const open=TOCX.has(key);
+  return `<div class=trow><a href="#${href}">${label}${cnt!=null?` <small>${cnt}</small>`:''}</a>${kids&&kids.length?`<button type=button class=tx data-k="${esc(key)}" aria-expanded="${open}" aria-label="展開細項">▸</button>`:''}</div>`+(kids&&kids.length?`<div class=tsub${open?'':' hidden'}>${kids.map(([h,n])=>`<a class=sub href="#${h}">${esc(n)}</a>`).join('')}</div>`:'')}
+function renderToc(){
+  const LL=$$('#learn section').filter(x=>x.querySelector('h2')).map(sec=>{const ht=h=>[...h.childNodes].filter(n=>!(n.classList&&n.classList.contains('en'))).map(n=>n.textContent).join('').trim();const kids=[...sec.querySelectorAll(':scope > h3, [id^="learn-wf-"]')].map((h,k)=>{if(!h.id)h.id=`${sec.id}-h${k+1}`;const t=h.matches('h3')?ht(h):`${h.querySelector('.wfdot b')?.textContent||k+1}. ${ht(h.querySelector('h3'))}`;return [h.id,t]});return [sec.id,sec.querySelector('h2').textContent.replace(/\s+[A-Za-z][^]*$/,''),kids]});
+  const sub=q=>$$(q).filter(e=>e.id).map(e=>[e.id,e.querySelector('h3')?.textContent||'']);
+  const TL=[SH.sec.ov&&['ov','資料概覽'],SH.sec.ai&&['advise','統計方法建議'],SH.sec.t1&&['t1sec','描述統計總表'],SH.sec.cont&&['contsec','連續變項 Continuous',sub('#cont .card')],SH.sec.cat&&['catsec','類別變項 Categorical',sub('#cat .card')],SH.sec.adv&&['adv','進階圖表',sub('#advcards .card')]].filter(Boolean);
+  if(VIEW==='learn')$('#learnnav').innerHTML=`<a href="#learn">↑ 頂部</a>`+LL.map(([id,t])=>`<a href="#${id}">${esc(t.replace(/\s+[A-Za-z][^]*$/,''))}</a>`).join('')+`<a href="#top">← 分析工具</a>`;
+  else $('#secnav').innerHTML=[['top','↑ 頂部'],...TL].map(([id,t])=>`<a href="#${id}">${t}</a>`).join('')+`<a href="#learn">統計教學 →</a>`;
+  const grp=(g,title,href,body)=>{const open=TOCX.has('g:'+g);return `<div class="tg${VIEW===g?' cur':''}"><div class="trow tgh"><a href="#${href}">${title}</a><button type=button class=tx data-k="g:${g}" aria-expanded="${open}" aria-label="展開${title}">▸</button></div><div class=tsub${open?'':' hidden'}>${body}</div></div>`};
+  $('#tocl').innerHTML='<div class=tt>目錄</div>'+
+    grp('tool','分析工具','top',TL.map(([id,t,vs])=>tocRow(id,t,vs,'s:'+id,vs&&vs.length?vs.length:null)).join(''))+
+    grp('learn','統計分析教學','learn',LL.map(([id,t,kids])=>tocRow(id,esc(t),kids,'s:'+id)).join(''));
   spy();
 }
+$('#tocl').addEventListener('click',e=>{const b=e.target.closest('.tx');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.k,o=!TOCX.has(k);o?TOCX.add(k):TOCX.delete(k);b.setAttribute('aria-expanded',o);b.parentElement.nextElementSibling.hidden=!o},true);
 function spy(){
   for(const sel of ['#tocl a','#secnav a','#learnnav a']){const links=$$(sel);let cur=null;
-    for(const a of links){if(VIEW==='learn'&&a.getAttribute('href')==='#top')continue;const el=document.getElementById(a.getAttribute('href').slice(1));if(el&&!el.closest('[hidden]')&&el.getBoundingClientRect().top<160)cur=a}
+    for(const a of links){if(VIEW==='learn'&&a.getAttribute('href')==='#top')continue;const el=document.getElementById(a.getAttribute('href').slice(1));if(el&&!el.closest('[hidden]')&&(el.offsetParent||el.id==='top')&&el.getBoundingClientRect().top<160)cur=a}
     links.forEach(a=>a.setAttribute('aria-current',a===cur));
+    if(sel==='#tocl a'&&cur){let t=cur.closest('.tsub');while(t&&t.hidden){const r=t.previousElementSibling?.querySelector('a');if(r)r.setAttribute('aria-current','true');t=t.parentElement.closest('.tsub')}}
     if(cur&&sel!=='#tocl a'&&cur.dataset.on!=='1'){links.forEach(a=>delete a.dataset.on);cur.dataset.on='1';const nav=cur.parentElement;if(nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:cur.offsetLeft-nav.clientWidth/2+cur.offsetWidth/2,behavior:'smooth'})}}
 }
 let spyQ=0;addEventListener('hashchange',setView);
