@@ -34,7 +34,7 @@
 
 ## 使用方式
 
-- **網頁版**：用瀏覽器開啟 `index.html`。讀取 Excel 時會從 cdnjs 載入 [SheetJS](https://sheetjs.com/)，匯出含圖的 Excel 時會載入 [ExcelJS](https://github.com/exceljs/exceljs)；若載入失敗會自動改用內建的讀寫器。
+- **網頁版**：直接開啟 <https://cxrfile39-cell.github.io/stat/>（GitHub Pages），或用瀏覽器開啟 `index.html`。讀取 Excel 時會從 cdnjs 載入 [SheetJS](https://sheetjs.com/)，匯出含圖的 Excel 時會載入 [ExcelJS](https://github.com/exceljs/exceljs)；若載入失敗會自動改用內建的讀寫器。
 - **離線版**：下載 `offline.html`，用瀏覽器直接開啟，完全不連線到任何外部網站。
 
 | 項目 | 網頁版 | 離線版 |
