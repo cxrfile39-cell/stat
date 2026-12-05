@@ -46,7 +46,7 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
 </style>
 <header class="band top" id="top"><div class="wrap">
   <h1>Excel 欄位分析器</h1>
-  <p class="lead">上傳 Excel 或 CSV，自動判斷每個欄位是<b>連續變項</b>或<b>類別變項</b>並分別分析。可以選一個類別變項當<b>分組</b>，各組並排比較，或只看某個<b>子群</b>；結果可匯出成 Excel 或 HTML 報告。檔案只在你的瀏覽器裡處理，不會上傳。</p>
+  <p class="lead">上傳 Excel 或 CSV，自動判斷每個欄位是<b>連續變項（continuous variable）</b>或<b>類別變項（categorical variable）</b>並分別分析。可以選一個類別變項當<b>分組</b>，各組並排比較，或只看某個<b>子群</b>；結果可匯出成 Excel 或 HTML 報告。檔案只在你的瀏覽器裡處理，不會上傳。</p>
   <div class="drop" id="drop">
     <div>
       <h3 style="font-size:22px">把檔案拖進這裡</h3>
@@ -164,6 +164,7 @@ td.ex{color:var(--mute);font-size:14px;max-width:280px;overflow:hidden;text-over
 select.ty{min-height:40px;font-weight:600}select.ty.cont{border-color:var(--bar)}select.ty.cat{border-color:var(--hot)}select.ty.skip{opacity:.6}
 .rule{font-size:14px;margin-top:12px;max-width:80ch}
 .scope{margin:8px 0 0;font-weight:600;color:var(--mute)}
+h2 .en{font:500 .6em Inter,sans-serif;color:var(--mute);margin-left:6px;white-space:nowrap}
 #coldet summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 16px;background:var(--card);border-radius:12px;list-style-position:inside}
 #coldet[open] summary{border-radius:12px 12px 0 0}
 .on1{color:var(--hot);font-weight:700}
@@ -222,14 +223,33 @@ table.mini{font-size:14px;background:transparent}table.mini th,table.mini td{pad
 .note{font-size:13px;margin:0;color:var(--mute)}.empty{background:var(--card);border-radius:14px;padding:24px;color:var(--mute)}
 </style>
 <section class="band" id="contsec" style="padding-top:0"><div class="wrap">
-  <h2>連續變項</h2>
+  <h2>連續變項 <small class=en>Continuous variables</small></h2>
   <p class="scope"></p><div class="lgd lg"></div>
   <div class="cards" id="cont"></div>
 </div></section>
 <section class="band" id="catsec" style="padding-top:0"><div class="wrap">
-  <h2>類別變項</h2>
+  <h2>類別變項 <small class=en>Categorical variables</small></h2>
   <p class="scope"></p><div class="lgd lg"></div>
   <div class="cards" id="cat"></div>
+</div></section>
+
+<style>
+.advpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:16px}
+.advt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-content:start;background:var(--card);border-radius:14px;padding:14px 16px;cursor:pointer;border:2px solid transparent;transition:border-color .15s}
+.advt:has(input:checked){border-color:var(--hot)}
+.advt input{width:20px;height:20px;accent-color:var(--hot);margin:2px 0 0;grid-row:span 3}
+.advt b{font-size:16px}.advt span{font-size:14px;color:var(--mute);line-height:1.5}.advt small{font-size:13px;color:var(--hot);font-weight:600}
+.acards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px;margin-top:18px}
+.actl{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;align-items:center}.actl select{min-height:40px;max-width:100%}
+.ainfo{margin:0;font-size:14px;font-weight:600}
+.fig .gd{stroke:var(--line);stroke-dasharray:2 3}.fig .ink{stroke:var(--ink)}.fig .inkf{fill:var(--ink)}.fig .lbl{fill:var(--ink);font-weight:600}
+</style>
+<section class="band" id="adv" style="padding-top:0"><div class="wrap">
+  <h2>進階圖表</h2>
+  <p class="scope"></p>
+  <p class="mute" style="margin:6px 0 0;max-width:80ch">勾選想看的圖表種類，下方就會出現對應的圖。每種圖都會跟著目前的分組與範圍變化，也會一起匯出到 Excel 與 HTML 報告。</p>
+  <div class="advpick" id="advpick"></div>
+  <div class="acards" id="advcards"></div>
 </div></section>
 
 <style>
@@ -267,20 +287,20 @@ table.mini{font-size:14px;background:transparent}table.mini th,table.mini td{pad
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MISS=new Set(['','na','n/a','nan','null','none','.','-','—','missing','缺失','無資料','#n/a']);
-const TL={cont:'連續',cat:'類別',skip:'排除'};
+const TL={cont:'連續 Continuous',cat:'類別 Categorical',skip:'排除 Excluded'};
 const GC=['#ff2e7e','#1f8fbf','#e8a317','#23a26d','#7d5cf5','#e0642c','#3fb8c9','#b04f8a'];
 let wb=null,fname='',cols=[],N=0,ALL=[],src='',group='',sub='',t1g='',sel=new Set,mode='cmp',gvars=[],GV=null;
-const EX={cont:[],cat:[],catHead:[]};
-const DEF={sec:{ov:1,t1:1,cont:1,cat:1},t1:{p:1},st:{n:1,miss:1,mean:1,sd:1,med:1,iqr:1,range:1,sk:0,out:0},fig:{cf:1,kf:1,ksum:1,note:0}};
+const EX={cont:[],cat:[],catHead:[],ac:[],cc:[],kc:[]};
+const DEF={adv:{sc:0,hm:0,eb:0,vi:0,qq:0,st:0},sec:{ov:1,t1:1,cont:1,cat:1,adv:1},t1:{p:1},st:{n:1,miss:1,mean:1,sd:1,med:1,iqr:1,range:1,sk:0,out:0},fig:{cf:1,kf:1,ksum:1,note:0}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let SH=clone(DEF);
 try{const s=JSON.parse(localStorage.getItem('xa-show-v1')||'null');if(s)for(const g in DEF)Object.assign(SH[g],s[g]||{})}catch{}
 const saveSH=()=>{try{localStorage.setItem('xa-show-v1',JSON.stringify(SH))}catch{}};
-const OPTS=[['opt2',[['顯示區塊',[['sec.ov','資料概覽'],['sec.t1','描述統計總表'],['sec.cont','連續變項'],['sec.cat','類別變項']]],['總表',[['t1.p','p 值欄（有分組時）']]]]],
+const OPTS=[['opt2',[['顯示區塊',[['sec.ov','資料概覽'],['sec.t1','描述統計總表'],['sec.cont','連續變項 Continuous'],['sec.cat','類別變項 Categorical'],['sec.adv','進階圖表']]],['總表',[['t1.p','p 值欄（有分組時）']]]]],
   ['opt3',[['連續變項卡片',[['fig.cf','圖（直方圖／盒鬚圖）'],['st.n','有效 n'],['st.miss','缺失'],['st.mean','平均'],['st.sd','標準差'],['st.med','中位數'],['st.iqr','IQR'],['st.range','最小 – 最大'],['st.sk','偏態'],['st.out','離群值']]],
     ['類別變項卡片',[['fig.kf','長條圖'],['fig.ksum','摘要數字（n、缺失、類別數、眾數）']]],['其他',[['fig.note','卡片下方的說明文字']]]]]];
 function renderOpts(){for(const [id,gs] of OPTS)$('#'+id).innerHTML=gs.map(([t,it])=>`<fieldset><legend>${t}</legend>${it.map(([k,l])=>{const [a,b]=k.split('.');return `<label class=ck><input type=checkbox data-s="${k}"${SH[a][b]?' checked':''}>${l}</label>`}).join('')}</fieldset>`).join('')}
-const SEC={ov:'#ov',t1:'#t1sec',cont:'#contsec',cat:'#catsec'};
+const SEC={ov:'#ov',t1:'#t1sec',cont:'#contsec',cat:'#catsec',adv:'#adv'};
 const applySec=()=>{for(const k in SEC)$(SEC[k]).hidden=!SH.sec[k]};
 function renderVlist(){
   $('#vlist').innerHTML=cols.map((c,i)=>`<div class=vr data-n="${esc(c.name.toLowerCase())}"><label class=ck><input type=checkbox data-v="${i}"${c.show?' checked':''}><span>${esc(c.name)}${c.type==='skip'?`<small class=why>${c.why&&c.auto==='skip'?'自動排除：'+esc(c.why)+'。':'已設為排除。'}勾選即可改為${c.numShare>=.95?'連續':'類別'}並分析。</small>`:''}</span></label><select class="ty ${c.type}" data-i="${i}" aria-label="${esc(c.name)} 的類型">${Object.entries(TL).map(([k,l])=>`<option value="${k}"${k===c.type?' selected':''}>${l}${k===c.auto?'（自動）':''}</option>`).join('')}</select></div>`).join('');
@@ -288,7 +308,7 @@ function renderVlist(){
 const filterV=()=>{const q=$('#vq').value.trim().toLowerCase();$$('#vlist .vr').forEach(r=>{r.hidden=!!q&&!r.dataset.n.includes(q)})};
 const vcount=()=>{const n=cols.filter(c=>c.show).length,off=cols.filter(c=>!c.show&&c.type!=='skip').length;$('#vcount').textContent=`已選 ${n} / ${cols.length}`;$('#setb').textContent=off?`顯示設定（${off} 個未選）`:'顯示設定'};
 const showErr=(where,e)=>{console.error(e);const m=`<p class=empty style="color:var(--hot)">${where}產生時發生錯誤：${esc(e&&e.message||e)}。請把這段訊息回報給開發者。</p>`;if(where==='總表')$('#t1').innerHTML=`<tbody><tr><td>${m}</td></tr></tbody>`;else{$('#cont').innerHTML=m;$('#cat').innerHTML=''}};
-const renderAnalysis=()=>{try{renderT1()}catch(e){showErr('總表',e)}try{renderCards()}catch(e){showErr('變項卡片',e)}};
+const renderAnalysis=()=>{try{renderT1()}catch(e){showErr('總表',e)}try{renderCards()}catch(e){showErr('變項卡片',e)}try{renderAdv()}catch(e){console.error(e);$('#advcards').innerHTML=`<p class=empty style="color:var(--hot)">進階圖表產生時發生錯誤：${esc(e&&e.message||e)}</p>`}};
 const status=t=>{$('#status').textContent=t};
 const pad=n=>String(n).padStart(2,'0');
 const clean=v=>{
@@ -400,7 +420,7 @@ function renderAll(){
     :`<span class=hint>在「分組變項」勾選一個或多個類別變項，就能分組比較、合併檢視或只看單一子群。</span>`;
   const A=act(),cont=cols.filter(c=>c.type==='cont'),cat=cols.filter(c=>c.type==='cat'),cells=A.length*cols.length,miss=cols.reduce((a,c)=>a+A.filter(i=>c.raw[i]===null).length,0);
   $('#src').textContent=src?`目前資料：${src}`:'';
-  $('#figs').innerHTML=[[A.length.toLocaleString(),sub?'子群資料列':'資料列'],[cols.length,'欄位'],[cont.length,'連續變項'],[cat.length,'類別變項'],[pct(miss,cells),'缺失比例']]
+  $('#figs').innerHTML=[[A.length.toLocaleString(),sub?'子群資料列':'資料列'],[cols.length,'欄位'],[cont.length,'連續變項 Continuous'],[cat.length,'類別變項 Categorical'],[pct(miss,cells),'缺失比例']]
     .map(([v,l])=>`<div class=fg><b>${esc(v)}</b><span>${l}</span></div>`).join('');
   $('#cols').innerHTML=`<thead><tr><th>欄位</th><th>類型</th><th>分析</th><th class=n>有效 n</th><th class=n>缺失</th><th class=n>相異值</th><th>範例值</th><th>備註</th></tr></thead><tbody>`+
     cols.map((c,i)=>{const ex=[...new Set(c.raw.filter(v=>v!==null).map(String))].slice(0,4).join(' · ');
@@ -461,10 +481,10 @@ function renderCards(){
   const gnote=g?`<span class=mute style="font-weight:400">分組變項「${esc(group)}」${cmp?'用來分組':'用來篩選子群'}，不另列卡片。</span>`:'';
   $$('.lg').forEach(e=>{e.innerHTML=lg+gnote});
   const dl=a=>a.length?`<dl class=st>${a.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:'';
-  const head=(c,t)=>`<header><h3>${esc(c.name)}</h3><span class="tag${t==='類別'?' c':''}">${t}</span></header>`;
+  const head=(c,t)=>`<header><h3>${esc(c.name)}</h3><span class="tag${t==='類別'?' c':''}">${t} ${t==='類別'?'Categorical':'Continuous'}</span></header>`;
   const xrow=(n,grp,d,miss,p,test)=>[n,grp,d?d.n:0,miss,r4(d?.m),r4(d?.sd),r4(d?.med),r4(d?.q1),r4(d?.q3),r4(d?.min),r4(d?.max),r4(d?.sk),d?d.out:'',p==null?'':r4(p),test];
   const none=(k,t)=>`<p class=empty>${cols.some(c=>c.type===k&&!isG(c))?`目前沒有勾選任何${t}變項，可在上方「顯示設定」勾選。`:`沒有${t}變項。可以在「顯示設定」把欄位改成「${t}」。`}</p>`;
-  const jobs=[];EX.cont=[];EX.cat=[];EX.cc=[];EX.kc=[];
+  const jobs=[],meta=[];EX.cont=[];EX.cat=[];EX.cc=[];EX.kc=[];
   EX.catHead=cmp?['變項','類別',...parts.flatMap(p=>[`${p.l} n`,`${p.l} %`]),'p 值','檢定']:['變項','範圍','類別','n','%'];
   $('#cont').innerHTML=cont.length?cont.map((c,i)=>{
     const num=ix=>ix.map(j=>toNum(c.raw[j])).filter(Number.isFinite),mis=ix=>ix.filter(j=>c.raw[j]===null).length,d=desc(num(A));
@@ -473,18 +493,18 @@ function renderCards(){
     if(cmp){
       const gs=parts.map(p=>num(p.ix)),dd=gs.map(desc),[p,test]=cmpCont(gs,sk),cm=S.mean||S.sd,cq=S.med||S.iqr;
       parts.forEach((pp,k)=>EX.cont.push(xrow(c.name,pp.l,dd[k],mis(pp.ix),k?null:p,k?'':test)));
-      if(F.cf)jobs[i]=s=>boxes(s,dd,parts.map(p=>p.l));
+      if(F.cf)jobs[i]=s=>boxes(s,dd,parts.map(p=>p.l));meta[i]={s:`${test}：p = ${pv(p)}${sk?'（整體偏態明顯，採無母數檢定）':''}`,f:'盒子為 IQR（Q1–Q3），粗直線＝中位數，空心圓＝平均，小圈＝離群值（超出 1.5×IQR）。'};
       return `<article class=card>${head(c,'連續')}${F.cf?`<div class=fig style="min-height:${40+parts.length*36}px"><svg data-k="${i}" role="img" aria-label="${esc(c.name)} 各組盒鬚圖"></svg></div>`:''}
         ${S.n||cm||cq?`<div class=scroll><table class=mini><thead><tr><th>組別</th>${S.n?'<th class=n>n</th>':''}${cm?'<th class=n>平均 ± SD</th>':''}${cq?'<th class=n>中位數 [IQR]</th>':''}</tr></thead><tbody>${parts.map((pp,k)=>{const e=dd[k];return `<tr><td><i class=dot style="background:${GC[k%8]}"></i>${esc(pp.l)}</td>${S.n?`<td class=n>${e?e.n:0}</td>`:''}${cm?`<td class=n>${e?`${esc(fmt(e.m))} ± ${esc(fmt(e.sd))}`:'—'}</td>`:''}${cq?`<td class=n>${e?`${esc(fmt(e.med))} [${esc(fmt(e.q1))}, ${esc(fmt(e.q3))}]`:'—'}</td>`:''}</tr>`}).join('')}</tbody></table></div>`:''}
         <p class=note>${test}：p = <b${p!=null&&p<.05?' class=sig':''}>${esc(pv(p))}</b>${F.note?`${sk?'（整體偏態明顯，採無母數檢定）':''}。盒子為 IQR，粗線為中位數，空心圓為平均。`:''}</p></article>`;
     }
     EX.cont.push(xrow(c.name,scope,d,mis(A),null,''));
-    if(F.cf)jobs[i]=s=>hist(s,d);
+    if(F.cf)jobs[i]=s=>hist(s,d);meta[i]={s:`n = ${d.n}，平均 ${fmt(d.m)} ± ${fmt(d.sd)}，中位數 ${fmt(d.med)} [${fmt(d.q1)}, ${fmt(d.q3)}]`,f:'上方盒鬚圖：盒子為 IQR，粉紅線＝中位數，圓點＝平均，空心圈＝離群值（超出 1.5×IQR）。下方為直方圖，縱軸為筆數，橫軸標示最小與最大值。'};
     const bad=A.length-mis(A)-d.n,shape=a<.5?'近似對稱':a<1?'輕度偏斜':'明顯偏斜，建議用中位數 [IQR] 描述、無母數檢定';
     const items=[['n','有效 n',d.n],['miss','缺失',`${mis(A)} (${pct(mis(A),A.length)})`],['mean','平均',fmt(d.m)],['sd','標準差',fmt(d.sd)],['med','中位數',fmt(d.med)],['iqr','IQR',`${fmt(d.q1)} – ${fmt(d.q3)}`],['range','最小 – 最大',`${fmt(d.min)} – ${fmt(d.max)}`],['sk','偏態',fmt(d.sk)],['out','離群值',`${d.out} 筆`]].filter(x=>S[x[0]]).map(x=>[x[1],x[2]]);
     return `<article class=card>${head(c,'連續')}${F.cf?`<div class=fig><svg data-k="${i}" role="img" aria-label="${esc(c.name)} 的直方圖與盒鬚圖"></svg></div>`:''}`+dl(items)+
       (F.note?`<p class=note>分布：${d.sk>0&&a>=.5?'右':d.sk<0&&a>=.5?'左':''}${shape}。${F.cf?'上方盒鬚圖：粉紅線為中位數、圓點為平均。':''}${bad?` 另有 ${bad} 筆非數字已略過。`:''}</p>`:'')+`</article>`}).join(''):none('cont','連續');
-  cont.forEach((c,i)=>{if(jobs[i])EX.cc.push({t:c.name,f:jobs[i],h:cmp?40+parts.length*36:220})});
+  cont.forEach((c,i)=>{if(jobs[i])EX.cc.push({t:c.name,f:jobs[i],h:cmp?40+parts.length*36:220,s:meta[i].s,n:meta[i].f})});
   $$('#cont svg[data-k]').forEach(s=>{const f=jobs[+s.dataset.k];if(f){draws.set(s,()=>f(s));ro.observe(s)}});
   $('#cat').innerHTML=cat.length?cat.map(c=>{
     const fr=freq(c,A),miss=A.filter(j=>c.raw[j]===null).length,nv=A.length-miss;
@@ -495,7 +515,7 @@ function renderCards(){
       const r=chisq(fr.map(([k])=>G.map(s=>s.m.get(k)||0))),test=r?.warn?'卡方檢定（期望值偏小，建議 Fisher）':'卡方檢定';
       fr.forEach(([l],k)=>EX.cat.push([c.name,l,...G.flatMap(s=>[s.m.get(l)||0,s.t?r4((s.m.get(l)||0)/s.t*100):'']),k?'':r?r4(r.p):'',k?'':test]));
       const mxp=Math.max(...top.flatMap(([l])=>G.map(s=>s.t?(s.m.get(l)||0)/s.t:0)))||1;
-      if(F.kf)EX.kc.push({t:c.name,groups:parts.map(p=>p.l),rows:top.map(([l])=>[l,G.map(s=>{const n=s.m.get(l)||0;return [n,s.t?n/s.t:0]})])});
+      if(F.kf)EX.kc.push({t:c.name,s:`${test}：p = ${pv(r?r.p:null)}`,n:`數字為 n（組內 %），百分比以各組的有效值為分母。${fr.length>15?`只列前 15 類，另有 ${fr.length-15} 類。`:''}`,groups:parts.map(p=>p.l),rows:top.map(([l])=>[l,G.map(s=>{const n=s.m.get(l)||0;return [n,s.t?n/s.t:0]})])});
       const body=F.kf?`<div>${top.map(([l])=>`<div class=lv><span class=bl title="${esc(l)}">${esc(l)}</span><div class=gbs>${G.map((s,k)=>{const n=s.m.get(l)||0,q=s.t?n/s.t:0;return `<div class=gb><span class=bt><i style="width:${(q/mxp*100).toFixed(1)}%;background:${GC[k%8]}"></i></span><span class=bv>${n} <small>${pct(n,s.t)}</small></span></div>`}).join('')}</div></div>`).join('')}</div>`
         :`<div class=scroll><table class=mini><thead><tr><th>類別</th>${parts.map((p,k)=>`<th class=n><i class=dot style="background:${GC[k%8]}"></i>${esc(p.l)}</th>`).join('')}</tr></thead><tbody>${top.map(([l])=>`<tr><td>${esc(l)}</td>${G.map(s=>`<td class=n>${s.m.get(l)||0} <small>${pct(s.m.get(l)||0,s.t)}</small></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
       return `<article class=card>${head(c,'類別')}${body}
@@ -504,18 +524,17 @@ function renderCards(){
     fr.forEach(([l,n])=>EX.cat.push([c.name,scope,l,n,r4(n/nv*100)]));
     const mx=Math.max(...top.map(x=>x[1])),rest=fr.slice(15).reduce((a,x)=>a+x[1],0),few=fr.filter(x=>x[1]<5).length;
     const row=(l,n)=>`<div class=br><span class=bl title="${esc(l)}">${esc(l)}</span><span class=bt><i style="width:${(n/mx*100).toFixed(1)}%"></i></span><span class=bv>${n} <small>${pct(n,nv)}</small></span></div>`;
-    if(F.kf)EX.kc.push({t:c.name,rows:[...top.map(([l,n])=>[l,[[n,n/nv]]]),...(rest?[[`其他 ${fr.length-15} 類`,[[rest,rest/nv]]]]:[])]});
+    if(F.kf)EX.kc.push({t:c.name,s:`有效 n = ${nv}，缺失 ${miss}，${fr.length} 個類別`,n:`數字為 n（%），百分比以有效值為分母。${rest?`第 16 類之後併為「其他」。`:''}`,rows:[...top.map(([l,n])=>[l,[[n,n/nv]]]),...(rest?[[`其他 ${fr.length-15} 類`,[[rest,rest/nv]]]]:[])]});
     const list=F.kf?`<div class=bars>${top.map(([l,n])=>row(l,n)).join('')}${rest?row(`其他 ${fr.length-15} 類`,rest):''}</div>`:dl(top.map(([l,n])=>[esc(l),`${n}（${pct(n,nv)}）`]));
     return `<article class=card>${head(c,'類別')}${list}`+
       (F.ksum?dl([['有效 n',nv],['缺失',`${miss} (${pct(miss,A.length)})`],['類別數',fr.length],['眾數',`${mode[0]}（${pct(mode[1],nv)}）`]]):'')+
       (F.note&&few?`<p class=note>${few} 個類別少於 5 筆，分析時可考慮合併。</p>`:'')+`</article>`}).join(''):none('cat','類別');
   $$('#cont .card').forEach((el,k)=>{el.id='v'+cols.indexOf(cont[k])});$$('#cat .card').forEach((el,k)=>{el.id='v'+cols.indexOf(cat[k])});
-  renderToc(cont,cat);
 }
-function renderToc(cont,cat){
-  const L=[['top','↑ 回到頂部'],SH.sec.ov&&['ov','資料概覽'],SH.sec.t1&&['t1sec','描述統計總表'],SH.sec.cont&&['contsec','連續變項',cont],SH.sec.cat&&['catsec','類別變項',cat]].filter(Boolean);
+function renderToc(){const sub=q=>$$(q).filter(e=>e.id).map(e=>[e.id,e.querySelector('h3')?.textContent||'']);
+  const L=[['top','↑ 回到頂部'],SH.sec.ov&&['ov','資料概覽'],SH.sec.t1&&['t1sec','描述統計總表'],SH.sec.cont&&['contsec','連續變項 Continuous',sub('#cont .card')],SH.sec.cat&&['catsec','類別變項 Categorical',sub('#cat .card')],SH.sec.adv&&['adv','進階圖表',sub('#advcards .card')]].filter(Boolean);
   $('#secnav').innerHTML=L.map(([id,t])=>`<a href="#${id}">${id==='top'?'↑ 頂部':t}</a>`).join('');
-  $('#tocl').innerHTML='<div class=tt>目錄</div>'+L.map(([id,t,vs])=>`<a href="#${id}">${t}${vs?` <small>${vs.length}</small>`:''}</a>`+(vs||[]).map(c=>`<a class=sub href="#v${cols.indexOf(c)}">${esc(c.name)}</a>`).join('')).join('');
+  $('#tocl').innerHTML='<div class=tt>目錄</div>'+L.map(([id,t,vs])=>`<a href="#${id}">${t}${vs?` <small>${vs.length}</small>`:''}</a>`+(vs||[]).map(([h,n])=>`<a class=sub href="#${h}">${esc(n)}</a>`).join('')).join('');
   spy();
 }
 function spy(){
@@ -529,6 +548,133 @@ $('#tocb').addEventListener('click',()=>tocOpen($('#tocl').hidden));
 $('#tocl').addEventListener('click',e=>{if(e.target.closest('a')&&innerWidth<1280)tocOpen(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#tocl').hidden&&innerWidth<1280){tocOpen(false);$('#tocb').focus()}});
 
+
+/* ---------- advanced charts ---------- */
+const ADV=[
+  ['sc','散佈圖','看兩個連續變項之間的關係：是否一起增加或減少、是不是直線關係、有沒有離群點。附 Pearson r、Spearman ρ 與迴歸線；有分組時各組用不同顏色。','需要：2 個連續變項'],
+  ['hm','相關係數熱圖','一次看所有勾選的連續變項兩兩之間的相關強弱，快速找出高度相關（可能重複或共線性）的變項。粉紅＝正相關、藍＝負相關，顏色越深越強，* 表示 p < 0.05。','需要：2 個以上連續變項'],
+  ['eb','平均值加誤差線圖','比較各組的平均值與它的不確定程度，誤差線可選 95% 信賴區間、標準差或標準誤。適合在報告中呈現各組平均的差異。','需要：1 個連續變項，搭配分組效果最好'],
+  ['vi','小提琴圖','呈現各組數值的完整分布形狀（是否雙峰、偏斜、集中），比盒鬚圖多了密度資訊。中間粗線為 IQR，白點為中位數。','需要：1 個連續變項'],
+  ['qq','Q-Q 圖','檢查資料是否接近常態分布。點越貼近對角線越接近常態；兩端上翹或下彎代表偏態或厚尾，可協助判斷該用 t 檢定／ANOVA 還是無母數檢定。','需要：1 個連續變項'],
+  ['st','堆疊百分比長條圖','看類別變項在各組的組成比例，每條加總為 100%，適合比較不同組的結構差異。','需要：1 個類別變項，搭配分組效果最好']];
+const LC=['#ff2e7e','#1f8fbf','#e8a317','#23a26d','#7d5cf5','#e0642c','#3fb8c9','#b04f8a','#8a9a2b','#5b6b78'];
+const AP={};let advSv=[];
+const mn=a=>a.reduce((x,y)=>y<x?y:x,Infinity),mxv=a=>a.reduce((x,y)=>y>x?y:x,-Infinity);
+function ticks(lo,hi,n){if(!(hi>lo)){lo-=1;hi+=1}const raw=(hi-lo)/n,mag=10**Math.floor(Math.log10(raw)),e=raw/mag,st=(e>=7.5?10:e>=3.5?5:e>=1.5?2:1)*mag,t=[];
+  for(let k=Math.ceil(lo/st-1e-9);k*st<=hi+st*1e-9;k++)t.push(+(k*st).toPrecision(12));return t}
+function frame(W,H,m,xd,yd,o2={}){
+  const yt=ticks(yd[0],yd[1],Math.max(3,Math.round((H-m.t-m.b)/50))),xt=o2.xt||ticks(xd[0],xd[1],Math.max(3,Math.round((W-m.l-m.r)/90)));
+  const y0=Math.min(yd[0],yt[0]),y1=Math.max(yd[1],yt[yt.length-1]),x0=o2.xt?xd[0]:Math.min(xd[0],xt[0]),x1=o2.xt?xd[1]:Math.max(xd[1],xt[xt.length-1]);
+  const X=v=>m.l+(v-x0)/((x1-x0)||1)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/((y1-y0)||1)*(H-m.t-m.b);let o='';
+  for(const t of yt)o+=`<line class=gd x1="${m.l}" x2="${W-m.r}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}"/><text x="${m.l-6}" y="${(Y(t)+4).toFixed(1)}" text-anchor="end">${esc(fmt(t))}</text>`;
+  if(!o2.xt)for(const t of xt)o+=`<text x="${X(t).toFixed(1)}" y="${H-m.b+16}" text-anchor="middle">${esc(fmt(t))}</text>`;
+  o+=`<line class=ax x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}"/>`;
+  if(o2.xl)o+=`<text class=lbl x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle">${esc(o2.xl)}</text>`;
+  if(o2.yl)o+=`<text class=lbl transform="translate(13,${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle">${esc(o2.yl)}</text>`;
+  return {X,Y,o,x0,x1,y0,y1}}
+function corr(x,y){const n=x.length;if(n<3)return null;let a=0,b=0;for(let i=0;i<n;i++){a+=x[i];b+=y[i]}a/=n;b/=n;let sxy=0,sxx=0,syy=0;
+  for(let i=0;i<n;i++){const u=x[i]-a,v=y[i]-b;sxy+=u*v;sxx+=u*u;syy+=v*v}if(!sxx||!syy)return null;
+  const r=Math.max(-1,Math.min(1,sxy/Math.sqrt(sxx*syy))),t=Math.abs(r)>=1?Infinity:r*Math.sqrt((n-2)/(1-r*r));
+  return {r,p:Number.isFinite(t)?pT(Math.abs(t),n-2):0,n,b:sxy/sxx,a:b-sxy/sxx*a}}
+const rank=a=>{const o=a.map((v,i)=>[v,i]).sort((p,q)=>p[0]-q[0]),r=new Array(a.length);for(let i=0;i<o.length;){let j=i;while(j<o.length&&o[j][0]===o[i][0])j++;for(let k=i;k<j;k++)r[o[k][1]]=(i+j+1)/2;i=j}return r};
+const pairs=(cx,cy,ix)=>{const x=[],y=[];for(const i of ix){const a=toNum(cx.raw[i]),b=toNum(cy.raw[i]);if(Number.isFinite(a)&&Number.isFinite(b)){x.push(a);y.push(b)}}return [x,y]};
+const numIx=(c,ix)=>ix.map(i=>toNum(c.raw[i])).filter(Number.isFinite);
+function qnorm(p){const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],c=[-.007784894002430293,-.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],d=[.007784695709041462,.3224671290700398,2.445134137142996,3.754408661907416],pl=.02425;
+  if(p<pl){const q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+  if(p>1-pl){const q=Math.sqrt(-2*Math.log(1-p));return -((((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1))}
+  const q=p-.5,r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)}
+function tcrit(df){let lo=0,hi=1000;for(let i=0;i<80;i++){const m=(lo+hi)/2;if(pT(m,df)>.05)lo=m;else hi=m}return (lo+hi)/2}
+function groupsNow(){const A=act();return isCmp()?split(GV,A).map((p,k)=>({...p,c:GC[k%8]})):[{l:sub||'全部',ix:A,c:GC[0]}]}
+const lbl=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
+const uid=()=>'c'+Math.random().toString(36).slice(2,9);
+
+function drawScatter(s,G,cx,cy){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const all=G.map(g=>pairs(cx,cy,g.ix)),xs=all.flatMap(a=>a[0]),ys=all.flatMap(a=>a[1]);if(!xs.length){s.innerHTML='';return}
+  const F=frame(W,H,{l:56,r:14,t:10,b:42},[mn(xs),mxv(xs)],[mn(ys),mxv(ys)],{xl:cx.name,yl:cy.name}),id=uid();
+  let o=F.o+`<clipPath id="${id}"><rect x="56" y="10" width="${W-70}" height="${H-52}"/></clipPath><g clip-path="url(#${id})">`;
+  all.forEach(([x,y],k)=>{for(let i=0;i<x.length&&i<5000;i++)o+=`<circle cx="${F.X(x[i]).toFixed(1)}" cy="${F.Y(y[i]).toFixed(1)}" r="3.2" fill="${G[k].c}" fill-opacity=".55"/>`});
+  if(G.length>1)all.forEach(([x,y],k)=>{const r=corr(x,y);if(r)o+=`<line x1="${F.X(F.x0)}" y1="${F.Y(r.a+r.b*F.x0)}" x2="${F.X(F.x1)}" y2="${F.Y(r.a+r.b*F.x1)}" stroke="${G[k].c}" stroke-width="1.5" stroke-dasharray="5 4"/>`});
+  const R=corr(xs,ys);if(R)o+=`<line class=ink stroke-width="2.2" x1="${F.X(F.x0)}" y1="${F.Y(R.a+R.b*F.x0)}" x2="${F.X(F.x1)}" y2="${F.Y(R.a+R.b*F.x1)}"/>`;
+  s.innerHTML=o+'</g>'}
+function drawHeat(s,vs,M){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const k=vs.length,L=Math.min(120,W*.26),T=6,B=34,cw=(W-L-6)/k,ch=(H-T-B)/k;let o='';
+  vs.forEach((c,i)=>{o+=`<text class=lbl x="${L-8}" y="${T+ch*i+ch/2+4}" text-anchor="end">${esc(lbl(c.name,9))}</text><text x="${L+cw*i+cw/2}" y="${H-B+18}" text-anchor="middle">${esc(lbl(c.name,Math.max(2,Math.floor(cw/13))))}</text>`;
+    vs.forEach((_,j)=>{const m=M[i][j],x=L+cw*j,y=T+ch*i;if(!m){o+=`<rect x="${x+1}" y="${y+1}" width="${cw-2}" height="${ch-2}" fill="#9fb3bd" fill-opacity=".15"/>`;return}
+      const r=m.r,a=Math.min(1,Math.abs(r))*.88+.06,col=r>=0?'255,46,126':'31,143,191';
+      o+=`<rect x="${x+1}" y="${y+1}" width="${cw-2}" height="${ch-2}" rx="3" fill="rgba(${col},${a.toFixed(2)})"><title>${esc(vs[i].name)} × ${esc(vs[j].name)}：r = ${r.toFixed(3)}，p = ${pv(m.p)}，n = ${m.n}</title></rect>`;
+      if(cw>30)o+=`<text x="${x+cw/2}" y="${y+ch/2+4}" text-anchor="middle" ${Math.abs(r)>.55?'fill="#fff"':'class=lbl'} style="font-size:${cw<48?11:12}px">${r.toFixed(2)}${i!==j&&m.p<.05?'*':''}</text>`})});
+  s.innerHTML=o}
+function drawEB(s,G,c,et){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const st=G.map(g=>{const d=desc(numIx(c,g.ix));if(!d)return null;const se=d.n>1?d.sd/Math.sqrt(d.n):0,h=et==='sd'?d.sd:et==='se'?se:(d.n>1?tcrit(d.n-1)*se:0);return {...d,lo:d.m-h,hi:d.m+h}});
+  const ok=st.filter(Boolean);if(!ok.length){s.innerHTML='';return}const k=G.length;
+  const F=frame(W,H,{l:56,r:14,t:12,b:46},[0,k],[mn(ok.map(d=>d.lo)),mxv(ok.map(d=>d.hi))],{xt:[],yl:c.name});let o=F.o;
+  st.forEach((d,i)=>{const x=F.X(i+.5);o+=`<text class=lbl x="${x}" y="${H-28}" text-anchor="middle">${esc(lbl(G[i].l,Math.max(3,Math.floor((W-70)/k/13))))}</text><text x="${x}" y="${H-12}" text-anchor="middle">n = ${d?d.n:0}</text>`;if(!d)return;
+    o+=`<line x1="${x}" x2="${x}" y1="${F.Y(d.lo)}" y2="${F.Y(d.hi)}" stroke="${G[i].c}" stroke-width="2.5"/><line x1="${x-10}" x2="${x+10}" y1="${F.Y(d.lo)}" y2="${F.Y(d.lo)}" stroke="${G[i].c}" stroke-width="2.5"/><line x1="${x-10}" x2="${x+10}" y1="${F.Y(d.hi)}" y2="${F.Y(d.hi)}" stroke="${G[i].c}" stroke-width="2.5"/><circle cx="${x}" cy="${F.Y(d.m)}" r="6" fill="${G[i].c}"><title>${esc(G[i].l)}：平均 ${fmt(d.m)}（${fmt(d.lo)} – ${fmt(d.hi)}）</title></circle><text class=lbl x="${x+12}" y="${F.Y(d.m)+4}">${esc(fmt(d.m))}</text>`});
+  s.innerHTML=o}
+function kde(x,h,grid){const n=x.length,c=1/(n*h*Math.sqrt(2*Math.PI));return grid.map(g=>{let s=0;for(const v of x){const u=(g-v)/h;s+=Math.exp(-.5*u*u)}return s*c})}
+function drawViolin(s,G,c){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const xs=G.map(g=>numIx(c,g.ix)),all=xs.flat();if(all.length<2){s.innerHTML='';return}
+  const lo=mn(all),hi=mxv(all),k=G.length,F=frame(W,H,{l:56,r:14,t:12,b:46},[0,k],[lo,hi],{xt:[],yl:c.name});let o=F.o;
+  const grid=Array.from({length:70},(_,i)=>lo+(hi-lo)*i/69),dens=xs.map(x=>{if(x.length<3)return null;const d=desc(x),sig=Math.min(d.sd,(d.q3-d.q1)/1.34)||d.sd||1,h=.9*sig*x.length**-.2;return kde(x,h,grid).map((v,i)=>grid[i]<d.min||grid[i]>d.max?0:v)});
+  const md=mxv(dens.filter(Boolean).flat())||1,hw=Math.min(70,(W-70)/k*.42);
+  G.forEach((g,i)=>{const x=F.X(i+.5),d=dens[i],e=desc(xs[i]);o+=`<text class=lbl x="${x}" y="${H-28}" text-anchor="middle">${esc(lbl(g.l,Math.max(3,Math.floor((W-70)/k/13))))}</text><text x="${x}" y="${H-12}" text-anchor="middle">n = ${xs[i].length}</text>`;
+    if(!d||!e)return;const pts=grid.map((v,j)=>[d[j]/md*hw,F.Y(v)]).filter((p,j)=>grid[j]>=e.min&&grid[j]<=e.max);
+    o+=`<path d="M${pts.map(([w,y])=>`${(x-w).toFixed(1)},${y.toFixed(1)}`).join('L')}L${pts.reverse().map(([w,y])=>`${(x+w).toFixed(1)},${y.toFixed(1)}`).join('L')}Z" fill="${g.c}" fill-opacity=".3" stroke="${g.c}" stroke-width="1.5"/>`+
+      `<line x1="${x}" x2="${x}" y1="${F.Y(e.q1)}" y2="${F.Y(e.q3)}" stroke="${g.c}" stroke-width="7" stroke-linecap="round"/><circle cx="${x}" cy="${F.Y(e.med)}" r="4" fill="#fff" stroke="${g.c}" stroke-width="2"><title>${esc(g.l)}：中位數 ${fmt(e.med)}，IQR ${fmt(e.q1)}–${fmt(e.q3)}</title></circle>`});
+  s.innerHTML=o}
+function qqData(x){const d=desc(x);if(!d||d.n<3||!d.sd)return null;return d.s.map((v,i)=>[qnorm((i+1-.375)/(d.n+.25)),(v-d.m)/d.sd])}
+function drawQQ(s,G,c){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const Q=G.map(g=>qqData(numIx(c,g.ix))),pts=Q.filter(Boolean).flat();if(!pts.length){s.innerHTML='';return}
+  const lim=Math.max(3,...pts.map(p=>Math.max(Math.abs(p[0]),Math.abs(p[1])))),F=frame(W,H,{l:50,r:14,t:10,b:42},[-lim,lim],[-lim,lim],{xl:'理論分位數（標準常態）',yl:'樣本標準化值'});
+  let o=F.o+`<line class=ink stroke-dasharray="6 4" stroke-width="1.5" x1="${F.X(-lim)}" y1="${F.Y(-lim)}" x2="${F.X(lim)}" y2="${F.Y(lim)}"/>`;
+  Q.forEach((q,k)=>{if(q)for(const [a,b] of q.slice(0,5000))o+=`<circle cx="${F.X(a).toFixed(1)}" cy="${F.Y(b).toFixed(1)}" r="3" fill="${G[k].c}" fill-opacity=".6"/>`});
+  s.innerHTML=o}
+function drawStack(s,G,c,lv){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const L=Math.min(110,W*.24),R=10;let o='',x=L,y=14;
+  lv.forEach((l,i)=>{const w=Math.min(160,24+[...l].length*13);if(x+w>W-R){x=L;y+=20}o+=`<rect x="${x}" y="${y-10}" width="11" height="11" rx="2" fill="${LC[i%10]}"/><text class=lbl x="${x+15}" y="${y}">${esc(lbl(l,10))}</text>`;x+=w});
+  y+=16;const bw=W-L-R;
+  G.forEach((g,gi)=>{const m=new Map;let t=0;for(const i of g.ix){const v=c.raw[i];if(v===null)continue;t++;const k=String(v);m.set(k,(m.get(k)||0)+1)}
+    const by=y+gi*40;o+=`<text class=lbl x="${L-8}" y="${by+18}" text-anchor="end">${esc(lbl(g.l,9))}</text><text x="${L-8}" y="${by+32}" text-anchor="end" style="font-size:11px">n = ${t}</text>`;let cx=L;
+    lv.forEach((l,i)=>{const n=m.get(l)||0,p=t?n/t:0,w=p*bw;if(!w)return;o+=`<rect x="${cx.toFixed(1)}" y="${by+4}" width="${w.toFixed(1)}" height="28" fill="${LC[i%10]}"><title>${esc(g.l)} · ${esc(l)}：${n}（${(p*100).toFixed(1)}%）</title></rect>`;
+      if(w>34)o+=`<text x="${(cx+w/2).toFixed(1)}" y="${by+22}" text-anchor="middle" fill="#fff" style="font-size:11.5px;font-weight:600">${Math.round(p*100)}%</text>`;cx+=w})});
+  s.innerHTML=o}
+
+function renderAdv(){
+  for(const v of advSv)ro.unobserve(v);advSv=[];EX.ac=[];
+  $('#advpick').innerHTML=ADV.map(([k,t,d,need])=>`<label class=advt><input type=checkbox data-adv="${k}"${SH.adv[k]?' checked':''}><b>${t}</b><span>${d}</span><small>${need}</small></label>`).join('');
+  const G=groupsNow(),cmp=isCmp(),CV=cols.filter(c=>c.show&&c.type==='cont'&&!isG(c)),KV=cols.filter(c=>c.show&&c.type==='cat'&&!isG(c));
+  const pick=(key,list,i=0)=>{if(!list.some(c=>c.name===AP[key]))AP[key]=list[Math.min(i,list.length-1)]?.name;return list.find(c=>c.name===AP[key])};
+  const sel=(key,list,label)=>`<label>${label} <select data-ap="${key}">${list.map(c=>`<option value="${esc(c.name)}"${c.name===AP[key]?' selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`;
+  const opt=(key,arr,label)=>`<label>${label} <select data-ap="${key}">${arr.map(([v,t])=>`<option value="${v}"${v===AP[key]?' selected':''}>${t}</option>`).join('')}</select></label>`;
+  const gnote=cmp?`依「${esc(group)}」分 ${G.length} 組，各組以顏色區分。`:'';
+  const out=[],jobs=[];
+  const card=(k,ctrls,h,draw,info,note,sub)=>{const t=ADV.find(a=>a[0]===k)[1];out.push(`<article class="card acard" id="adv-${k}"><header><h3>${t}</h3></header>${ctrls?`<div class=actl>${ctrls}</div>`:''}`+
+      (draw?`<div class=fig style="height:${h}px;min-height:0"><svg data-adv="${k}" role="img" aria-label="${t}"></svg></div>`:'')+(info?`<p class=ainfo>${info}</p>`:'')+`<p class=note>${note}</p></article>`);
+    if(draw){jobs.push([k,draw]);EX.ac.push({t:t+(sub?`：${sub}`:''),f:draw,h,s:info.replace(/<[^>]+>/g,''),n:note.replace(/<[^>]+>/g,'')})}};
+  const need=(k,msg)=>card(k,'',0,null,'',`<span class=empty style="display:block;padding:12px">${msg}</span>`);
+  if(SH.adv.sc){if(CV.length<2)need('sc','需要至少 2 個勾選的連續變項。');else{const cx=pick('scX',CV,0),cy=pick('scY',CV,1);
+    const [x,y]=pairs(cx,cy,G.flatMap(g=>g.ix)),R=corr(x,y),S=R?corr(rank(x),rank(y)):null;
+    card('sc',sel('scX',CV,'X 軸')+sel('scY',CV,'Y 軸'),360,s=>drawScatter(s,G,cx,cy),R?`n = ${R.n}；Pearson r = ${R.r.toFixed(3)}（p = ${esc(pv(R.p))}）；Spearman ρ = ${S.r.toFixed(3)}（p = ${esc(pv(S.p))}）；迴歸線 Y = ${fmt(R.a)} ${R.b<0?'−':'+'} ${fmt(Math.abs(R.b))} × X`:'有效配對不足 3 筆，無法計算相關。',
+      `${gnote}黑色實線為全部資料的迴歸線${cmp?'，虛線為各組迴歸線':''}。|r| 接近 1 代表關係越強；Spearman ρ 不受離群值與非線性影響較小。`,`${cy.name} vs ${cx.name}`)}}
+  if(SH.adv.hm){if(CV.length<2)need('hm','需要至少 2 個勾選的連續變項。');else{AP.hmM=AP.hmM||'p';const A=act(),vs=CV.slice(0,20),M=vs.map((a,i)=>vs.map((b,j)=>{const [x,y]=pairs(a,b,A);if(i===j)return {r:1,p:0,n:x.length};return AP.hmM==='s'?(x.length>=3?corr(rank(x),rank(y)):null):corr(x,y)}));
+    let best=null;M.forEach((r,i)=>r.forEach((m,j)=>{if(j>i&&m&&(!best||Math.abs(m.r)>Math.abs(best.r)))best={...m,a:vs[i].name,b:vs[j].name}}));
+    card('hm',opt('hmM',[['p','Pearson'],['s','Spearman']],'方法'),Math.min(620,40+vs.length*42),s=>drawHeat(s,vs,M),best?`最強相關：${esc(best.a)} × ${esc(best.b)}，r = ${best.r.toFixed(3)}（p = ${esc(pv(best.p))}）`:'',
+      `以目前範圍的全部資料計算（不分組），每格使用兩變項都有值的資料。粉紅＝正相關、藍＝負相關，* 表示 p < 0.05。${CV.length>20?'變項超過 20 個，只列前 20 個。':''}`,AP.hmM==='s'?'Spearman':'Pearson')}}
+  if(SH.adv.eb){if(!CV.length)need('eb','需要至少 1 個勾選的連續變項。');else{const c=pick('ebV',CV);AP.ebE=AP.ebE||'ci';const et=AP.ebE,en={ci:'95% 信賴區間',sd:'標準差',se:'標準誤'}[et];
+    const gs=G.map(g=>numIx(c,g.ix)),d=desc(gs.flat()),sk=d&&Math.abs(d.sk)>1,[p,test]=cmp?cmpCont(gs,sk):[null,''];
+    card('eb',sel('ebV',CV,'變項')+opt('ebE',[['ci','95% 信賴區間'],['sd','標準差 (SD)'],['se','標準誤 (SE)']],'誤差線'),320,s=>drawEB(s,G,c,et),cmp?`${test}：p = ${esc(pv(p))}`:'',
+      `${gnote}圓點為平均值，誤差線為${en}。${et==='ci'?'兩組的 95% 信賴區間完全不重疊時，通常代表差異顯著（重疊不一定代表不顯著）。':''}${cmp?'':'目前沒有分組，只顯示一組；在控制列選分組變項即可比較。'}`,`${c.name}（${en}）`)}}
+  if(SH.adv.vi){if(!CV.length)need('vi','需要至少 1 個勾選的連續變項。');else{const c=pick('viV',CV),gs=G.map(g=>numIx(c,g.ix)),d=desc(gs.flat()),sk=d&&Math.abs(d.sk)>1,[p,test]=cmp?cmpCont(gs,sk):[null,''];
+    card('vi',sel('viV',CV,'變項'),340,s=>drawViolin(s,G,c),cmp?`${test}：p = ${esc(pv(p))}`:'',
+      `${gnote}外框寬度代表該數值附近資料的密集程度（核密度估計），中間粗線為 IQR，白點為中位數。每組至少要 3 筆才會畫出形狀。`,c.name)}}
+  if(SH.adv.qq){if(!CV.length)need('qq','需要至少 1 個勾選的連續變項。');else{const c=pick('qqV',CV);
+    const info=G.map(g=>{const x=numIx(c,g.ix),d=desc(x);if(!d||d.n<4||!d.sd)return `${esc(g.l)}：資料不足`;const ku=x.reduce((a,v)=>a+((v-d.m)/d.sd)**4,0)/d.n-3;return `${esc(g.l)}：偏態 ${d.sk.toFixed(2)}、峰度 ${ku.toFixed(2)}`}).join('；');
+    card('qq',sel('qqV',CV,'變項'),360,s=>drawQQ(s,G,c),info,
+      `${gnote}點落在虛線附近＝接近常態。右上往上翹、左下往下彎＝厚尾；整條呈弧形＝偏態。偏態或峰度絕對值大於 1 時，建議改用無母數檢定。`,c.name)}}
+  if(SH.adv.st){if(!KV.length)need('st','需要至少 1 個勾選的類別變項（分組變項本身除外）。');else{const c=pick('stV',KV),lv=freq(c,act()).map(x=>x[0]);let info='';
+    if(cmp){const r=chisq(lv.map(l=>G.map(g=>g.ix.filter(i=>c.raw[i]!==null&&String(c.raw[i])===l).length)));info=r?`卡方檢定：p = ${esc(pv(r.p))}${r.warn?'（期望值偏小，建議 Fisher）':''}`:''}
+    card('st',sel('stV',KV,'變項'),Math.min(900,40+Math.ceil(lv.length/4)*20+G.length*40),s=>drawStack(s,G,c,lv),info,
+      `${gnote}每條代表一組，各色塊為該類別在組內所佔的百分比，加總為 100%。${cmp?'':'目前沒有分組，只顯示一條；在控制列選分組變項即可比較各組組成。'}`,c.name)}}
+  $('#advcards').innerHTML=out.join('')||`<p class=empty>勾選上方的圖表種類，就會在這裡顯示。</p>`;
+  for(const [k,f] of jobs){const s=$(`svg[data-adv="${k}"]`);if(s){draws.set(s,()=>f(s));ro.observe(s);advSv.push(s)}}
+  renderToc();
+}
 
 /* ---------- export ---------- */
 let DL=null;
@@ -558,8 +704,13 @@ async function exportXlsxPlain(){
   await save(baseName()+'_分析結果.xlsx',new Uint8Array(XLSX.write(W,{bookType:'xlsx',type:'array'})));
 }
 /* chart images for Excel */
-const XCSS=`.bar{fill:#06222e;opacity:.85}.wh{stroke:#3f5c68;stroke-width:1.5}.bx{fill:#eef8fb;stroke:#06222e;stroke-width:1.5}.md{stroke:#ff2e7e;stroke-width:3}.mn{fill:#ff2e7e}.ol{fill:none;stroke:#3f5c68}.ax{stroke:#b9dbe6}text{font:12px "PingFang TC","Microsoft JhengHei","Noto Sans TC",Inter,sans-serif;fill:#3f5c68}.tt{font-size:15px;font-weight:700;fill:#06222e}.vl{fill:#06222e;font-weight:600}`;
-const wrapSvg=(inner,W,H,t)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H+36}"><style>${XCSS}</style><rect width="100%" height="100%" fill="#fff"/><text class="tt" x="10" y="22">${esc(t)}</text><g transform="translate(0,32)">${inner.replaceAll('var(--card)','#fff')}</g></svg>`;
+const XCSS=`.bar{fill:#06222e;opacity:.85}.wh{stroke:#3f5c68;stroke-width:1.5}.bx{fill:#eef8fb;stroke:#06222e;stroke-width:1.5}.md{stroke:#ff2e7e;stroke-width:3}.mn{fill:#ff2e7e}.ol{fill:none;stroke:#3f5c68}.ax{stroke:#b9dbe6}text{font:12px "PingFang TC","Microsoft JhengHei","Noto Sans TC",Inter,sans-serif;fill:#3f5c68}.tt{font-size:15px;font-weight:700;fill:#06222e}.st{font-size:12.5px;fill:#06222e}.fn{font-size:11.5px;fill:#5b7682}.vl{fill:#06222e;font-weight:600}.gd{stroke:#dbe9ee;stroke-dasharray:2 3}.ink{stroke:#06222e}.inkf{fill:#06222e}.lbl{fill:#06222e;font-weight:600}`;
+const wrapLines=(t,max=50)=>{const out=[];let cur='',w=0;for(const ch of t){const cw=ch.charCodeAt(0)>255?1:.55;if(w+cw>max){out.push(cur);cur='';w=0}cur+=ch;w+=cw}if(cur)out.push(cur);return out};
+function wrapSvg(inner,W,H,t,sub,note){const sl=sub?wrapLines(sub,52):[],nl=note?wrapLines(note,52):[],top=32+sl.length*17+(sl.length?6:0),foot=nl.length?nl.length*16+12:0,TH=top+H+foot;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${TH}"><style>${XCSS}</style><rect width="100%" height="100%" fill="#fff"/><text class="tt" x="10" y="22">${esc(t)}</text>`+
+    sl.map((l,k)=>`<text class="st" x="10" y="${42+k*17}">${esc(l)}</text>`).join('')+`<g transform="translate(0,${top})">${inner.replaceAll('var(--card)','#fff')}</g>`+
+    (nl.length?`<line x1="10" x2="${W-10}" y1="${top+H+4}" y2="${top+H+4}" stroke="#dbe9ee"/>`+nl.map((l,k)=>`<text class="fn" x="10" y="${top+H+20+k*16}">${esc(l)}</text>`).join(''):'')+`</svg>`;
+  return [svg,TH]}
 const trunc=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
 function catSvg(k,W){const LW=150,VW=110,BW=W-LW-VW-20,gs=k.groups,ng=gs?gs.length:1,rh=gs?10+ng*16:26;let o='',y=4;
   if(gs){let x=LW;gs.forEach((g,i)=>{o+=`<rect x="${x}" y="${y}" width="10" height="10" rx="2" fill="${GC[i%8]}"/><text x="${x+14}" y="${y+9}">${esc(trunc(g,10))}</text>`;x+=Math.min(140,30+g.length*13)});y+=22}
@@ -572,8 +723,10 @@ function catSvg(k,W){const LW=150,VW=110,BW=W-LW-VW-20,gs=k.groups,ng=gs?gs.leng
 function toPng(svg,w,h){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const x=c.getContext('2d');x.scale(2,2);x.drawImage(img,0,0,w,h);try{res(c.toDataURL('image/png'))}catch(e){rej(e)}};img.onerror=()=>rej(new Error('圖表轉換失敗'));img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
 async function chartPngs(){const W=640,out={cont:[],cat:[]},off=document.createElementNS('http://www.w3.org/2000/svg','svg');
   off.setAttribute('aria-hidden','true');off.style.cssText=`position:fixed;left:-10000px;top:0;width:${W}px`;document.body.appendChild(off);
-  try{for(const c of EX.cc){off.style.height=c.h+'px';c.f(off);const svg=wrapSvg(off.innerHTML,W,c.h,c.t);out.cont.push({url:await toPng(svg,W,c.h+36),w:W,h:c.h+36})}
-    for(const k of EX.kc){const [inner,h]=catSvg(k,W);out.cat.push({url:await toPng(wrapSvg(inner,W,h,k.t),W,h+36),w:W,h:h+36})}}
+  const sc=scopeText().replace(/^範圍：/,'');
+  try{for(const c of EX.cc){off.style.height=c.h+'px';c.f(off);const [svg,h]=wrapSvg(off.innerHTML,W,c.h,c.t,`${sc}｜${c.s}`,c.n);out.cont.push({url:await toPng(svg,W,h),w:W,h})}
+    for(const k of EX.kc){const [inner,ih]=catSvg(k,W),[svg,h]=wrapSvg(inner,W,ih,k.t,`${sc}｜${k.s}`,k.n);out.cat.push({url:await toPng(svg,W,h),w:W,h})}
+    out.adv=[];for(const c of EX.ac){off.style.height=c.h+'px';c.f(off);const [svg,h]=wrapSvg(off.innerHTML,W,c.h,c.t,`${sc}${c.s?'｜'+c.s:''}`,c.n);out.adv.push({url:await toPng(svg,W,h),w:W,h})}}
   finally{off.remove()}return out}
 let EJP=null;
 const loadEJ=()=>EJP||(EJP=new Promise((res,rej)=>{if(window.ExcelJS)return res(window.ExcelJS);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';sc.onload=()=>window.ExcelJS?res(window.ExcelJS):rej(new Error('ExcelJS 無法使用'));sc.onerror=()=>{EJP=null;rej(new Error('ExcelJS 載入失敗'))};document.head.appendChild(sc)}));
@@ -591,7 +744,7 @@ async function exportXlsx(){
     add('說明',[['資料來源',src],['分析範圍',scopeText()],['總表分組欄',t1g==='__g'?group:t1g||'不分組'],['匯出時間',new Date().toLocaleString('zh-TW')],[],
       ['方法','連續變項：平均 ± SD；偏態 |skew| > 1 者以中位數 [IQR] 描述並用 Kruskal–Wallis 檢定；常態者兩組用 Welch t 檢定、三組以上用 ANOVA。'],
       ['','類別變項：n (%)，百分比以有效值為分母；組間比較用卡方檢定。'],['','只包含「顯示設定」中勾選的變數與統計項目；完整欄位清單見「欄位概覽」。'],
-      ['','「原始資料」為目前範圍內的資料列，只含勾選的變數（另加分組變項）；空白代表缺失。'],['','圖表放在「連續變項」「類別變項」工作表的表格右側。'],['','由 Excel 欄位分析器在瀏覽器中計算。']],120);
+      ['','「原始資料」為目前範圍內的資料列，只含勾選的變數（另加分組變項）；空白代表缺失。'],['','圖表放在「連續變項」「類別變項」工作表的表格右側；勾選的進階圖表放在「進階圖表」工作表。'],['','由 Excel 欄位分析器在瀏覽器中計算。']],120);
     add('欄位概覽',[['欄位','採用類型','自動判定','是否分析','有效 n','缺失','相異值','備註'],...cols.map(c=>[c.name,TL[c.type],TL[c.auto],c.show&&c.type!=='skip'?'是':'否',c.nValid,c.nMiss,c.uniq,c.type==='skip'?(c.why||'手動排除'):''])]);
     {const g=gcol(),g2=t1g&&t1g!=='__g'?cols.find(c=>c.name===t1g):null,rc=cols.filter(c=>(c.show&&c.type!=='skip')||isG(c)||c===g2);
       const [ws]=add('原始資料',[rc.map(c=>c.name),...act().map(i=>rc.map(c=>c.raw[i]??''))]);ws.views=[{state:'frozen',ySplit:1}]}
@@ -599,6 +752,7 @@ async function exportXlsx(){
     const cmp=isCmp(),CK=[0,0,'n','miss','mean','sd','med','iqr','iqr','range','range','sk','out','P','P'],keep=CK.map(k=>!k||(k==='P'?cmp:!!SH.st[k])),kf=r=>r.filter((_,i)=>keep[i]);
     if(SH.sec.cont){const [ws,n]=add('連續變項',[kf(['變項',cmp?'組別':'範圍','有效 n','缺失','平均','標準差','中位數','Q1','Q3','最小','最大','偏態','離群值','p 值','檢定']),...EX.cont.map(kf)]);place(ws,n+1,P.cont)}
     if(SH.sec.cat){const [ws,n]=add('類別變項',[EX.catHead,...EX.cat]);place(ws,n+1,P.cat)}
+    if(SH.sec.adv&&P.adv.length){const ws=wb.addWorksheet('進階圖表');ws.getColumn(1).width=4;place(ws,1,P.adv)}
     const buf=await wb.xlsx.writeBuffer();
     await save(baseName()+'_分析結果.xlsx',new Uint8Array(buf));
   }catch(e){emsg('匯出失敗：'+(e&&e.message||e))}
@@ -606,9 +760,9 @@ async function exportXlsx(){
 }
 async function exportHtml(){
   const css=$$('style').map(s=>s.textContent).join('\n');
-  const body=['#ov','#t1sec','#contsec','#catsec'].filter(id=>!$(id).hidden).map(id=>{const k=$(id).cloneNode(true);k.querySelectorAll('details').forEach(d=>{d.open=true});
+  const body=['#ov','#t1sec','#contsec','#catsec','#adv'].filter(id=>!$(id).hidden&&!(id==='#adv'&&!EX.ac.length)).map(id=>{const k=$(id).cloneNode(true);k.querySelectorAll('details').forEach(d=>{d.open=true});
     k.querySelectorAll('select').forEach(s=>{const b=document.createElement('b');b.textContent=(s.selectedOptions[0]?.textContent||'').replace('（自動）','');s.replaceWith(b)});
-    k.querySelectorAll('button,#flash').forEach(b=>b.remove());return k.outerHTML}).join('\n')+($('#ov').hidden?`<section class="band"><div class="wrap"><h2>欄位清單</h2><div class="scroll" style="margin-top:16px">${$('#cols').outerHTML}</div></div></section>`:'');
+    k.querySelectorAll('button,#flash,.advpick').forEach(b=>b.remove());k.querySelectorAll('#adv > .wrap > p.mute').forEach(b=>b.remove());return k.outerHTML}).join('\n')+($('#ov').hidden?`<section class="band"><div class="wrap"><h2>欄位清單</h2><div class="scroll" style="margin-top:16px">${$('#cols').outerHTML}</div></div></section>`:'');
   const html=`<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分析報告</title><style>${css}</style></head><body><header class="band top"><div class="wrap"><h1>分析報告</h1><p class="lead">資料來源：${esc(src)}<br>${esc(scopeText())}<br>匯出時間：${esc(new Date().toLocaleString('zh-TW'))}</p></div></header>${body}</body></html>`;
   await save(baseName()+'_分析報告.html',html);
 }
@@ -665,6 +819,8 @@ $('#chips').addEventListener('click',e=>{const L=lvAll(),b=e.target.closest('but
   else if(b.dataset.o!=null){sel=new Set([L[+b.dataset.o]]);mode='cmp';keepFocus(`#chips .chip[data-i="${b.dataset.o}"]`)}});
 
 $('#grp').addEventListener('change',e=>{t1g=e.target.value;renderT1()});
+$('#adv').addEventListener('change',e=>{const t=e.target;if(t.dataset.adv){SH.adv[t.dataset.adv]=t.checked?1:0;saveSH();renderAdv();if(t.checked)$('#adv-'+t.dataset.adv)?.scrollIntoView({block:'nearest'});$(`#advpick input[data-adv="${t.dataset.adv}"]`)?.focus({preventScroll:true})}
+  else if(t.dataset.ap){AP[t.dataset.ap]=t.value;renderAdv();$(`#advcards select[data-ap="${t.dataset.ap}"]`)?.focus()}});
 $('#xx').addEventListener('click',exportXlsx);
 $('#xh').addEventListener('click',exportHtml);
 $('#copy').addEventListener('click',async()=>{const t=t1AOA().map(r=>r.join('\t')).join('\n');
