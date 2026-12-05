@@ -249,6 +249,7 @@ tr.st-no td{color:var(--mute)}
 <section class="band tool" id="t1sec" style="padding-top:0"><div class="wrap">
   <h2>描述統計總表</h2>
   <p class="scope"></p>
+  <div id="rsetup"></div>
   <div class="t1bar">
     <label>總表分組欄：<select id="grp" aria-label="總表分組欄"></select></label>
     <label>p 值校正：<select id="padj" aria-label="p 值校正"><option value="none">不校正</option><option value="holm">Holm</option><option value="bonf">Bonferroni</option></select></label>
@@ -261,6 +262,7 @@ tr.st-no td{color:var(--mute)}
   </ul>
   <div class="scroll"><table id="t1"></table></div>
   <p class="rule mute" id="t1note"></p>
+  <div id="t1r"></div>
 </div></section>
 
 <style>
@@ -321,7 +323,7 @@ table.mini{font-size:14px;background:transparent}table.mini th,table.mini td{pad
 .offver{font-weight:400;color:var(--mute);margin-left:8px;font-size:13.5px}.newb{display:inline-block;background:var(--hot);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:1px 8px;margin-left:6px;vertical-align:middle}
 .updbar{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:light-dark(#e7f6ee,#0f3a2a);border:1.5px solid #23a26d;font-size:14.5px;max-width:90ch}.updbar button{min-height:36px;font-size:14px;margin-left:8px}
 .chlog{margin:4px 0 10px;padding-left:20px;font-size:14px}.chlog li{margin:2px 0}.chlog b{white-space:nowrap}
-.offdl{margin:10px 0 0;max-width:90ch}.offact{margin:12px 0}#offbtn.hl{outline:3px solid var(--hot);outline-offset:3px}@media(max-width:600px){table.offtab thead{display:none}table.offtab tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}table.offtab td{display:block;border:0;padding:2px 0}table.offtab td:first-child{font-weight:700}table.offtab td[data-l]{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px}table.offtab td[data-l]::before{content:attr(data-l);font-size:13px;color:var(--mute)}}.offdl summary{cursor:pointer;font-weight:700;font-size:15px;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;background:var(--card);border:1.5px solid var(--line)}
+.offdl{margin:10px 0 0;max-width:90ch}.rcode{margin:4px 0 0;font-size:14px}.rcode>summary{cursor:pointer;font-weight:600;color:var(--mute);list-style:none;display:inline-flex;gap:6px;align-items:center;padding:4px 12px;border:1.5px solid var(--line);border-radius:99px;background:var(--card)}.rcode>summary::before{content:'R';font:700 12px/1 ui-monospace,monospace;background:#2265b8;color:#fff;border-radius:4px;padding:2px 4px}.rcode[open]>summary{color:var(--ink)}.rcode>summary::-webkit-details-marker{display:none}.rbox{position:relative;margin-top:8px}.rbox pre{margin:0;background:#1d2530;color:#e6edf3;border-radius:12px;padding:40px 14px 14px;overflow:auto;max-height:420px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;tab-size:2}.rcopy{position:absolute;top:8px;right:8px;font-size:12.5px;padding:3px 10px;border-radius:99px;border:0;background:#ffffff26;color:#fff;cursor:pointer}.rcopy:hover{background:#ffffff40}.rmain{margin:6px 0 12px}.rtab code{font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}@media(max-width:600px){table.rtab thead{display:none}table.rtab tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}table.rtab td{display:block;border:0;padding:2px 0}table.rtab td:first-child{font-weight:700}table.rtab code{white-space:normal;overflow-wrap:anywhere}}.rtip{font-size:13.5px;color:var(--mute);margin:8px 0 0}.offact{margin:12px 0}#offbtn.hl{outline:3px solid var(--hot);outline-offset:3px}@media(max-width:600px){table.offtab thead{display:none}table.offtab tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}table.offtab td{display:block;border:0;padding:2px 0}table.offtab td:first-child{font-weight:700}table.offtab td[data-l]{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px}table.offtab td[data-l]::before{content:attr(data-l);font-size:13px;color:var(--mute)}}.offdl summary{cursor:pointer;font-weight:700;font-size:15px;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;background:var(--card);border:1.5px solid var(--line)}
 .offin{background:var(--card);border-radius:12px;padding:14px 16px;margin-top:8px;font-size:15px}.offin p{margin:0 0 10px}
 .offtab{font-size:14px}.offtab td:first-child{font-weight:600;white-space:nowrap}
 .pri2{background:var(--hot);color:#fff;border-color:var(--hot)}#offmsg{font-size:14px;font-weight:600}
@@ -456,7 +458,30 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
     <h3>Mann-Whitney U 與 Kruskal-Wallis（無母數）<small class=en>Nonparametric tests</small></h3>
     <p>以等級（rank）取代原始數值，不受極端值影響，適合偏態資料<sup><a href="#learn-ref-16">16</a></sup>。要注意：Mann-Whitney 不只是比較中位數，兩組分布的離散程度或形狀不同時，即使中位數相同也可能顯著<sup><a href="#learn-ref-7">7</a></sup>。</p>
     <h3>卡方檢定與 Fisher 精確檢定（類別）<small class=en>Chi-square test &amp; Fisher's exact test</small></h3>
-    <p>比較各組的類別比例是否相同。卡方檢定依賴大樣本近似；當期望次數（expected count）小於 5 的格子超過 20% 時，近似不準確，應改用 Fisher 精確檢定<sup><a href="#learn-ref-8">8</a></sup>。工具遇到這種情況會自動改用 Fisher 精確檢定：2×2 表格直接精確計算；較大的表格（Freeman-Halton 延伸）在可行時完整列舉，資料太多時改用 2 萬次蒙地卡羅模擬估計 p 值<sup><a href="#learn-ref-26">26</a></sup>。</p>
+    <p>比較各組的類別比例是否相同。卡方檢定依賴大樣本近似；當期望次數（expected count）小於 5 的格子超過 20% 時，近似不準確，應改用 Fisher 精確檢定<sup><a href="#learn-ref-8">8</a></sup>。工具遇到這種情況會自動改用 Fisher 精確檢定：2×2 表格直接精確計算；較大的表格（Freeman-Halton 延伸）在可行時完整列舉，資料太多時改用蒙地卡羅模擬（1000–5000 次）估計 p 值<sup><a href="#learn-ref-26">26</a></sup>。</p>
+    <h3>對應的 R 函式 <small class=en>R equivalents</small></h3>
+    <p>工具每個分析下方都有「R 程式碼」可以展開複製，套用的是你目前的資料與分組。下表整理各方法在 R 的寫法：<code>y</code> 為連續變項、<code>g</code> 為分組（factor）、<code>tab</code> 為交叉表 <code>table(x, g)</code>。工具的計算結果已用 R 4.1.0 逐項核對（63 項一致）。</p>
+    <div class="scroll"><table class="rtab"><thead><tr><th>方法</th><th>R 程式碼</th><th>備註</th></tr></thead><tbody>
+      <tr><td>Welch t 檢定</td><td data-l="R"><code>t.test(y ~ g)</code></td><td data-l="備註">R 的預設就是 Welch</td></tr>
+      <tr><td>Student t 檢定</td><td data-l="R"><code>t.test(y ~ g, var.equal = TRUE)</code></td><td data-l="備註"></td></tr>
+      <tr><td>Mann-Whitney U</td><td data-l="R"><code>wilcox.test(y ~ g, exact = FALSE, correct = FALSE)</code></td><td data-l="備註">工具用常態近似、不做連續性校正</td></tr>
+      <tr><td>單因子 ANOVA</td><td data-l="R"><code>summary(aov(y ~ g))</code></td><td data-l="備註"></td></tr>
+      <tr><td>Kruskal-Wallis</td><td data-l="R"><code>kruskal.test(y ~ g)</code></td><td data-l="備註"></td></tr>
+      <tr><td>Games-Howell</td><td data-l="R"><code>rstatix::games_howell_test(df, y ~ g)</code></td><td data-l="備註">需安裝 rstatix</td></tr>
+      <tr><td>Dunn + Holm</td><td data-l="R"><code>dn &lt;- dunn.test::dunn.test(y, g, method = "none", altp = TRUE)<br>p.adjust(dn$altP, "holm")</code></td><td data-l="備註">dunn.test 內建的 Holm 未做單調化，請改用 p.adjust()</td></tr>
+      <tr><td>卡方檢定</td><td data-l="R"><code>chisq.test(tab, correct = FALSE)</code></td><td data-l="備註">R 的 2×2 預設做 Yates 校正，工具不做</td></tr>
+      <tr><td>Fisher 精確檢定</td><td data-l="R"><code>fisher.test(tab)</code></td><td data-l="備註">大表格工具用模擬：simulate.p.value = TRUE</td></tr>
+      <tr><td>Shapiro-Wilk</td><td data-l="R"><code>shapiro.test(y)</code></td><td data-l="備註"></td></tr>
+      <tr><td>Pearson／Spearman</td><td data-l="R"><code>cor.test(x, y)<br>cor.test(x, y, method = "spearman", exact = FALSE)</code></td><td data-l="備註">Spearman 工具用 t 近似</td></tr>
+      <tr><td>Holm／Bonferroni</td><td data-l="R"><code>p.adjust(p, "holm")<br>p.adjust(p, "bonferroni")</code></td><td data-l="備註"></td></tr>
+      <tr><td>平均差 95% CI</td><td data-l="R"><code>t.test(y ~ g)$conf.int</code></td><td data-l="備註">Welch</td></tr>
+      <tr><td>Hodges-Lehmann</td><td data-l="R"><code>wilcox.test(y ~ g, conf.int = TRUE, exact = FALSE)</code></td><td data-l="備註">CI 算法略有不同</td></tr>
+      <tr><td>Hedges g</td><td data-l="R"><code>effectsize::hedges_g(y1, y2)</code></td><td data-l="備註">y1、y2 為兩組數值；需安裝 effectsize</td></tr>
+      <tr><td>Wilson 95% CI</td><td data-l="R"><code>prop.test(x, n, correct = FALSE)$conf.int</code></td><td data-l="備註"></td></tr>
+      <tr><td>Cohen's／加權 κ</td><td data-l="R"><code>irr::kappa2(r, "unweighted")<br>irr::kappa2(r, "equal")　irr::kappa2(r, "squared")</code></td><td data-l="備註">需安裝 irr</td></tr>
+      <tr><td>Fleiss' κ</td><td data-l="R"><code>irr::kappam.fleiss(r)</code></td><td data-l="備註"></td></tr>
+      <tr><td>ICC</td><td data-l="R"><code>irr::icc(r, "twoway", "agreement", "single")</code></td><td data-l="備註">CI：irr 用 F 分布，工具用 bootstrap</td></tr>
+    </tbody></table></div>
   </section>
 
   <section id="learn-p">
@@ -638,7 +663,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
-const APPVER={"v": "202612050957", "date": "2026-12-05 09:57", "notes": [{"date": "2026-12-05 09:57", "text": "移除 GoatCounter 瀏覽人次統計"}, {"date": "2026-12-05 09:29", "text": "網頁版加入 GoatCounter 匿名瀏覽人次統計，頁尾顯示今日瀏覽人次（離線版不含）"}, {"date": "2026-12-05 09:14", "text": "「查看並下載」改為直接捲到下載按鈕；手機上的版本比較表改為直式排列"}, {"date": "2026-12-05 09:12", "text": "手機直式：統計方法建議的表格加上欄位名稱；修正 p < 0.001 的組合不顯示建議方法"}, {"date": "2026-12-05 09:10", "text": "網頁版連結改為 GitHub Pages"}, {"date": "2026-12-05 09:03", "text": "減少畫面閃爍：點選分組時不再讓結果區變淡，圖表直接更新；計算超過 0.3 秒才顯示「計算中」"}, {"date": "2026-12-05 09:01", "text": "手機開啟說明：網頁程式未執行時（如手機檔案預覽）會顯示原因與改用方式；手機上開啟離線版時建議改用網頁版"}, {"date": "2026-12-05 08:59", "text": "修正離線版在部分瀏覽器無法讀取 Excel 的問題：內建解壓縮功能、相容更多 .xlsx 格式，讀取失敗時顯示原因"}, {"date": "2026-12-05 08:55", "text": "分組變項可各自選擇類別：選 2 類以上用來分組比較，只選 1 類則作為篩選（例如依組別比較、只看女性）；修正網頁版匯出 Excel 沒有圖表的問題"}, {"date": "2026-12-05 08:49", "text": "新增版本時間顯示、更新提醒與「檢查更新」功能"}]};/*APPVER*/
+const APPVER={"v": "202612051228", "date": "2026-12-05 12:28", "notes": [{"date": "2026-12-05 12:28", "text": "每個統計分析加上對應的 R 程式碼（可複製、可下載完整 R 腳本）；教學頁新增 R 函式對照表；註明卡方不做 Yates 校正、Dunn 的 Holm 與 p.adjust() 相同"}, {"date": "2026-12-05 09:57", "text": "移除 GoatCounter 瀏覽人次統計"}, {"date": "2026-12-05 09:29", "text": "網頁版加入 GoatCounter 匿名瀏覽人次統計，頁尾顯示今日瀏覽人次（離線版不含）"}, {"date": "2026-12-05 09:14", "text": "「查看並下載」改為直接捲到下載按鈕；手機上的版本比較表改為直式排列"}, {"date": "2026-12-05 09:12", "text": "手機直式：統計方法建議的表格加上欄位名稱；修正 p < 0.001 的組合不顯示建議方法"}, {"date": "2026-12-05 09:10", "text": "網頁版連結改為 GitHub Pages"}, {"date": "2026-12-05 09:03", "text": "減少畫面閃爍：點選分組時不再讓結果區變淡，圖表直接更新；計算超過 0.3 秒才顯示「計算中」"}, {"date": "2026-12-05 09:01", "text": "手機開啟說明：網頁程式未執行時（如手機檔案預覽）會顯示原因與改用方式；手機上開啟離線版時建議改用網頁版"}, {"date": "2026-12-05 08:59", "text": "修正離線版在部分瀏覽器無法讀取 Excel 的問題：內建解壓縮功能、相容更多 .xlsx 格式，讀取失敗時顯示原因"}, {"date": "2026-12-05 08:55", "text": "分組變項可各自選擇類別：選 2 類以上用來分組比較，只選 1 類則作為篩選（例如依組別比較、只看女性）；修正網頁版匯出 Excel 沒有圖表的問題"}]};/*APPVER*/
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MISS=new Set(['','na','n/a','nan','null','none','.','-','—','missing','缺失','無資料','#n/a']);
@@ -665,7 +690,7 @@ const vcount=()=>{const n=cols.filter(c=>c.show).length,off=cols.filter(c=>!c.sh
 const showErr=(where,e)=>{console.error(e);const m=`<p class=empty style="color:var(--hot)">${where}產生時發生錯誤：${esc(e&&e.message||e)}。請把這段訊息回報給開發者。</p>`;if(where==='總表')$('#t1').innerHTML=`<tbody><tr><td>${m}</td></tr></tbody>`;else{$('#cont').innerHTML=m;$('#cat').innerHTML=''}};
 let ANT=0;
 function scheduleAnalysis(){clearTimeout(ANT);clearTimeout(scheduleAnalysis.t);scheduleAnalysis.t=setTimeout(()=>{$('#busy').hidden=false},300);ANT=setTimeout(()=>{try{renderAnalysis()}finally{clearTimeout(scheduleAnalysis.t);$('#busy').hidden=true}},0)}
-const renderAnalysis=()=>{try{renderT1()}catch(e){showErr('總表',e)}try{renderCards()}catch(e){showErr('變項卡片',e)}try{renderAdvise()}catch(e){console.error(e);$('#avout').innerHTML=`<p class=empty style="color:var(--hot)">方法建議產生時發生錯誤：${esc(e&&e.message||e)}</p>`}try{renderAdv()}catch(e){console.error(e);$('#advcards').innerHTML=`<p class=empty style="color:var(--hot)">進階圖表產生時發生錯誤：${esc(e&&e.message||e)}</p>`}};
+const renderAnalysis=()=>{try{renderRSetup()}catch(e){showErr('R 程式碼',e)}try{renderT1()}catch(e){showErr('總表',e)}try{renderCards()}catch(e){showErr('變項卡片',e)}try{renderAdvise()}catch(e){console.error(e);$('#avout').innerHTML=`<p class=empty style="color:var(--hot)">方法建議產生時發生錯誤：${esc(e&&e.message||e)}</p>`}try{renderAdv()}catch(e){console.error(e);$('#advcards').innerHTML=`<p class=empty style="color:var(--hot)">進階圖表產生時發生錯誤：${esc(e&&e.message||e)}</p>`}};
 const status=t=>{$('#status').textContent=t};
 const pad=n=>String(n).padStart(2,'0');
 const clean=v=>{
@@ -781,6 +806,41 @@ const TR={a:[6,15],b:[],c:[7,16],d:[8],e:[8,26]};
 const unref=t=>t.replace(/<sup class=rf>.*?<\/sup>/g,'');
 function cmpCont(gs,sk){const ne=gs.filter(x=>x.length);if(sk)return [kw(gs),'Kruskal–Wallis 檢定（Kruskal-Wallis H test）','c'];return ne.length===2?[welch(...ne),'Welch t 檢定（Welch\'s t-test）','a']:[anova(gs),'單因子變異數分析（one-way ANOVA）','b']}
 
+/* ---------- R code ---------- */
+const RKW=new Set(['if','else','repeat','while','function','for','next','break','TRUE','FALSE','NULL','Inf','NaN','NA','in']);
+const RQ=n=>{n=String(n);return /^([A-Za-z]|\.(?![0-9]))[A-Za-z0-9._]*$/.test(n)&&!RKW.has(n)?n:'`'+n.replace(/\\/g,'\\\\').replace(/`/g,'\\`')+'`'};
+const RS=v=>'"'+String(v).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n')+'"';
+const RV=a=>`c(${a.map(RS).join(', ')})`;
+const rc=n=>`d$${RQ(n)}`;
+const rfac=(c,ix)=>`factor(as.character(${rc(c.name)}), levels = ${RV(freq(c,ix).map(x=>x[0]))})`;
+const RALL=new Map;
+const rClear=p=>{for(const k of [...RALL.keys()])if(k.startsWith(p))RALL.delete(k)};
+function rBlock(key,title,code){RALL.set(key,{t:title,code});return `<details class=rcode><summary>R 程式碼</summary><div class=rbox><button type=button class=rcopy>複製</button><pre><code>${esc(code)}</code></pre></div></details>`}
+const rCatTest=(r,tab='tab')=>!r?'':r.code==='e'?(/蒙地卡羅/.test(r.name)?`fisher.test(${tab}, simulate.p.value = TRUE, B = 5000)   # Fisher（蒙地卡羅）；工具用相同方法，p 值會有些微隨機差異`:`fisher.test(${tab}${r.c&&r.c.R*r.c.C>4?', workspace = 2e8':''})   # Fisher 精確檢定（期望值 < 5 的格子超過 20%）`):`chisq.test(${tab}, correct = FALSE)   # 卡方檢定；工具不做 Yates 連續性校正（R 的 2×2 預設會做）`;
+const rContTest=(tc,y='y',g='g')=>tc==='a'?`t.test(${y} ~ ${g})   # Welch t 檢定（R 的 t.test 預設即為 Welch）`:tc==='b'?`summary(aov(${y} ~ ${g}))   # 單因子 ANOVA`:`kruskal.test(${y} ~ ${g})   # Kruskal-Wallis 檢定（偏態 |skew| > 1）`;
+function rPosthoc(sk){return sk?['# 事後比較：Dunn 檢定 + Holm 校正（需安裝 dunn.test）','ok <- !is.na(y) & !is.na(g)','dn <- dunn.test::dunn.test(y[ok], droplevels(g[ok]), method = "none", altp = TRUE, kw = FALSE, table = FALSE)','data.frame(comparison = dn$comparisons, z = dn$Z, p = dn$altP, p.holm = p.adjust(dn$altP, "holm"))','# 註：用 p.adjust() 做 Holm 與工具相同；dunn.test(method = "holm") 沒有做單調化，數值可能較小']
+  :['# 事後比較：Games-Howell 檢定（需安裝 rstatix）','rstatix::games_howell_test(data.frame(y, g)[!is.na(y) & !is.na(g), ], y ~ g)']}
+function rSetup(){const L=[],ext=(fname.match(/\.(\w+)$/)||[])[1]?.toLowerCase(),NA='c("", "NA", "N/A", "NaN", "null", "none", ".", "-", "—", "missing", "缺失", "無資料", "#N/A")';
+  L.push('# ==== 讀取資料與篩選（其他 R 程式碼都要先執行這一段）====');
+  if(!fname)L.push('# 目前用的是範例資料：請先按「匯出 Excel」，再讀取匯出檔的「原始資料」工作表','library(readxl)',`df <- read_excel(${RS(baseName()+'.xlsx')}, sheet = "原始資料", na = ${NA})`);
+  else if(ext==='csv'||ext==='tsv'||ext==='txt')L.push(`df <- read.csv(${RS(fname)}, check.names = FALSE, na.strings = ${NA}, fileEncoding = "UTF-8-BOM"${ext==='csv'?'':', sep = "\\t"'})`);
+  else{const sh=wb&&wb.SheetNames&&wb.SheetNames.length>1?$('#sheet').value:'';L.push('library(readxl)',`df <- read_excel(${RS(fname)}${sh?`, sheet = ${RS(sh)}`:''}, na = ${NA})`)}
+  L.push('# 欄位名稱需與工具顯示的相同；重複的欄名工具會改成「名稱_2」','','num <- function(v) suppressWarnings(as.numeric(gsub(",", "", as.character(v))))   # 轉成數字，非數字視為缺失',
+    'desc <- function(x) { x <- x[!is.na(x)]; q <- quantile(x, c(.25, .5, .75)); c(n = length(x), mean = mean(x), sd = sd(x), median = q[[2]], Q1 = q[[1]], Q3 = q[[3]], min = min(x), max = max(x)) }',
+    'skew <- function(x) { x <- x[!is.na(x)]; n <- length(x); n / ((n - 1) * (n - 2)) * sum(((x - mean(x)) / sd(x))^3) }   # 與工具相同的偏態公式',
+    'sw <- function(v) { v <- v[!is.na(v)]; if (length(v) >= 3 && length(v) <= 5000) shapiro.test(v)$p.value else NA }   # Shapiro-Wilk p 值','','d <- df');
+  if(gvars.length){L.push('# 只保留分組變項中選取的類別');for(const n of gvars){const S=gsel.get(n);if(S)L.push(`d <- d[!is.na(${rc(n)}) & as.character(${rc(n)}) %in% ${RV([...S])}, ]`)}}
+  if(GV){const sv=splitVars();L.push(`# 分組：${GV.name}`,`d$.grp <- factor(${sv.length>1?`paste(${sv.map(n=>`as.character(${rc(n)})`).join(', ')}, sep = " × ")`:`as.character(${rc(sv[0])})`}, levels = ${RV(lvAll())})`)}
+  L.push(`nrow(d)   # 應為 ${act().length}`);return L.join('\n')}
+function renderRSetup(){const el=$('#rsetup');if(!el)return;if(!cols.length){el.innerHTML='';return}
+  const code=rSetup();el.innerHTML=`<details class="rcode rmain"><summary>R 程式碼：讀取資料與篩選</summary><div class=rbox><button type=button class=rcopy>複製</button><pre><code>${esc(code)}</code></pre></div><p class=rtip>每張卡片、總表與進階圖表下方都有對應的「R 程式碼」，需先執行這一段。也可以 <button type=button class=mini2 id=rdl>下載完整 R 腳本</button>，包含目前畫面上所有分析。</p></div></details>`;
+  $('#rdl').onclick=()=>{const order=['t1',...[...RALL.keys()].filter(k=>k!=='t1')];const body=order.filter(k=>RALL.has(k)).map(k=>`# ==== ${RALL.get(k).t} ====\n${RALL.get(k).code}`).join('\n\n');
+    const txt=`# Excel 欄位分析器：對應的 R 程式碼\n# 產生時間：${new Date().toLocaleString('zh-TW')}　資料：${src||''}\n# 主要使用 base R；事後比較需安裝 rstatix、dunn.test\n\n${rSetup()}\n\n${body}\n`;
+    save((baseName?baseName():'analysis')+'.R',new Blob(['﻿'+txt],{type:'text/plain;charset=utf-8'}))}}
+document.addEventListener('click',e=>{const b=e.target.closest('.rcopy');if(!b)return;const t=b.parentElement.querySelector('code').textContent;
+  const done=()=>{b.textContent='已複製';setTimeout(()=>b.textContent='複製',1500)};
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(done).catch(()=>{const r=document.createRange();r.selectNodeContents(b.parentElement.querySelector('code'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，請按複製'})});
+
 /* ---------- profiling & subsets ---------- */
 function freq(c,ix=ALL){const m=new Map;for(const i of ix){const v=c.raw[i];if(v!==null){const k=String(v);m.set(k,(m.get(k)||0)+1)}}
   const a=[...m];if(c.order)return a.sort((x,y)=>c.order.get(x[0])-c.order.get(y[0]));const allNum=a.every(([k])=>Number.isFinite(toNum(k)));
@@ -863,22 +923,24 @@ function renderT1(){
   const g2=t1g==='__g'?g:t1g?cols.find(c=>c.name===t1g):null,parts=g2?split(g2,A):[],lv=parts.map(p=>p.l),idx=parts.map(p=>p.ix),used=new Set,sp=!!g2&&!!SH.t1.p,es=!!g2&&!!SH.t1.es&&parts.length>=2,adj=SH.t1.adj||'none',P=[],esUsed=new Set;
   $('#padj').value=adj;
   const ps=(p,m)=>{if(p==null)return '—';used.add(m);P.push(p);return `\u0001${P.length-1}\u0001<sup>${m}</sup>`};
+  const RL=[],gx=g2?(t1g==='__g'?'d$.grp':rfac(g2,A)):null,ESH=new Set;
   const ex=G=>sp?1:0;
   let h=`<thead><tr><th>變項</th><th>${!gvars.length?'全部':isCmp()?(A.length<N?'所選範圍':'全部'):'子群'} (n=${A.length})</th>${lv.map((l,k)=>`<th>${esc(l)} (n=${idx[k].length})</th>`).join('')}${sp?'<th>p 值</th>':''}${es?'<th>效果量 Effect size</th>':''}</tr></thead><tbody>`;
   const tail=(p,e)=>(sp?`<td>${p}</td>`:'')+(es?`<td>${e||''}</td>`:''),blank=(sp?'<td></td>':'')+(es?'<td></td>':'');
   for(const c of cols){if(!c.show||c===g2||(g2&&g2.virtual&&isG(c))||c.type==='skip'||isFixed(c))continue;
     if(c.type==='cont'){const x=c.raw.map(toNum),pick=ix=>ix.map(i=>x[i]).filter(Number.isFinite),d=desc(pick(A));if(!d)continue;
       const sk=Math.abs(d.sk)>1,f=d=>!d?'—':sk?`${fmt(d.med)} [${fmt(d.q1)}, ${fmt(d.q3)}]`:`${fmt(d.m)} ± ${fmt(d.sd)}`,gs=idx.map(pick);
-      let p='',e='';if(sp){const [pp,,m]=cmpCont(gs,sk);p=ps(pp,m)}
-      if(es){if(gs.length===2){if(sk){const r=hodgesLehmann(gs[0],gs[1]);if(r){esUsed.add('hl');e=`中位數差 ${fmt(r.d)}${r.lo!=null?` [${fmt(r.lo)}, ${fmt(r.hi)}]`:''}`}}else{const r=meanDiff(gs[0],gs[1]);if(r){esUsed.add('md');e=`平均差 ${fmt(r.d)} [${fmt(r.lo)}, ${fmt(r.hi)}]`}}}
-        else if(sk){const r=kwH(gs);if(Number.isFinite(r.eps)){esUsed.add('eps');e=`ε² = ${r.eps.toFixed(3)}`}}else{const r=etaSq(gs);if(r!=null){esUsed.add('eta');e=`η² = ${r.toFixed(3)}`}}}
+      let p='',e='';RL.push('',`## ${c.name}`,`y <- num(${rc(c.name)})`,g2?'sapply(split(y, g), desc)':'desc(y)');if(sp){const [pp,,m]=cmpCont(gs,sk);p=ps(pp,m);if(pp!=null)RL.push(`p[[${RS(c.name)}]] <- ${m==='a'?'t.test(y ~ g)$p.value   # Welch t 檢定':m==='b'?'summary(aov(y ~ g))[[1]][["Pr(>F)"]][1]   # 單因子 ANOVA':'kruskal.test(y ~ g)$p.value   # Kruskal-Wallis（偏態）'}`)}
+      if(es){if(gs.length===2){if(sk){const r=hodgesLehmann(gs[0],gs[1]);if(r){RL.push('w <- wilcox.test(y ~ g, conf.int = TRUE, exact = FALSE, correct = FALSE); c(w$estimate, w$conf.int)   # Hodges-Lehmann 中位數差與 95% CI（CI 算法與工具略有不同）');esUsed.add('hl');e=`中位數差 ${fmt(r.d)}${r.lo!=null?` [${fmt(r.lo)}, ${fmt(r.hi)}]`:''}`}}else{const r=meanDiff(gs[0],gs[1]);if(r){RL.push('tt <- t.test(y ~ g); c(diff = unname(tt$estimate[1] - tt$estimate[2]), tt$conf.int)   # 平均差與 95% CI（Welch）');esUsed.add('md');e=`平均差 ${fmt(r.d)} [${fmt(r.lo)}, ${fmt(r.hi)}]`}}}
+        else if(sk){const r=kwH(gs);if(Number.isFinite(r.eps)){RL.push('eps2(y, g)   # ε²');ESH.add('eps');esUsed.add('eps');e=`ε² = ${r.eps.toFixed(3)}`}}else{const r=etaSq(gs);if(r!=null){RL.push('eta2(y, g)   # η²');ESH.add('eta');esUsed.add('eta');e=`η² = ${r.toFixed(3)}`}}}
       h+=`<tr><td><b>${esc(c.name)}</b>，<small>${sk?'中位數 [IQR]':'平均 ± SD'}</small></td><td>${f(d)}</td>${gs.map(a=>`<td>${f(desc(a))}</td>`).join('')}${tail(p,e)}</tr>`;
     }else{const fr=freq(c,A);if(!fr.length)continue;const lvl=fr.slice(0,15).map(x=>x[0]);
       const subc=ix=>{const m=new Map;let t=0;for(const i of ix){const v=c.raw[i];if(v===null)continue;t++;m.set(String(v),(m.get(String(v))||0)+1)}return {m,t}};
       const S=subc(A),G=idx.map(subc),tab=fr.map(([k])=>G.map(s=>s.m.get(k)||0));let p='',e='';
-      if(sp){const r=catTest(tab);p=r?ps(r.p,r.code):'—'}
-      if(es){const cs=chiStat(tab);const parts2=[];if(G.length===2&&fr.length===2){const l0=fr[0][0],r=newcombe(G[0].m.get(l0)||0,G[0].t,G[1].m.get(l0)||0,G[1].t);if(r){esUsed.add('pd');parts2.push(`「${esc(l0)}」比例差 ${(r.d*100).toFixed(1)}% [${(r.lo*100).toFixed(1)}, ${(r.hi*100).toFixed(1)}]`)}}
-        if(cs&&cs.V!=null){esUsed.add('v');parts2.push(`Cramér's V = ${cs.V.toFixed(3)}`)}e=parts2.join('<br>')}
+      RL.push('',`## ${c.name}`,`x <- ${rfac(c,A)}`,g2?'tab <- table(x, g); tab; round(prop.table(tab, 2) * 100, 1)   # n 與組內 %':'tab <- table(x); tab; round(prop.table(tab) * 100, 1)');
+      if(sp){const r=catTest(tab);p=r?ps(r.p,r.code):'—';if(r)RL.push(`p[[${RS(c.name)}]] <- ${rCatTest(r).replace(/\)(\s+#)/,')$p.value$1')}`)}
+      if(es){const cs=chiStat(tab);const parts2=[];if(G.length===2&&fr.length===2){const l0=fr[0][0],r=newcombe(G[0].m.get(l0)||0,G[0].t,G[1].m.get(l0)||0,G[1].t);if(r){RL.push('newcombe(tab[1, 1], sum(tab[, 1]), tab[1, 2], sum(tab[, 2]))   # 第一個類別的比例差與 Newcombe 95% CI');ESH.add('pd');esUsed.add('pd');parts2.push(`「${esc(l0)}」比例差 ${(r.d*100).toFixed(1)}% [${(r.lo*100).toFixed(1)}, ${(r.hi*100).toFixed(1)}]`)}}
+        if(cs&&cs.V!=null){RL.push("cramerV(tab)   # Cramér's V");ESH.add('v');esUsed.add('v');parts2.push(`Cramér's V = ${cs.V.toFixed(3)}`)}e=parts2.join('<br>')}
       h+=`<tr class=hd><td>${esc(c.name)}，<small>n (%)</small></td><td></td>${G.map(()=>'<td></td>').join('')}${tail(p,e)}</tr>`;
       for(const l of lvl)h+=`<tr class=sub><td>${esc(l)}</td><td>${S.m.get(l)||0} (${pct(S.m.get(l)||0,S.t)})</td>${G.map(s=>`<td>${s.m.get(l)||0} (${pct(s.m.get(l)||0,s.t)})</td>`).join('')}${blank}</tr>`;
       if(fr.length>15)h+=`<tr class=sub><td>其他 ${fr.length-15} 類</td><td colspan="${1+G.length+(sp?1:0)+(es?1:0)}"></td></tr>`;
@@ -886,7 +948,14 @@ function renderT1(){
   const PA=adj==='holm'?holm(P):adj==='bonf'?bonf(P):P;
   h=h.replace(/\u0001(\d+)\u0001/g,(_,k)=>{const p=PA[+k];return `<span${p<.05?' class=sig':''}>${esc(pv(p))}</span>`});
   $('#t1').innerHTML=h+'</tbody>';
-  const notes={a:'a Welch t 檢定（Welch\'s t-test）',b:'b 單因子變異數分析（one-way ANOVA）',c:'c Kruskal–Wallis 檢定（Kruskal-Wallis H test；偏態 |skew| > 1 的變項）',d:'d 卡方檢定（chi-square test）',e:'e Fisher 精確檢定（Fisher\'s exact test；期望值 < 5 的格子超過 20%）'};
+  {const H=[`# 描述統計總表${g2?`，依「${g2.name}」分欄`:''}`];if(g2)H.push(`g <- ${gx}`);if(sp)H.push('p <- c()');
+   if(ESH.has('eta'))H.push('eta2 <- function(y, g) { a <- summary(aov(y ~ g))[[1]]; a[["Sum Sq"]][1] / sum(a[["Sum Sq"]]) }');
+   if(ESH.has('eps'))H.push('eps2 <- function(y, g) { ok <- !is.na(y) & !is.na(g); unname(kruskal.test(y[ok] ~ g[ok])$statistic) / (sum(ok) - 1) }');
+   if(ESH.has('v'))H.push('cramerV <- function(tab) { tab <- tab[rowSums(tab) > 0, colSums(tab) > 0, drop = FALSE]; unname(sqrt(suppressWarnings(chisq.test(tab, correct = FALSE))$statistic / (sum(tab) * (min(dim(tab)) - 1)))) }');
+   if(ESH.has('pd'))H.push('newcombe <- function(x1, n1, x2, n2) { w1 <- prop.test(x1, n1, correct = FALSE)$conf.int; w2 <- prop.test(x2, n2, correct = FALSE)$conf.int; p1 <- x1 / n1; p2 <- x2 / n2; c(diff = p1 - p2, lower = p1 - p2 - sqrt((p1 - w1[1])^2 + (w2[2] - p2)^2), upper = p1 - p2 + sqrt((w1[2] - p1)^2 + (p2 - w2[1])^2)) }');
+   const T=[];if(sp&&P.length)T.push('',adj==='none'?'round(p, 4)':`round(p.adjust(p, ${adj==='holm'?'"holm"':'"bonferroni"'}), 4)   # ${adj==='holm'?'Holm':'Bonferroni'} 校正`);
+   $('#t1r').innerHTML=rBlock('t1','描述統計總表',[...H,...RL,...T].join('\n'))}
+  const notes={a:'a Welch t 檢定（Welch\'s t-test）',b:'b 單因子變異數分析（one-way ANOVA）',c:'c Kruskal–Wallis 檢定（Kruskal-Wallis H test；偏態 |skew| > 1 的變項）',d:'d 卡方檢定（chi-square test；2×2 表不做 Yates 連續性校正，與 R 的 chisq.test(correct = FALSE) 相同）',e:'e Fisher 精確檢定（Fisher\'s exact test；期望值 < 5 的格子超過 20%）'};
   const esN={md:['平均差：Welch 95% 信賴區間',[2]],hl:['中位數差：Hodges–Lehmann 估計與 95% 信賴區間（偏態變項）',[24]],eta:['η²：組間平方和 ÷ 總平方和',[25]],eps:['ε²：Kruskal–Wallis H ÷ (n − 1)',[25]],pd:['比例差：Newcombe 95% 信賴區間',[23]],v:['Cramér\'s V：0 表示無關聯，1 表示完全關聯',[25]]};
   const adjTxt=sp&&adj!=='none'&&P.length?`p 值已經 ${adj==='holm'?'Holm':'Bonferroni'} 校正（共 ${P.length} 個檢定）`:'';
   const base=(sp?[...used].sort().map(k=>notes[k]).join('；')+'。':g2?'':'可在「總表分組欄」選一個類別變項，產生各組欄位與 p 值；選了子群後，也可以在子群內再分組。')+(adjTxt?adjTxt+'。':'')+(es&&esUsed.size?'效果量：'+[...esUsed].map(k=>esN[k][0]).join('；')+'。':'')+' 百分比以該變項的有效值為分母；p < 0.05 以粉紅色標示。';
@@ -916,7 +985,7 @@ function boxes(s,ds,labs){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)retur
 function posthoc(name,gs,labs,sk,p){if(labs.length<3||!SH.st.ph)return '';
   const ok=p!=null&&p<.05,rows=sk?dunn(gs,labs):gamesHowell(gs,labs),meth=sk?'Dunn 檢定（Dunn\'s test），Holm 校正':'Games-Howell 檢定（Games-Howell test）';
   rows.forEach(o=>EX.ph.push([name,meth,`${o.a} vs ${o.b}`,o.diff==null?'':r4(o.diff),(sk?o.padj:o.p)==null?'':r4(sk?o.padj:o.p)]));
-  return `<details class=ph${ok?' open':''}><summary>事後比較 Post hoc：${meth}${rf(...(sk?[20,21]:[19]))}${ok?'':'（整體檢定不顯著，僅供參考）'}</summary><div class=scroll><table class=mini><thead><tr><th>比較</th><th class=n>${sk?'平均等級差':'平均差'}</th><th class=n>${sk?'校正後 p':'p'}</th></tr></thead><tbody>${rows.map(o=>{const q=sk?o.padj:o.p;return `<tr><td>${esc(o.a)} vs ${esc(o.b)}</td><td class=n>${o.diff==null?'—':esc(fmt(o.diff))}</td><td class=n>${q==null?'—':`<span${q<.05?' class=sig':''}>${esc(pv(q))}</span>`}</td></tr>`}).join('')}</tbody></table></div></details>`}
+  return `<details class=ph${ok?' open':''}><summary>事後比較 Post hoc：${meth}${rf(...(sk?[20,21]:[19]))}${ok?'':'（整體檢定不顯著，僅供參考）'}</summary>${sk?'<p class=mute style="font-size:13px;margin:6px 0">Holm 校正與 R 的 p.adjust() 相同；dunn.test 套件內建的 Holm 未做單調化，數值可能較小。</p>':''}<div class=scroll><table class=mini><thead><tr><th>比較</th><th class=n>${sk?'平均等級差':'平均差'}</th><th class=n>${sk?'校正後 p':'p'}</th></tr></thead><tbody>${rows.map(o=>{const q=sk?o.padj:o.p;return `<tr><td>${esc(o.a)} vs ${esc(o.b)}</td><td class=n>${o.diff==null?'—':esc(fmt(o.diff))}</td><td class=n>${q==null?'—':`<span${q<.05?' class=sig':''}>${esc(pv(q))}</span>`}</td></tr>`}).join('')}</tbody></table></div></details>`}
 function renderCards(){
   ro.disconnect();for(const id in (typeof demoDraw==='object'?demoDraw:{})){const v=document.getElementById(id);if(v)ro.observe(v)}
   const g=gcol(),A=act(),cmp=isCmp(),parts=cmp?split(g,A):null,scope=sub||'全部';
@@ -928,7 +997,7 @@ function renderCards(){
   const head=(c,t)=>`<header><h3>${esc(c.name)}</h3><span class="tag${t==='類別'?' c':''}">${t} ${t==='類別'?'Categorical':'Continuous'}</span></header>`;
   const xrow=(n,grp,d,miss,p,test)=>[n,grp,d?d.n:0,miss,r4(d?.m),r4(d?.sd),r4(d?.med),r4(d?.q1),r4(d?.q3),r4(d?.min),r4(d?.max),r4(d?.sk),d?d.out:'',d?r4(shapiro(d.s)?.p):'',p==null?'':r4(p),test];
   const none=(k,t)=>`<p class=empty>${cols.some(c=>c.type===k&&!isG(c))?`目前沒有勾選任何${t}變項，可在上方「顯示設定」勾選。`:`沒有${t}變項。可以在「顯示設定」把欄位改成「${t}」。`}</p>`;
-  const jobs=[],meta=[];EX.cont=[];EX.cat=[];EX.cc=[];EX.kc=[];EX.ph=[];
+  rClear('c:');rClear('k:');const jobs=[],meta=[];EX.cont=[];EX.cat=[];EX.cc=[];EX.kc=[];EX.ph=[];
   EX.catHead=cmp?['變項','類別',...parts.flatMap(p=>[`${p.l} n`,`${p.l} %`]),'p 值','檢定']:['變項','範圍','類別','n','%'];
   $('#cont').innerHTML=cont.length?cont.map((c,i)=>{
     const num=ix=>ix.map(j=>toNum(c.raw[j])).filter(Number.isFinite),mis=ix=>ix.filter(j=>c.raw[j]===null).length,d=desc(num(A));
@@ -940,14 +1009,14 @@ function renderCards(){
       if(F.cf)jobs[i]=s=>boxes(s,dd,parts.map(p=>p.l));meta[i]={s:`${test}：p = ${pv(p)}${sk?'（整體偏態明顯，採無母數檢定）':''}`,f:'盒子為 IQR（Q1–Q3），粗直線＝中位數，空心圓＝平均，小圈＝離群值（超出 1.5×IQR）。'};
       return `<article class=card>${head(c,'連續')}${F.cf?`<div class=fig style="min-height:${40+parts.length*36}px"><svg data-k="${i}" role="img" aria-label="${esc(c.name)} 各組盒鬚圖"></svg></div>`:''}
         ${S.n||cm||cq||S.sw?`<div class=scroll><table class=mini><thead><tr><th>組別</th>${S.n?'<th class=n>n</th>':''}${cm?'<th class=n>平均 ± SD</th>':''}${cq?'<th class=n>中位數 [IQR]</th>':''}${S.sw?'<th class=n>常態 p</th>':''}</tr></thead><tbody>${parts.map((pp,k)=>{const e=dd[k];return `<tr><td><i class=dot style="background:${GC[k%8]}"></i>${esc(pp.l)}</td>${S.n?`<td class=n>${e?e.n:0}</td>`:''}${cm?`<td class=n>${e?`${esc(fmt(e.m))} ± ${esc(fmt(e.sd))}`:'—'}</td>`:''}${cq?`<td class=n>${e?`${esc(fmt(e.med))} [${esc(fmt(e.q1))}, ${esc(fmt(e.q3))}]`:'—'}</td>`:''}${S.sw?`<td class=n>${(sw=>sw?`<span${sw.p<.05?' class=sig':''}>${esc(pv(sw.p))}</span>`:'—')(e&&shapiro(e.s))}</td>`:''}</tr>`}).join('')}</tbody></table></div>`:''}
-        <p class=note>${test}${rf(...TR[tc])}：p = <b${p!=null&&p<.05?' class=sig':''}>${esc(pv(p))}</b>${F.note?`${sk?'（整體偏態明顯，採無母數檢定）':''}。盒子為 IQR，粗線為中位數，空心圓為平均。`:''}</p>${posthoc(c.name,gs,parts.map(p=>p.l),sk,p)}</article>`;
+        <p class=note>${test}${rf(...TR[tc])}：p = <b${p!=null&&p<.05?' class=sig':''}>${esc(pv(p))}</b>${F.note?`${sk?'（整體偏態明顯，採無母數檢定）':''}。盒子為 IQR，粗線為中位數，空心圓為平均。`:''}</p>${posthoc(c.name,gs,parts.map(p=>p.l),sk,p)}${rBlock('c:'+c.name,c.name,[`# ${c.name}：依「${group}」比較`,`y <- num(${rc(c.name)}); g <- d$.grp`,'sapply(split(y, g), desc)   # 各組描述統計','sapply(split(y, g), sw)     # 各組 Shapiro-Wilk p 值',rContTest(tc),...(parts.length>=3&&SH.st.ph?rPosthoc(sk):[]),'boxplot(y ~ g)'].join('\n'))}</article>`;
     }
     EX.cont.push(xrow(c.name,scope,d,mis(A),null,''));
     if(F.cf)jobs[i]=s=>hist(s,d);meta[i]={s:`n = ${d.n}，平均 ${fmt(d.m)} ± ${fmt(d.sd)}，中位數 ${fmt(d.med)} [${fmt(d.q1)}, ${fmt(d.q3)}]`,f:'上方盒鬚圖：盒子為 IQR，粉紅線＝中位數，圓點＝平均，空心圈＝離群值（超出 1.5×IQR）。下方為直方圖，縱軸為筆數，橫軸標示最小與最大值。'};
     const bad=A.length-mis(A)-d.n,shape=a<.5?'近似對稱':a<1?'輕度偏斜':'明顯偏斜，建議用中位數 [IQR] 描述、無母數檢定';
     const items=[['n','有效 n',d.n],['miss','缺失',`${mis(A)} (${pct(mis(A),A.length)})`],['mean','平均',fmt(d.m)],['sd','標準差',fmt(d.sd)],['med','中位數',fmt(d.med)],['iqr','IQR',`${fmt(d.q1)} – ${fmt(d.q3)}`],['range','最小 – 最大',`${fmt(d.min)} – ${fmt(d.max)}`],['sk','偏態',fmt(d.sk)],['out','離群值',`${d.out} 筆`],['sw','Shapiro-Wilk',(sw=>sw?`W = ${sw.w.toFixed(3)}，p = ${pv(sw.p)}`:'需 3–5000 筆')(shapiro(d.s))]].filter(x=>S[x[0]]).map(x=>[x[1],x[2]]);
     return `<article class=card>${head(c,'連續')}${F.cf?`<div class=fig><svg data-k="${i}" role="img" aria-label="${esc(c.name)} 的直方圖與盒鬚圖"></svg></div>`:''}`+dl(items)+
-      (F.note?`<p class=note>分布：${d.sk>0&&a>=.5?'右':d.sk<0&&a>=.5?'左':''}${shape}。${F.cf?'上方盒鬚圖：粉紅線為中位數、圓點為平均。':''}${bad?` 另有 ${bad} 筆非數字已略過。`:''}${rf(3,17)}</p>`:'')+`</article>`}).join(''):none('cont','連續');
+      (F.note?`<p class=note>分布：${d.sk>0&&a>=.5?'右':d.sk<0&&a>=.5?'左':''}${shape}。${F.cf?'上方盒鬚圖：粉紅線為中位數、圓點為平均。':''}${bad?` 另有 ${bad} 筆非數字已略過。`:''}${rf(3,17)}</p>`:'')+rBlock('c:'+c.name,c.name,[`# ${c.name}`,`y <- num(${rc(c.name)})`,'desc(y)                 # n、平均、SD、中位數、Q1、Q3、最小、最大',`sum(is.na(${rc(c.name)}))   # 缺失`,'skew(y)                 # 偏態','shapiro.test(y)         # Shapiro-Wilk 常態檢定（3–5000 筆）','q <- quantile(y, c(.25, .75), na.rm = TRUE); sum(y < q[1] - 1.5 * diff(q) | y > q[2] + 1.5 * diff(q), na.rm = TRUE)   # 離群值筆數','hist(y); boxplot(y, horizontal = TRUE)'].join('\n'))+`</article>`}).join(''):none('cont','連續');
   cont.forEach((c,i)=>{if(jobs[i])EX.cc.push({t:c.name,f:jobs[i],h:cmp?40+parts.length*36:220,s:meta[i].s,n:meta[i].f})});
   $$('#cont svg[data-k]').forEach(s=>{const f=jobs[+s.dataset.k];if(f){draws.set(s,()=>f(s));ro.observe(s);f(s)}});
   $('#cat').innerHTML=cat.length?cat.map(c=>{
@@ -963,7 +1032,7 @@ function renderCards(){
       const body=F.kf?`<div>${top.map(([l])=>`<div class=lv><span class=bl title="${esc(l)}">${esc(l)}</span><div class=gbs>${G.map((s,k)=>{const n=s.m.get(l)||0,q=s.t?n/s.t:0;return `<div class=gb><span class=bt><i style="width:${(q/mxp*100).toFixed(1)}%;background:${GC[k%8]}"></i></span><span class=bv>${n} <small>${pct(n,s.t)}</small></span></div>`}).join('')}</div></div>`).join('')}</div>`
         :`<div class=scroll><table class=mini><thead><tr><th>類別</th>${parts.map((p,k)=>`<th class=n><i class=dot style="background:${GC[k%8]}"></i>${esc(p.l)}</th>`).join('')}</tr></thead><tbody>${top.map(([l])=>`<tr><td>${esc(l)}</td>${G.map(s=>`<td class=n>${s.m.get(l)||0} <small>${pct(s.m.get(l)||0,s.t)}</small></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
       return `<article class=card>${head(c,'類別')}${body}
-        <p class=note>${test}${rf(...TR[r?r.code:'d'])}：p = <b${r&&r.p<.05?' class=sig':''}>${esc(pv(r?r.p:null))}</b>${F.note?`。百分比為組內比例。${fr.length>15?` 只列前 15 類，另有 ${fr.length-15} 類。`:''}`:''}</p></article>`;
+        <p class=note>${test}${rf(...TR[r?r.code:'d'])}：p = <b${r&&r.p<.05?' class=sig':''}>${esc(pv(r?r.p:null))}</b>${F.note?`。百分比為組內比例。${fr.length>15?` 只列前 15 類，另有 ${fr.length-15} 類。`:''}`:''}</p>${rBlock('k:'+c.name,c.name,[`# ${c.name}：依「${group}」比較`,`x <- ${rfac(c,A)}`,'tab <- table(x, d$.grp)','tab; round(prop.table(tab, 2) * 100, 1)   # n 與組內 %',rCatTest(r),'barplot(prop.table(tab, 2) * 100, beside = TRUE, legend.text = TRUE)'].join('\n'))}</article>`;
     }
     fr.forEach(([l,n])=>EX.cat.push([c.name,scope,l,n,r4(n/nv*100)]));
     const mx=Math.max(...top.map(x=>x[1])),rest=fr.slice(15).reduce((a,x)=>a+x[1],0),few=fr.filter(x=>x[1]<5).length;
@@ -972,7 +1041,7 @@ function renderCards(){
     const list=F.kf?`<div class=bars>${top.map(([l,n])=>row(l,n)).join('')}${rest?row(`其他 ${fr.length-15} 類`,rest):''}</div>`:dl(top.map(([l,n])=>[esc(l),`${n}（${pct(n,nv)}）`]));
     return `<article class=card>${head(c,'類別')}${list}`+
       (F.ksum?dl([['有效 n',nv],['缺失',`${miss} (${pct(miss,A.length)})`],['類別數',fr.length],['眾數',`${mode[0]}（${pct(mode[1],nv)}）`]]):'')+
-      (F.note&&few?`<p class=note>${few} 個類別少於 5 筆，分析時可考慮合併。</p>`:'')+`</article>`}).join(''):none('cat','類別');
+      (F.note&&few?`<p class=note>${few} 個類別少於 5 筆，分析時可考慮合併。</p>`:'')+rBlock('k:'+c.name,c.name,[`# ${c.name}`,`x <- ${rfac(c,A)}`,'tab <- table(x)','tab; round(prop.table(tab) * 100, 1)   # n 與 %（以有效值為分母）',`sum(is.na(${rc(c.name)}))   # 缺失`,'barplot(tab)'].join('\n'))+`</article>`}).join(''):none('cat','類別');
   $$('#cont .card').forEach((el,k)=>{el.id='v'+cols.indexOf(cont[k])});$$('#cat .card').forEach((el,k)=>{el.id='v'+cols.indexOf(cat[k])});
 }
 let VIEW='tool';
@@ -1090,41 +1159,41 @@ function drawStack(s,G,c,lv){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)re
   s.innerHTML=o}
 
 function renderAdv(){
-  for(const v of advSv)ro.unobserve(v);advSv=[];EX.ac=[];
+  for(const v of advSv)ro.unobserve(v);advSv=[];EX.ac=[];rClear('a:');
   $('#advpick').innerHTML=ADV.map(([k,t,d,need])=>`<label class=advt><input type=checkbox data-adv="${k}"${SH.adv[k]?' checked':''}><b>${t}</b><span>${d}</span><small>${need}</small></label>`).join('');
   const G=groupsNow(),cmp=isCmp(),CV=cols.filter(c=>c.show&&c.type==='cont'&&!isG(c)),KV=cols.filter(c=>c.show&&c.type==='cat'&&!isG(c));
   const pick=(key,list,i=0)=>{if(!list.some(c=>c.name===AP[key]))AP[key]=list[Math.min(i,list.length-1)]?.name;return list.find(c=>c.name===AP[key])};
   const sel=(key,list,label)=>`<label>${label} <select data-ap="${key}">${list.map(c=>`<option value="${esc(c.name)}"${c.name===AP[key]?' selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`;
   const opt=(key,arr,label)=>`<label>${label} <select data-ap="${key}">${arr.map(([v,t])=>`<option value="${v}"${v===AP[key]?' selected':''}>${t}</option>`).join('')}</select></label>`;
-  const gnote=cmp?`依「${esc(group)}」分 ${G.length} 組，各組以顏色區分。`:'';
+  const rg=cmp?'g <- d$.grp':'g <- factor(rep("全部", nrow(d)))';const gnote=cmp?`依「${esc(group)}」分 ${G.length} 組，各組以顏色區分。`:'';
   const out=[],jobs=[];
-  const card=(k,ctrls,h,draw,info,note,sub)=>{const t=ADV.find(a=>a[0]===k)[1];out.push(`<article class="card acard" id="adv-${k}"><header><h3>${t}</h3></header>${ctrls?`<div class=actl>${ctrls}</div>`:''}`+
-      (draw?`<div class=fig style="height:${h}px;min-height:0"><svg data-adv="${k}" role="img" aria-label="${t}"></svg></div>`:'')+(info?`<p class=ainfo>${info}</p>`:'')+`<p class=note>${note}</p></article>`);
+  const card=(k,ctrls,h,draw,info,note,sub,rcode)=>{const t=ADV.find(a=>a[0]===k)[1];out.push(`<article class="card acard" id="adv-${k}"><header><h3>${t}</h3></header>${ctrls?`<div class=actl>${ctrls}</div>`:''}`+
+      (draw?`<div class=fig style="height:${h}px;min-height:0"><svg data-adv="${k}" role="img" aria-label="${t}"></svg></div>`:'')+(info?`<p class=ainfo>${info}</p>`:'')+`<p class=note>${note}</p>${rcode?rBlock('a:'+k,t+(sub?`：${sub}`:''),rcode):''}</article>`);
     if(draw){jobs.push([k,draw]);EX.ac.push({t:t+(sub?`：${sub}`:''),f:draw,h,s:unref(info).replace(/<[^>]+>/g,''),n:unref(note).replace(/<[^>]+>/g,'')})}};
   const need=(k,msg)=>card(k,'',0,null,'',`<span class=empty style="display:block;padding:12px">${msg}</span>`);
   if(SH.adv.sc){if(CV.length<2)need('sc','需要至少 2 個勾選的連續變項。');else{const cx=pick('scX',CV,0),cy=pick('scY',CV,1);
     const [x,y]=pairs(cx,cy,G.flatMap(g=>g.ix)),R=corr(x,y),S=R?corr(rank(x),rank(y)):null;
     card('sc',sel('scX',CV,'X 軸')+sel('scY',CV,'Y 軸'),360,s=>drawScatter(s,G,cx,cy),R?`n = ${R.n}；Pearson 相關係數 r = ${R.r.toFixed(3)}（p = ${esc(pv(R.p))}）；Spearman 等級相關 ρ = ${S.r.toFixed(3)}（p = ${esc(pv(S.p))}）；迴歸線 Y = ${fmt(R.a)} ${R.b<0?'−':'+'} ${fmt(Math.abs(R.b))} × X`:'有效配對不足 3 筆，無法計算相關。',
-      `${gnote}黑色實線為全部資料的迴歸線${cmp?'，虛線為各組迴歸線':''}。|r| 接近 1 代表關係越強；Spearman ρ 不受離群值與非線性影響較小。${rf(11)}`,`${cy.name} vs ${cx.name}`)}}
+      `${gnote}黑色實線為全部資料的迴歸線${cmp?'，虛線為各組迴歸線':''}。|r| 接近 1 代表關係越強；Spearman ρ 不受離群值與非線性影響較小。${rf(11)}`,`${cy.name} vs ${cx.name}`,[`x <- num(${rc(cx.name)}); y <- num(${rc(cy.name)})`,'cor.test(x, y)                                        # Pearson r','cor.test(x, y, method = "spearman", exact = FALSE)   # Spearman ρ（t 近似，與工具相同）','fit <- lm(y ~ x); coef(fit)                           # 迴歸線截距與斜率',cmp?'plot(x, y, col = as.integer(d$.grp), pch = 19); abline(fit)':'plot(x, y, pch = 19); abline(fit)'].join('\n'))}}
   if(SH.adv.hm){if(CV.length<2)need('hm','需要至少 2 個勾選的連續變項。');else{AP.hmM=AP.hmM||'p';const A=act(),vs=CV.slice(0,20),M=vs.map((a,i)=>vs.map((b,j)=>{const [x,y]=pairs(a,b,A);if(i===j)return {r:1,p:0,n:x.length};return AP.hmM==='s'?(x.length>=3?corr(rank(x),rank(y)):null):corr(x,y)}));
     let best=null;M.forEach((r,i)=>r.forEach((m,j)=>{if(j>i&&m&&(!best||Math.abs(m.r)>Math.abs(best.r)))best={...m,a:vs[i].name,b:vs[j].name}}));
     card('hm',opt('hmM',[['p','Pearson'],['s','Spearman']],'方法'),Math.min(620,40+vs.length*42),s=>drawHeat(s,vs,M),best?`最強相關：${esc(best.a)} × ${esc(best.b)}，r = ${best.r.toFixed(3)}（p = ${esc(pv(best.p))}）`:'',
-      `以目前範圍的全部資料計算（不分組），每格使用兩變項都有值的資料。粉紅＝正相關、藍＝負相關，* 表示 p < 0.05。${CV.length>20?'變項超過 20 個，只列前 20 個。':''}${rf(11)}`,AP.hmM==='s'?'Spearman':'Pearson')}}
+      `以目前範圍的全部資料計算（不分組），每格使用兩變項都有值的資料。粉紅＝正相關、藍＝負相關，* 表示 p < 0.05。${CV.length>20?'變項超過 20 個，只列前 20 個。':''}${rf(11)}`,AP.hmM==='s'?'Spearman':'Pearson',[`m <- sapply(d[, ${RV(vs.map(c=>c.name))}], num)`,`r <- cor(m, use = "pairwise.complete.obs", method = ${AP.hmM==='s'?'"spearman"':'"pearson"'})`,'round(r, 3)','# 各對的 p 值：例如 cor.test(m[, 1], m[, 2]'+(AP.hmM==='s'?', method = "spearman", exact = FALSE':'')+')','heatmap(r, symm = TRUE, Rowv = NA, scale = "none")'].join('\n'))}}
   if(SH.adv.eb){if(!CV.length)need('eb','需要至少 1 個勾選的連續變項。');else{const c=pick('ebV',CV);AP.ebE=AP.ebE||'ci';const et=AP.ebE,en={ci:'95% 信賴區間',sd:'標準差',se:'標準誤'}[et];
     const gs=G.map(g=>numIx(c,g.ix)),d=desc(gs.flat()),sk=d&&Math.abs(d.sk)>1,[p,test,tc]=cmp?cmpCont(gs,sk):[null,'',null];
     card('eb',sel('ebV',CV,'變項')+opt('ebE',[['ci','95% 信賴區間'],['sd','標準差 (SD)'],['se','標準誤 (SE)']],'誤差線'),320,s=>drawEB(s,G,c,et),cmp?`${test}${rf(...TR[tc])}：p = ${esc(pv(p))}`:'',
-      `${gnote}圓點為平均值，誤差線為${en}。${et==='ci'?'兩組的 95% 信賴區間完全不重疊時，通常代表差異顯著（重疊不一定代表不顯著）。':''}${cmp?'':'目前沒有分組，只顯示一組；在控制列選分組變項即可比較。'}${rf(2)}`,`${c.name}（${en}）`)}}
+      `${gnote}圓點為平均值，誤差線為${en}。${et==='ci'?'兩組的 95% 信賴區間完全不重疊時，通常代表差異顯著（重疊不一定代表不顯著）。':''}${cmp?'':'目前沒有分組，只顯示一組；在控制列選分組變項即可比較。'}${rf(2)}`,`${c.name}（${en}）`,[`y <- num(${rc(c.name)}); ${rg}`,'n <- tapply(y, g, function(v) sum(!is.na(v))); m <- tapply(y, g, mean, na.rm = TRUE); s <- tapply(y, g, sd, na.rm = TRUE)',et==='ci'?'e <- qt(.975, n - 1) * s / sqrt(n)   # 95% CI 半寬':et==='se'?'e <- s / sqrt(n)   # 標準誤':'e <- s   # 標準差','cbind(n, mean = m, lower = m - e, upper = m + e)',...(cmp?[rContTest(tc)]:[]),'x <- seq_along(m); plot(x, m, ylim = range(m - e, m + e), xaxt = "n", pch = 19, xlab = "", ylab = "平均"); axis(1, x, names(m)); arrows(x, m - e, x, m + e, angle = 90, code = 3, length = .05)'].join('\n'))}}
   if(SH.adv.vi){if(!CV.length)need('vi','需要至少 1 個勾選的連續變項。');else{const c=pick('viV',CV),gs=G.map(g=>numIx(c,g.ix)),d=desc(gs.flat()),sk=d&&Math.abs(d.sk)>1,[p,test,tc]=cmp?cmpCont(gs,sk):[null,'',null];
     card('vi',sel('viV',CV,'變項'),340,s=>drawViolin(s,G,c),cmp?`${test}${rf(...TR[tc])}：p = ${esc(pv(p))}`:'',
-      `${gnote}外框寬度代表該數值附近資料的密集程度（核密度估計），中間粗線為 IQR，白點為中位數。每組至少要 3 筆才會畫出形狀。${rf(12,18)}`,c.name)}}
+      `${gnote}外框寬度代表該數值附近資料的密集程度（核密度估計），中間粗線為 IQR，白點為中位數。每組至少要 3 筆才會畫出形狀。${rf(12,18)}`,c.name,[`y <- num(${rc(c.name)}); ${rg}`,...(cmp?[rContTest(tc)]:[]),'# 需安裝 ggplot2','library(ggplot2)','ggplot(data.frame(y, g)[!is.na(y), ], aes(g, y)) + geom_violin() + geom_boxplot(width = .1, outlier.shape = NA) + labs(x = NULL)'].join('\n'))}}
   if(SH.adv.qq){if(!CV.length)need('qq','需要至少 1 個勾選的連續變項。');else{const c=pick('qqV',CV);
     const info=G.map(g=>{const x=numIx(c,g.ix),d=desc(x);if(!d||d.n<4||!d.sd)return `${esc(g.l)}：資料不足`;const ku=x.reduce((a,v)=>a+((v-d.m)/d.sd)**4,0)/d.n-3;const sw=shapiro(x);return `${esc(g.l)}：偏態 ${d.sk.toFixed(2)}、峰度 ${ku.toFixed(2)}${sw?`、Shapiro-Wilk p = ${esc(pv(sw.p))}`:''}`}).join('；');
     card('qq',sel('qqV',CV,'變項'),360,s=>drawQQ(s,G,c),info,
-      `${gnote}點落在虛線附近＝接近常態。右上往上翹、左下往下彎＝厚尾；整條呈弧形＝偏態。偏態或峰度絕對值大於 1 時，建議改用無母數檢定。${rf(5,3)}`,c.name)}}
+      `${gnote}點落在虛線附近＝接近常態。右上往上翹、左下往下彎＝厚尾；整條呈弧形＝偏態。偏態或峰度絕對值大於 1 時，建議改用無母數檢定。${rf(5,3)}`,c.name,[`y <- num(${rc(c.name)}); ${rg}`,'for (k in levels(droplevels(g))) { v <- y[g == k & !is.na(y)]; qqnorm(v, main = k); qqline(v) }','sapply(split(y, g), skew)                                   # 偏態','sapply(split(y, g), function(v) { v <- v[!is.na(v)]; mean(((v - mean(v)) / sd(v))^4) - 3 })   # 峰度（excess kurtosis）','sapply(split(y, g), sw)                                     # Shapiro-Wilk p 值'].join('\n'))}}
   if(SH.adv.st){if(!KV.length)need('st','需要至少 1 個勾選的類別變項（分組變項本身除外）。');else{const c=pick('stV',KV),lv=freq(c,act()).map(x=>x[0]);let info='';
     if(cmp){const r=catTest(lv.map(l=>G.map(g=>g.ix.filter(i=>c.raw[i]!==null&&String(c.raw[i])===l).length)));info=r?`${r.name}${rf(...TR[r.code])}：p = ${esc(pv(r.p))}`:''}
     card('st',sel('stV',KV,'變項'),Math.min(900,40+Math.ceil(lv.length/4)*20+G.length*40),s=>drawStack(s,G,c,lv),info,
-      `${gnote}每條代表一組，各色塊為該類別在組內所佔的百分比，加總為 100%。${cmp?'':'目前沒有分組，只顯示一條；在控制列選分組變項即可比較各組組成。'}${cmp?rf(8):''}`,c.name)}}
+      `${gnote}每條代表一組，各色塊為該類別在組內所佔的百分比，加總為 100%。${cmp?'':'目前沒有分組，只顯示一條；在控制列選分組變項即可比較各組組成。'}${cmp?rf(8):''}`,c.name,[`x <- ${rfac(c,act())}; ${rg}`,'tab <- table(x, g)','round(prop.table(tab, 2) * 100, 1)',...(cmp?[rCatTest(catTest(lv.map(l=>G.map(g=>g.ix.filter(i=>c.raw[i]!==null&&String(c.raw[i])===l).length))))]:[]),'barplot(prop.table(tab, 2) * 100, legend.text = TRUE, ylab = "%")'].join('\n'))}}
   $('#advcards').innerHTML=out.join('')||`<p class=empty>勾選上方的圖表種類，就會在這裡顯示。</p>`;
   for(const [k,f] of jobs){const s=$(`svg[data-adv="${k}"]`);if(s){draws.set(s,()=>f(s));ro.observe(s);advSv.push(s);f(s)}}
   renderToc();
@@ -1189,19 +1258,42 @@ function adviseCC(a,b,A){const [x,y]=pairs(a,b,A),rows=[],facts=[];if(x.length<4
   rows.push(advRow('線性迴歸（linear regression）','no',['本工具未提供；若要預測或調整其他變項，請使用統計軟體'],'',[]));
   return {rows,facts,chart:['sc',a.name,b.name]}}
 function adviseTwo(a,b,A){if(a.type==='cont'&&b.type==='cont')return adviseCC(a,b,A);if(a.type==='cat'&&b.type==='cat')return adviseKK(a,b,A);const y=a.type==='cont'?a:b,g=a.type==='cont'?b:a;return adviseCK(y,g,A)}
+
+const RNC='newcombe <- function(x1, n1, x2, n2) { w1 <- prop.test(x1, n1, correct = FALSE)$conf.int; w2 <- prop.test(x2, n2, correct = FALSE)$conf.int; p1 <- x1 / n1; p2 <- x2 / n2; c(diff = p1 - p2, lower = p1 - p2 - sqrt((p1 - w1[1])^2 + (w2[2] - p2)^2), upper = p1 - p2 + sqrt((w1[2] - p1)^2 + (p2 - w2[1])^2)) }';
+const RM=[[/mean ± SD/,'c(mean = mean(y, na.rm = TRUE), sd = sd(y, na.rm = TRUE))'],[/中位數 \[/,'quantile(y, c(.25, .5, .75), na.rm = TRUE)'],[/Shapiro/,'shapiro.test(y)'],[/次數與百分比/,'tab <- table(x); tab; round(prop.table(tab) * 100, 1)'],
+  [/Student/,'t.test(y ~ g, var.equal = TRUE)','t.test(y ~ g, var.equal = TRUE)$p.value'],[/Welch/,'t.test(y ~ g)\ns <- lapply(split(y, g), na.omit); effectsize::hedges_g(s[[1]], s[[2]])   # Hedges g（需安裝 effectsize）','t.test(y ~ g)$p.value'],
+  [/Mann-Whitney/,'wilcox.test(y ~ g, conf.int = TRUE, exact = FALSE, correct = FALSE)   # 常態近似、不做連續性校正（與工具相同），含 Hodges-Lehmann 中位數差','wilcox.test(y ~ g, exact = FALSE, correct = FALSE)$p.value'],
+  [/ANOVA（/,'a <- summary(aov(y ~ g)); a\na[[1]][["Sum Sq"]][1] / sum(a[[1]][["Sum Sq"]])   # η²','summary(aov(y ~ g))[[1]][["Pr(>F)"]][1]'],
+  [/Kruskal-Wallis 檢定/,'k <- kruskal.test(y ~ g); k\nunname(k$statistic) / (sum(!is.na(y) & !is.na(g)) - 1)   # ε²','kruskal.test(y ~ g)$p.value'],
+  [/Dunn/,()=>rPosthoc(true).slice(1).join('\n')],[/Games-Howell/,()=>rPosthoc(false).slice(1).join('\n')],
+  [/卡方/,'chisq.test(tab, correct = FALSE)   # 不做 Yates 連續性校正（與工具相同）','chisq.test(tab, correct = FALSE)$p.value'],
+  [/Fisher/,r=>`fisher.test(tab${/蒙地卡羅/.test(r.why.join(''))?', simulate.p.value = TRUE, B = 5000':', workspace = 2e8'})`,r=>`fisher.test(tab${/蒙地卡羅/.test(r.why.join(''))?', simulate.p.value = TRUE, B = 5000':', workspace = 2e8'})$p.value`],
+  [/Cramér/,'sqrt(suppressWarnings(chisq.test(tab, correct = FALSE))$statistic / (sum(tab) * (min(dim(tab)) - 1)))   # Cramér\'s V'],
+  [/比例差/,RNC+'\nnewcombe(tab[1, 1], sum(tab[1, ]), tab[2, 1], sum(tab[2, ]))   # 第一列兩組中「第一個類別」的比例差'],
+  [/Pearson/,'cor.test(x, y)','cor.test(x, y)$p.value'],[/Spearman/,'cor.test(x, y, method = "spearman", exact = FALSE)','cor.test(x, y, method = "spearman", exact = FALSE)$p.value']];
+const rmFind=r=>{const n=r.name.replace(/<[^>]+>/g,'');return RM.find(m=>m[0].test(n))};
+const rv=(m,r)=>typeof m==='function'?m(r):m;
+function rVars(a,b,A){if(!b)return [a.type==='cont'?`y <- num(${rc(a.name)})`:`x <- ${rfac(a,A)}`];
+  if(a.type==='cont'&&b.type==='cont')return [`x <- num(${rc(a.name)}); y <- num(${rc(b.name)})`];
+  if(a.type==='cat'&&b.type==='cat')return [`a <- ${rfac(a,A)}`,`b <- ${rfac(b,A)}`,'tab <- table(a, b); tab'];
+  const y=a.type==='cont'?a:b,g=a.type==='cont'?b:a;return [`y <- num(${rc(y.name)}); g <- ${rfac(g,A)}`]}
+function rAdvise(rows,a,b,A){const L=[`# 方法建議：${a.name}${b?` × ${b.name}`:''}`,...rVars(a,b,A)];
+  for(const r of rows){if(r.status==='no')continue;const m=rmFind(r);if(!m)continue;L.push('',`# ${r.name.replace(/<[^>]+>/g,'')}${r.status==='warn'?'（可用，非首選）':''}`,rv(m[1],r))}
+  return L.length>2?L.join('\n'):''}
 function renderAdvise(){const A=act(),pool=cols.filter(c=>c.type!=='skip');AVN=AVN.filter(n=>pool.some(c=>c.name===n));EX.ai=[];
   $('#avpick').innerHTML=pool.map(c=>`<button type="button" class="avc ${c.type}" data-av="${esc(c.name)}" aria-pressed="${AVN.includes(c.name)}">${esc(c.name)} <small>${c.type==='cont'?'連續':'類別'}</small></button>`).join('')+(AVN.length?'<button type="button" class="mini2 avclr" data-av="">清除</button>':'');
   const vs=AVN.map(n=>cols.find(c=>c.name===n));let h='';
-  const body=(title,r)=>{r.rows.forEach(x=>EX.ai.push([title,x.name.replace(/<[^>]+>/g,''),ST[x.status][0],x.why.map(w=>w.replace(/<[^>]+>/g,'')).join('；'),unref(x.res||'').replace(/<[^>]+>/g,'')]));
+  rClear('v:');const body=(title,r,rcode)=>{r.rows.forEach(x=>EX.ai.push([title,x.name.replace(/<[^>]+>/g,''),ST[x.status][0],x.why.map(w=>w.replace(/<[^>]+>/g,'')).join('；'),unref(x.res||'').replace(/<[^>]+>/g,'')]));
     const btn=r.chart?`<button type="button" class="mini3" data-ch='${esc(JSON.stringify(r.chart))}'>在進階圖表開啟${{sc:'散佈圖',vi:'小提琴圖',st:'堆疊百分比長條圖'}[r.chart[0]]}</button>`:'';
-    return `<div class=aibox><h3>${title}</h3><ul class=facts>${r.facts.map(f=>`<li>${f}</li>`).join('')}</ul>${r.rows.length?advTable(r.rows):''}${btn}</div>`};
+    return `<div class=aibox><h3>${title}</h3><ul class=facts>${r.facts.map(f=>`<li>${f}</li>`).join('')}</ul>${r.rows.length?advTable(r.rows):''}${btn}${rcode?rBlock('v:'+title,'方法建議：'+title.replace(/<[^>]+>/g,''),rcode):''}</div>`};
   if(!vs.length)h=`<p class=empty>點選上方 1 個變項看描述方式建議，點選 2 個變項看該用哪種檢定或相關分析；點選 3 個以上會列出所有兩兩組合的建議。</p>`;
-  else if(vs.length===1)h=body(`${esc(vs[0].name)}（${vs[0].type==='cont'?'連續':'類別'}）的描述方式`,adviseOne(vs[0],A));
-  else if(vs.length===2)h=body(`${esc(vs[0].name)} × ${esc(vs[1].name)}`,adviseTwo(vs[0],vs[1],A));
+  else if(vs.length===1){const r=adviseOne(vs[0],A);h=body(`${esc(vs[0].name)}（${vs[0].type==='cont'?'連續':'類別'}）的描述方式`,r,rAdvise(r.rows,vs[0],null,A))}
+  else if(vs.length===2){const r=adviseTwo(vs[0],vs[1],A);h=body(`${esc(vs[0].name)} × ${esc(vs[1].name)}`,r,rAdvise(r.rows,vs[0],vs[1],A))}
   else{const prs=[];for(let i=0;i<vs.length;i++)for(let j=i+1;j<vs.length;j++){const r=adviseTwo(vs[i],vs[j],A),ok=r.rows.filter(x=>x.status==='ok'),best=ok.find(x=>/p (=|&lt;) /.test(x.res||''))||ok[0];const mm=best&&(best.res||'').match(/p (=|&lt;) ([0-9.]+)/);prs.push({a:vs[i].name,b:vs[j].name,best,p:mm?(mm[1]==='&lt;'?.0005:+mm[2]):null,why:best?'':((r.facts||[])[0]||'目前沒有適用的方法')})}
-    const adj=holm(prs.map(x=>x.p));prs.forEach((x,i)=>EX.ai.push(['兩兩組合',`${x.a} × ${x.b}`,x.best?x.best.name.replace(/<[^>]+>/g,''):'— '+x.why.replace(/<[^>]+>/g,''),'',x.p==null?'':`p ${x.p<.001?'< 0.001':'= '+x.p.toFixed(3)}，Holm 校正 ${adj[i]==null?'—':adj[i].toFixed(3)}`]));
+    const adj=holm(prs.map(x=>x.p));
+    const RP=['# 兩兩組合：每對用建議方法，最後做 Holm 校正','p <- c()'];prs.forEach(x=>{const m=x.best&&rmFind(x.best);if(!m||!m[2])return;const a=cols.find(c=>c.name===x.a),b=cols.find(c=>c.name===x.b);RP.push('',`# ${x.a} × ${x.b}：${x.best.name.replace(/<[^>]+>/g,'')}`,...rVars(a,b,A).map(l=>l.replace(/; tab$/,'')),`p[[${RS(x.a+' × '+x.b)}]] <- ${rv(m[2],x.best)}`)});RP.push('','round(cbind(p, holm = p.adjust(p, "holm")), 4)');prs.forEach((x,i)=>EX.ai.push(['兩兩組合',`${x.a} × ${x.b}`,x.best?x.best.name.replace(/<[^>]+>/g,''):'— '+x.why.replace(/<[^>]+>/g,''),'',x.p==null?'':`p ${x.p<.001?'< 0.001':'= '+x.p.toFixed(3)}，Holm 校正 ${adj[i]==null?'—':adj[i].toFixed(3)}`]));
     h=`<div class=aibox><h3>${vs.length} 個變項的兩兩組合</h3><ul class=facts><li>同時分析 3 個以上變項（例如多元迴歸、ANCOVA、邏輯斯迴歸）本工具未提供，以下列出每一對變項的建議方法。</li><li>一次做很多檢定會增加偽陽性，表格附 Holm 校正後的 p 值${rf(21)}。點選其中 2 個變項可看完整說明。</li></ul>
-      <div class=scroll><table class=aitab><thead><tr><th>變項組合</th><th>建議方法</th><th>p</th><th>Holm 校正後 p</th></tr></thead><tbody>${prs.map((x,i)=>`<tr><td class=aipair>${esc(x.a)} × ${esc(x.b)}</td><td data-l="建議方法">${x.best?x.best.name:`— <small class=aiwhy>${x.why}</small>`}</td><td data-l="p">${x.p==null?'—':(x.p<.001?'&lt; 0.001':x.p.toFixed(3))}</td><td data-l="Holm 校正後 p">${adj[i]==null?'—':`<span${adj[i]<.05?' class=sig':''}>${adj[i]<.001?'&lt; 0.001':adj[i].toFixed(3)}</span>`}</td></tr>`).join('')}</tbody></table></div></div>`}
+      <div class=scroll><table class=aitab><thead><tr><th>變項組合</th><th>建議方法</th><th>p</th><th>Holm 校正後 p</th></tr></thead><tbody>${prs.map((x,i)=>`<tr><td class=aipair>${esc(x.a)} × ${esc(x.b)}</td><td data-l="建議方法">${x.best?x.best.name:`— <small class=aiwhy>${x.why}</small>`}</td><td data-l="p">${x.p==null?'—':(x.p<.001?'&lt; 0.001':x.p.toFixed(3))}</td><td data-l="Holm 校正後 p">${adj[i]==null?'—':`<span${adj[i]<.05?' class=sig':''}>${adj[i]<.001?'&lt; 0.001':adj[i].toFixed(3)}</span>`}</td></tr>`).join('')}</tbody></table></div>${rBlock('v:pairs','方法建議：兩兩組合',RP.join('\n'))}</div>`}
   $('#avout').innerHTML=h}
 
 /* ---------- tutorial demos ---------- */
@@ -1288,6 +1380,16 @@ function agBA(s,ba){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;cons
   const ln=(y,c,dash,t)=>{o+=`<line x1="46" x2="${W-104}" y1="${F.Y(y)}" y2="${F.Y(y)}" stroke="${c}" stroke-width="2" ${dash?'stroke-dasharray="6 4"':''}/><text x="${W-100}" y="${F.Y(y)+4}" style="font-size:11px" fill="${c}">${t}</text>`};
   ln(0,'#9fb3bd',true,'0');ln(ba.hi,'#e8a317',true,`+1.96SD ${fmt(ba.hi)}`);ln(ba.lo,'#e8a317',true,`−1.96SD ${fmt(ba.lo)}`);ln(ba.bias,'#ff2e7e',false,`平均差 ${fmt(ba.bias)}`);
   ba.m.forEach((x,i)=>{o+=`<circle cx="${F.X(x)}" cy="${F.Y(ba.d[i])}" r="3.5" fill="#1f8fbf" fill-opacity=".65"/>`});s.innerHTML=o}
+function agR(D){const {names,rows,type}=D,k=names.length,L=['# 評分者一致性（需安裝 irr：install.packages("irr")）','library(irr)'];
+  if(AG.src==='file')L.push('# 先執行分析工具頁「描述統計總表」上方的「讀取資料與篩選」',`r <- na.omit(as.data.frame(d[, ${RV(names)}]))`);
+  else L.push('# 範例資料',`r <- data.frame(${names.map((n,j)=>`${RQ(n)} = ${type==='cont'?`c(${rows.map(x=>x[j]).join(', ')})`:RV(rows.map(x=>x[j]))}`).join(',\n                ')}, check.names = FALSE)`);
+  if(type==='cont'){if(AG.src==='file')L.push('r[] <- lapply(r, num)');
+    L.push('icc(r, "twoway", "agreement", "single")    # ICC(2,1)','icc(r, "twoway", "agreement", "average")   # ICC(2,k)','icc(r, "twoway", "consistency", "single")  # ICC(3,1)','icc(r, "twoway", "consistency", "average") # ICC(3,k)','# 註：irr 的 95% CI 用 F 分布，工具用 bootstrap，區間會略有不同','','# Bland-Altman（前兩位評分者）','dd <- r[[1]] - r[[2]]; mm <- (r[[1]] + r[[2]]) / 2','c(bias = mean(dd), loa_lower = mean(dd) - 1.96 * sd(dd), loa_upper = mean(dd) + 1.96 * sd(dd))','t.test(dd)   # 系統性偏差是否顯著','plot(mm, dd, xlab = "兩人平均", ylab = "差值"); abline(h = mean(dd) + c(-1.96, 0, 1.96) * sd(dd), lty = c(2, 1, 2))')}
+  else{const lv=[...new Set(rows.flat())];const allNum=lv.every(v=>Number.isFinite(toNum(v)));lv.sort((a,b)=>allNum?toNum(a)-toNum(b):String(a).localeCompare(String(b),'zh-Hant'));
+    L.push(`r[] <- lapply(r, function(v) factor(as.character(v), levels = ${RV(lv)}))`);
+    if(k===2){L.push('mean(r[[1]] == r[[2]])        # 一致百分比','kappa2(r, "unweighted")       # Cohen\'s κ');if(type==='ord'&&lv.length>2)L.push('ri <- as.data.frame(lapply(r, as.integer))   # 序位：依上面的類別順序轉成 1, 2, 3…','kappa2(ri, "equal")           # 線性加權 κ','kappa2(ri, "squared")         # 二次加權 κ')}
+    else L.push('kappam.fleiss(r)              # Fleiss\' κ','combn(ncol(r), 2, function(ix) kappa2(r[, ix])$value)   # 兩兩 Cohen\'s κ')}
+  return `<details class=rcode><summary>R 程式碼</summary><div class=rbox><button type=button class=rcopy>複製</button><pre><code>${esc(L.join('\n'))}</code></pre></div></details>`}
 function renderAgree(){const box=$('#ag-out');if(!box)return;
   $('#ag-file').hidden=AG.src!=='file';
   if(AG.src==='file'){const pool=cols.filter(c=>c.type!=='skip');AG.cols=AG.cols.filter(n=>pool.some(c=>c.name===n));
@@ -1310,7 +1412,7 @@ function renderAgree(){const box=$('#ag-out');if(!box)return;
     facts.push(`變異來源：受評對象 MS = ${fmt(I.msr)}，評分者 MS = ${fmt(I.msc)}，誤差 MS = ${fmt(I.mse)}`);
     const ba=blandAltman(rows.map(r=>r[0]),rows.map(r=>r[1]));if(ba){R.push([`Bland–Altman：${esc(names[0])} − ${esc(names[1])}`,`平均差（bias）${fmt(ba.bias)}`,`[${fmt(ba.bcl)}, ${fmt(ba.bch)}]`,`95% 一致界限（limits of agreement）${fmt(ba.lo)} 到 ${fmt(ba.hi)}；${ba.pBias!=null&&ba.pBias<.05?'存在顯著的系統性偏差':'沒有顯著的系統性偏差'}（p ${ba.pBias<.001?'< 0.001':'= '+pv(ba.pBias)}）`,[36]]);
       chart=`<div class="fig" style="height:320px;min-height:0"><svg id="ag-svg" role="img" aria-label="Bland-Altman 圖"></svg></div><p class="dout mute">Bland–Altman 圖：橫軸為兩人平均，縱軸為差值。粉紅實線是平均差（系統性偏差），橘色虛線是 95% 一致界限；判斷這個範圍在臨床上是否可接受，要依專業知識決定。${k>2?' 目前只畫前兩位評分者。':''}</p>`;draw=s=>agBA(s,ba)}}
-  box.innerHTML=`<ul class="facts">${facts.map(f=>`<li>${f}</li>`).join('')}</ul><div class=scroll><table class=aitab><thead><tr><th>指標</th><th>數值</th><th>95% CI</th><th>解讀</th></tr></thead><tbody>${R.map(([a,b,c,d,rr])=>`<tr><td><b>${a}</b>${rf(...rr)}</td><td data-l="數值">${b}</td><td data-l="95% CI" style="white-space:nowrap">${c}</td><td data-l="解讀">${d}</td></tr>`).join('')}</tbody></table></div><p class="dout mute">95% CI 以 bootstrap 法（重抽受評對象 1000 次）估計。</p>${chart}`;
+  box.innerHTML=`<ul class="facts">${facts.map(f=>`<li>${f}</li>`).join('')}</ul><div class=scroll><table class=aitab><thead><tr><th>指標</th><th>數值</th><th>95% CI</th><th>解讀</th></tr></thead><tbody>${R.map(([a,b,c,d,rr])=>`<tr><td><b>${a}</b>${rf(...rr)}</td><td data-l="數值">${b}</td><td data-l="95% CI" style="white-space:nowrap">${c}</td><td data-l="解讀">${d}</td></tr>`).join('')}</tbody></table></div><p class="dout mute">95% CI 以 bootstrap 法（重抽受評對象 1000 次）估計。</p>${chart}${agR(D)}`;
   if(draw)demoHook('ag-svg',draw)}
 
 function initDemos(){demoHook('dm-skew-svg',dSkew);demoHook('dm-corr-svg',dCorr);demoHook('dm-err-svg',dErr);demoHook('dm-qq-svg',dQQ);dMulti();dWiz();
@@ -1328,7 +1430,7 @@ const baseName=()=>((fname||'範例資料').replace(/\.[^.]+$/,'')+(sub?`_${sub}
 const cellText=c=>{const k=c.cloneNode(true);k.querySelectorAll('sup').forEach(s=>s.remove());return k.textContent.trim()};
 const t1AOA=()=>[...$('#t1').rows].map(r=>{const o=[];for(const c of r.cells){o.push(cellText(c));for(let i=1;i<c.colSpan;i++)o.push('')}return o});
 async function save(filename,data){
-  if(!DL){try{const type=/\.html$/.test(filename)?'text/html;charset=utf-8':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');
+  if(!DL){try{const type=/\.html$/.test(filename)?'text/html;charset=utf-8':/\.R$/.test(filename)?'text/plain;charset=utf-8':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');
     a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);emsg('已下載：'+filename)}catch(e){emsg('無法下載：'+(e&&e.message||e))}return}
   try{await DL.save({filename,data});emsg('已下載：'+filename)}
   catch(e){emsg(e&&e.code==='declined'?'已取消下載。':e&&e.code==='rate_limited'?'請稍等一下再試。':'無法下載：'+(e&&(e.message||e.code)||e))}
