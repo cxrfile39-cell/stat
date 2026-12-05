@@ -46,7 +46,7 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
 <header class="band top" id="top"><div class="wrap">
   <h1>Excel 欄位分析器 <small class="offbadge">離線版</small></h1>
   <p class="warnbar" role="note"><b>⚠ 使用提醒</b>此網頁僅供教學與快速瀏覽資料表格使用；如需進行學術研究分析或發表，請使用專業統計軟體（如 R、SAS、SPSS、Stata）進行統計分析。</p>
-  <div class="offnote"><p>你正在使用<b>離線版</b>（版本 2026-12-05 08:55）：不連線到任何外部網站。可讀取 .xlsx 與 .csv（不支援舊版 .xls）；匯出的 Excel 不含圖表圖片，圖表請匯出 HTML 報告。</p><p><button type="button" id="chkbtn">檢查更新</button> <small class="mute">按下後才會連線到 GitHub 比對版本，不會傳送任何資料。</small></p><div id="chkmsg" role="status"></div></div>
+  <div class="offnote"><p>你正在使用<b>離線版</b>（版本 2026-12-05 08:59）：不連線到任何外部網站。可讀取 .xlsx 與 .csv（不支援舊版 .xls）；匯出的 Excel 不含圖表圖片，圖表請匯出 HTML 報告。</p><p><button type="button" id="chkbtn">檢查更新</button> <small class="mute">按下後才會連線到 GitHub 比對版本，不會傳送任何資料。</small></p><div id="chkmsg" role="status"></div></div>
   <nav class="vtabs" aria-label="頁面"><a href="#top" id="tab-tool">分析工具</a><a href="#learn" id="tab-learn">統計分析教學</a></nav>
   <p class="lead tool">上傳 Excel 或 CSV，自動判斷每個欄位是<b>連續變項（continuous variable）</b>或<b>類別變項（categorical variable）</b>並分別分析。可以選一個類別變項當<b>分組</b>，各組並排比較，或只看某個<b>子群</b>；結果可匯出成 Excel 或 HTML 報告。檔案只在你的瀏覽器裡處理，不會上傳。</p>
   <div class="drop tool" id="drop">
@@ -620,7 +620,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 
 <script>
 {
-const APPVER={"v": "202612050855", "date": "2026-12-05 08:55", "notes": [{"date": "2026-12-05 08:55", "text": "分組變項可各自選擇類別：選 2 類以上用來分組比較，只選 1 類則作為篩選（例如依組別比較、只看女性）；修正網頁版匯出 Excel 沒有圖表的問題"}, {"date": "2026-12-05 08:49", "text": "新增版本時間顯示、更新提醒與「檢查更新」功能"}, {"date": "2026-12-05 08:45", "text": "首次推出離線版：內建 .xlsx／.csv 讀寫器，完全不連外部網站"}]};/*APPVER*/
+const APPVER={"v": "202612050859", "date": "2026-12-05 08:59", "notes": [{"date": "2026-12-05 08:59", "text": "修正離線版在部分瀏覽器無法讀取 Excel 的問題：內建解壓縮功能、相容更多 .xlsx 格式，讀取失敗時顯示原因"}, {"date": "2026-12-05 08:55", "text": "分組變項可各自選擇類別：選 2 類以上用來分組比較，只選 1 類則作為篩選（例如依組別比較、只看女性）；修正網頁版匯出 Excel 沒有圖表的問題"}, {"date": "2026-12-05 08:49", "text": "新增版本時間顯示、更新提醒與「檢查更新」功能"}, {"date": "2026-12-05 08:45", "text": "首次推出離線版：內建 .xlsx／.csv 讀寫器，完全不連外部網站"}]};/*APPVER*/
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MISS=new Set(['','na','n/a','nan','null','none','.','-','—','missing','缺失','無資料','#n/a']);
@@ -1388,26 +1388,45 @@ async function exportHtml(){
 
 /* ---------- built-in xlsx/csv reader & xlsx writer (no external libraries) ---------- */
 const LITE={};
+LITE.inflate=function(inp){let ip=0,bb=0,bc=0,out=new Uint8Array(Math.max(1024,inp.length*4)),op=0;
+  const bits=n=>{while(bc<n){if(ip>=inp.length)throw new Error('壓縮資料不完整');bb|=inp[ip++]<<bc;bc+=8}const v=bb&((1<<n)-1);bb>>>=n;bc-=n;return v};
+  const grow=n=>{if(op+n>out.length){let m=out.length*2;while(m<op+n)m*=2;const t=new Uint8Array(m);t.set(out.subarray(0,op));out=t}};
+  const build=lens=>{const cnt=new Uint16Array(16),sym=new Uint16Array(lens.length),offs=new Uint16Array(16);for(const l of lens)cnt[l]++;cnt[0]=0;for(let i=1;i<16;i++)offs[i]=offs[i-1]+cnt[i-1];for(let s=0;s<lens.length;s++)if(lens[s])sym[offs[lens[s]]++]=s;return {cnt,sym}};
+  const decode=h=>{let code=0,first=0,index=0;for(let len=1;len<16;len++){code|=bits(1);const c=h.cnt[len];if(code-c<first)return h.sym[index+(code-first)];index+=c;first+=c;first<<=1;code<<=1}throw new Error('Huffman 解碼錯誤')};
+  const LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],DE=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+  let FL=null,FD=null;
+  const codes=(lh,dh)=>{for(;;){let s=decode(lh);if(s<256){grow(1);out[op++]=s}else if(s===256)return;else{s-=257;if(s>=29)throw new Error('長度碼錯誤');const len=LB[s]+bits(LE[s]),ds=decode(dh),dist=DB[ds]+bits(DE[ds]);if(dist>op)throw new Error('距離碼錯誤');grow(len);for(let i=0;i<len;i++){out[op]=out[op-dist];op++}}}};
+  let last;do{last=bits(1);const type=bits(2);
+    if(type===0){bb=0;bc=0;const len=inp[ip]|(inp[ip+1]<<8);ip+=4;grow(len);out.set(inp.subarray(ip,ip+len),op);op+=len;ip+=len}
+    else if(type===1){if(!FL){const l=new Uint8Array(288);l.fill(8,0,144);l.fill(9,144,256);l.fill(7,256,280);l.fill(8,280,288);FL=build(l);FD=build(new Uint8Array(30).fill(5))}codes(FL,FD)}
+    else if(type===2){const nlen=bits(5)+257,ndist=bits(5)+1,ncode=bits(4)+4,ORD=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15],cl=new Uint8Array(19);for(let i=0;i<ncode;i++)cl[ORD[i]]=bits(3);
+      const ch=build(cl),lens=new Uint8Array(nlen+ndist);let i=0;while(i<nlen+ndist){const s=decode(ch);if(s<16)lens[i++]=s;else{let rep,v=0;if(s===16){if(!i)throw new Error('重複碼錯誤');v=lens[i-1];rep=3+bits(2)}else if(s===17)rep=3+bits(3);else rep=11+bits(7);while(rep--)lens[i++]=v}}
+      codes(build(lens.subarray(0,nlen)),build(lens.subarray(nlen)))}
+    else throw new Error('壓縮區塊類型錯誤')}while(!last);
+  return out.subarray(0,op)};
 LITE.unzip=async buf=>{const u=new Uint8Array(buf),dv=new DataView(buf);let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
-  if(e<0)throw new Error('不是有效的 .xlsx 檔');const cnt=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={},td=new TextDecoder();
+  if(e<0){if(u[0]===0xD0&&u[1]===0xCF)throw new Error('這個檔案是舊版 .xls 或有設定密碼保護，請在 Excel 移除密碼並另存為 .xlsx 或 .csv');throw new Error('不是有效的 .xlsx 檔')}const cnt=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={},td=new TextDecoder();
   for(let k=0;k<cnt;k++){const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true),name=td.decode(u.subarray(p+46,p+46+nl));p+=46+nl+el+cl;
     const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),raw=u.subarray(ds,ds+csz);
     out[name]={meth,raw}}
-  return {files:out,async text(n){const f=out[n];if(!f)return null;if(f.meth===0)return td.decode(f.raw);const s=new Blob([f.raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(s).text()}}};
+  const find=n=>out[n]||out[Object.keys(out).find(k=>k.toLowerCase()===n.toLowerCase())];
+  return {files:out,async text(n){const f=find(n);if(!f)return null;if(f.meth===0)return td.decode(f.raw);if(f.meth!==8)throw new Error('不支援的壓縮方式（'+f.meth+'）');
+    if(window.DecompressionStream&&!LITE.forceJS){try{const s=new Blob([f.raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(s).text()}catch(e){}}
+    return td.decode(LITE.inflate(f.raw))}}};
 LITE.xml=t=>new DOMParser().parseFromString(t,'application/xml');
 LITE.col=ref=>{let n=0;for(const ch of ref){const c=ch.charCodeAt(0);if(c<65||c>90)break;n=n*26+c-64}return n-1};
-LITE.readXlsx=async buf=>{const z=await LITE.unzip(buf),X=LITE.xml,tx=el=>[...el.getElementsByTagName('t')].map(t=>t.textContent).join('');
-  const ss=(await z.text('xl/sharedStrings.xml')),SS=ss?[...X(ss).getElementsByTagName('si')].map(tx):[];
+LITE.readXlsx=async buf=>{const z=await LITE.unzip(buf),X=LITE.xml,T=(el,n)=>[...el.getElementsByTagNameNS('*',n)],tx=el=>T(el,'t').filter(t=>!t.parentNode||t.parentNode.localName!=='rPh').map(t=>t.textContent).join('');
+  const ss=(await z.text('xl/sharedStrings.xml')),SS=ss?[...T(X(ss),'si')].map(tx):[];
   const st=await z.text('xl/styles.xml'),DATEID=new Set([14,15,16,17,18,19,20,21,22,27,30,36,45,46,47,50,57]),dateX=[];
-  if(st){const d=X(st),cf={};for(const n of d.getElementsByTagName('numFmt'))cf[n.getAttribute('numFmtId')]=n.getAttribute('formatCode')||'';
-    const xfs=d.getElementsByTagName('cellXfs')[0];if(xfs)for(const x of xfs.getElementsByTagName('xf')){const id=+x.getAttribute('numFmtId')||0,code=(cf[id]||'').replace(/"[^"]*"|\[[^\]]*\]/g,'');dateX.push(DATEID.has(id)||(id>=164&&/[dy]/i.test(code)&&!/^[#0.,%]+$/.test(code)))}}
-  const wb=X(await z.text('xl/workbook.xml')),rel=X(await z.text('xl/_rels/workbook.xml.rels')||'<x/>'),rm={};for(const r of rel.getElementsByTagName('Relationship'))rm[r.getAttribute('Id')]=r.getAttribute('Target');
+  if(st){const d=X(st),cf={};for(const n of T(d,'numFmt'))cf[n.getAttribute('numFmtId')]=n.getAttribute('formatCode')||'';
+    const xfs=T(d,'cellXfs')[0];if(xfs)for(const x of T(xfs,'xf')){const id=+x.getAttribute('numFmtId')||0,code=(cf[id]||'').replace(/"[^"]*"|\[[^\]]*\]/g,'');dateX.push(DATEID.has(id)||(id>=164&&/[dy]/i.test(code)&&!/^[#0.,%]+$/.test(code)))}}
+  const wbx=await z.text('xl/workbook.xml');if(!wbx)throw new Error('找不到活頁簿內容，可能不是 Excel 檔');const wb=X(wbx),rel=X(await z.text('xl/_rels/workbook.xml.rels')||'<x/>'),rm={};for(const r of T(rel,'Relationship'))rm[r.getAttribute('Id')]=r.getAttribute('Target');
   const res={SheetNames:[],Sheets:{}};
-  for(const sh of wb.getElementsByTagName('sheet')){const name=sh.getAttribute('name'),rid=sh.getAttribute('r:id')||sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');let tg=rm[rid]||'';tg=tg.replace(/^\/?xl\//,'').replace(/^\//,'');
+  for(const sh of T(wb,'sheet')){const name=sh.getAttribute('name'),rid=([...sh.attributes].find(a=>a.localName==='id'&&a.name!=='sheetId')||{}).value;let tg=rm[rid]||'';tg=tg.replace(/^\/?xl\//,'').replace(/^\//,'');
     const t=await z.text('xl/'+tg);if(!t)continue;const d=X(t),rows=[];
-    for(const r of d.getElementsByTagName('row')){const ri=(+r.getAttribute('r')||rows.length+1)-1,row=rows[ri]=rows[ri]||[];let ci=0;
-      for(const c of r.getElementsByTagName('c')){const ref=c.getAttribute('r');if(ref)ci=LITE.col(ref);const ty=c.getAttribute('t'),s=+c.getAttribute('s')||0,v=c.getElementsByTagName('v')[0],vt=v?v.textContent:null;let val=null;
-        if(ty==='s')val=vt!=null?SS[+vt]:null;else if(ty==='inlineStr'){const is=c.getElementsByTagName('is')[0];val=is?tx(is):null}else if(ty==='str')val=vt;else if(ty==='b')val=vt==='1';else if(ty==='e')val=null;
+    for(const r of T(d,'row')){const ri=(+r.getAttribute('r')||rows.length+1)-1,row=rows[ri]=rows[ri]||[];let ci=0;
+      for(const c of T(r,'c')){const ref=c.getAttribute('r');if(ref)ci=LITE.col(ref);const ty=c.getAttribute('t'),s=+c.getAttribute('s')||0,v=T(c,'v')[0],vt=v?v.textContent:null;let val=null;
+        if(ty==='s')val=vt!=null?SS[+vt]:null;else if(ty==='inlineStr'){const is=T(c,'is')[0];val=is?tx(is):null}else if(ty==='str')val=vt;else if(ty==='b')val=vt==='1';else if(ty==='e')val=null;
         else if(vt!=null&&vt!==''){const n=+vt;val=dateX[s]&&Number.isFinite(n)?new Date(1899,11,30+Math.floor(n),0,0,Math.round((n%1)*86400)):n}
         row[ci]=val;ci++}}
     for(let i=0;i<rows.length;i++)if(!rows[i])rows[i]=[];res.SheetNames.push(name);res.Sheets[name]=rows}
@@ -1451,7 +1470,7 @@ async function handleFile(f){
     else{if(/\.xls$/i.test(f.name))throw new Error('離線版不支援舊版 .xls，請在 Excel 另存為 .xlsx 或 .csv 後再上傳');wb=isCsv?LITE.readCsv(await f.text()):await LITE.readXlsx(await f.arrayBuffer());wb.lite=true}
     fname=f.name;$('#sheet').innerHTML=wb.SheetNames.map(n=>`<option>${esc(n)}</option>`).join('');
     $('#sheetBox').style.display=wb.SheetNames.length>1?'inline-flex':'none';useSheet(wb.SheetNames[0]);if(cols.length)status(`已分析：${f.name}`);
-  }catch(e){status('無法讀取這個檔案：'+(e&&e.message||e))}
+  }catch(e){console.error(e);status('無法讀取這個檔案：'+(e&&e.message||e)+'。可以先在 Excel 另存為 .csv 再上傳；若仍有問題，請把這段訊息與瀏覽器版本（'+navigator.userAgent.replace(/^Mozilla\/5\.0 /,'').slice(0,120)+'）提供給開發者。')}
 }
 function useSheet(n){const rows=wb.lite?wb.Sheets[n]:XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:null,raw:true});loadRows(rows,fname+(wb.SheetNames.length>1?` › ${n}`:''))}
 
