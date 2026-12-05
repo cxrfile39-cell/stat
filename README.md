@@ -64,4 +64,6 @@ python3 tools/build_offline.py index.html offline.html --note "這次更新的�
 
 網頁版會顯示離線版的更新時間與更新紀錄；曾下載過舊版的使用者會看到重新下載的提醒。離線版只有在使用者按下「檢查更新」時才會連線到 GitHub 讀取 `version.json`。兩個版本都只在瀏覽器中處理資料，不會上傳檔案。
 
+網頁版使用 [GoatCounter](https://www.goatcounter.com)（站台代碼 `cxrfile39`）做匿名瀏覽人次統計，頁尾顯示今日瀏覽人次；不使用 cookie，也不會傳送使用者上傳的檔案或分析內容。離線版不含計數程式。今日人次由 GoatCounter 提供，最多約有 4 小時延遲。
+
 > 在 Claude artifact 中開啟時，匯出使用平台的下載確認；在一般網頁或離線版中則直接以瀏覽器下載。
