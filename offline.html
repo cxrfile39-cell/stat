@@ -46,7 +46,7 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
 <header class="band top" id="top"><div class="wrap">
   <h1>Excel 欄位分析器 <small class="offbadge">離線版</small></h1>
   <p class="warnbar" role="note"><b>⚠ 使用提醒</b>此網頁僅供教學與快速瀏覽資料表格使用；如需進行學術研究分析或發表，請使用專業統計軟體（如 R、SAS、SPSS、Stata）進行統計分析。</p>
-  <div class="offnote"><p>你正在使用<b>離線版</b>（版本 2026-12-05 08:49）：不連線到任何外部網站。可讀取 .xlsx 與 .csv（不支援舊版 .xls）；匯出的 Excel 不含圖表圖片，圖表請匯出 HTML 報告。</p><p><button type="button" id="chkbtn">檢查更新</button> <small class="mute">按下後才會連線到 GitHub 比對版本，不會傳送任何資料。</small></p><div id="chkmsg" role="status"></div></div>
+  <div class="offnote"><p>你正在使用<b>離線版</b>（版本 2026-12-05 08:55）：不連線到任何外部網站。可讀取 .xlsx 與 .csv（不支援舊版 .xls）；匯出的 Excel 不含圖表圖片，圖表請匯出 HTML 報告。</p><p><button type="button" id="chkbtn">檢查更新</button> <small class="mute">按下後才會連線到 GitHub 比對版本，不會傳送任何資料。</small></p><div id="chkmsg" role="status"></div></div>
   <nav class="vtabs" aria-label="頁面"><a href="#top" id="tab-tool">分析工具</a><a href="#learn" id="tab-learn">統計分析教學</a></nav>
   <p class="lead tool">上傳 Excel 或 CSV，自動判斷每個欄位是<b>連續變項（continuous variable）</b>或<b>類別變項（categorical variable）</b>並分別分析。可以選一個類別變項當<b>分組</b>，各組並排比較，或只看某個<b>子群</b>；結果可匯出成 Excel 或 HTML 報告。檔案只在你的瀏覽器裡處理，不會上傳。</p>
   <div class="drop tool" id="drop">
@@ -100,6 +100,9 @@ body.busy #t1,body.busy .cards,body.busy #avout,body.busy #advcards{opacity:.45;
 .gchips{display:flex;flex-wrap:wrap;gap:6px}
 .chip.gv[aria-pressed=true]{background:var(--bg);border-color:var(--bg);color:var(--ink)}
 .howto{margin:0 0 16px;padding:14px 18px 14px 34px;background:var(--card);border-radius:12px;font-size:15px;max-width:90ch}.howto li{margin:4px 0}
+.gvlv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:1 1 100%}
+.gvn{font-weight:700;font-size:14px;min-width:4.5em;opacity:.85}
+.gvrole{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}.gvrole.sp{background:var(--bg);color:var(--ink)}.gvrole.fx{background:#e8a317;color:#1a1300}
 .onlym{position:relative}
 .gpick summary,.onlym summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:6px;padding:0 14px;border-radius:10px;background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;white-space:nowrap}
 .gpick summary::-webkit-details-marker,.onlym summary::-webkit-details-marker{display:none}
@@ -617,13 +620,13 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 
 <script>
 {
-const APPVER={"v": "202612050849", "date": "2026-12-05 08:49", "notes": [{"date": "2026-12-05 08:49", "text": "新增版本時間顯示、更新提醒與「檢查更新」功能"}, {"date": "2026-12-05 08:45", "text": "首次推出離線版：內建 .xlsx／.csv 讀寫器，完全不連外部網站"}]};/*APPVER*/
+const APPVER={"v": "202612050855", "date": "2026-12-05 08:55", "notes": [{"date": "2026-12-05 08:55", "text": "分組變項可各自選擇類別：選 2 類以上用來分組比較，只選 1 類則作為篩選（例如依組別比較、只看女性）；修正網頁版匯出 Excel 沒有圖表的問題"}, {"date": "2026-12-05 08:49", "text": "新增版本時間顯示、更新提醒與「檢查更新」功能"}, {"date": "2026-12-05 08:45", "text": "首次推出離線版：內建 .xlsx／.csv 讀寫器，完全不連外部網站"}]};/*APPVER*/
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MISS=new Set(['','na','n/a','nan','null','none','.','-','—','missing','缺失','無資料','#n/a']);
 const TL={cont:'連續 Continuous',cat:'類別 Categorical',skip:'排除 Excluded'};
 const GC=['#ff2e7e','#1f8fbf','#e8a317','#23a26d','#7d5cf5','#e0642c','#3fb8c9','#b04f8a'];
-let wb=null,fname='',cols=[],N=0,ALL=[],src='',group='',sub='',t1g='',sel=new Set,mode='cmp',gvars=[],GV=null;
+let wb=null,fname='',cols=[],N=0,ALL=[],src='',group='',sub='',t1g='',sel=new Set,mode='cmp',gvars=[],GV=null,gsel=new Map;
 const EX={cont:[],cat:[],catHead:[],ac:[],cc:[],kc:[]};
 const DEF={adv:{sc:0,hm:0,eb:0,vi:0,qq:0,st:0},sec:{ov:1,ai:1,t1:1,cont:1,cat:1,adv:1},t1:{p:1,es:1,adj:'none'},st:{n:1,miss:1,mean:1,sd:1,med:1,iqr:1,range:1,sk:0,out:0,sw:1,ph:1},fig:{cf:1,kf:1,ksum:1,note:0}};
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -766,22 +769,28 @@ function freq(c,ix=ALL){const m=new Map;for(const i of ix){const v=c.raw[i];if(v
   return allNum?a.sort((x,y)=>toNum(x[0])-toNum(y[0])):a.sort((x,y)=>y[1]-x[1])}
 const gcol=()=>GV;
 const isG=c=>gvars.includes(c.name);
-function buildGV(){gvars=gvars.filter(n=>cols.some(c=>c.name===n));if(!gvars.length){GV=null;group='';return}
-  const cs=gvars.map(n=>cols.find(c=>c.name===n)),ords=cs.map(c=>freq(c).map(x=>x[0])),order=new Map;
-  const walk=(k,pre,rank)=>{if(k===cs.length){order.set(pre.join(' × '),order.size);return}for(const l of ords[k])walk(k+1,[...pre,l])};walk(0,[]);
-  GV={name:gvars.join(' × '),type:'cat',virtual:true,order,raw:ALL.map(i=>cs.some(c=>c.raw[i]===null)?null:cs.map(c=>String(c.raw[i])).join(' × '))};group=GV.name}
-const act=()=>{const g=gcol();return g?ALL.filter(i=>g.raw[i]!==null&&sel.has(String(g.raw[i]))):ALL};
-const lvAll=()=>{const g=gcol();return g?freq(g,ALL).map(x=>x[0]):[]};
-const isCmp=()=>!!group&&mode==='cmp'&&sel.size>=2;
-function syncSel(){const L=lvAll();sel=new Set(L.filter(l=>sel.has(l)));if(group&&!sel.size)sel=new Set(L);
-  sub=group&&!isCmp()?L.filter(l=>sel.has(l)).join('、'):'';
+const lvOf=n=>{const c=cols.find(x=>x.name===n);return c?freq(c).map(x=>x[0]):[]};
+const splitVars=()=>gvars.filter(n=>(gsel.get(n)?.size||0)>=2);
+const isFixed=c=>gvars.includes(c.name)&&gsel.get(c.name)?.size===1;
+function buildGV(){const sv=splitVars();if(!sv.length){GV=null;group=gvars.join(' × ');return}
+  const cs=sv.map(n=>cols.find(c=>c.name===n)),ords=cs.map(c=>freq(c).map(x=>x[0])),order=new Map;
+  const walk=(k,pre)=>{if(k===cs.length){order.set(pre.join(' × '),order.size);return}for(const l of ords[k])walk(k+1,[...pre,l])};walk(0,[]);
+  GV={name:sv.join(' × '),type:'cat',virtual:true,order,raw:ALL.map(i=>cs.some(c=>c.raw[i]===null)?null:cs.map(c=>String(c.raw[i])).join(' × '))};group=GV.name}
+const act=()=>{if(!gvars.length)return ALL;const cs=gvars.map(n=>[cols.find(c=>c.name===n),gsel.get(n)]).filter(x=>x[0]&&x[1]);return ALL.filter(i=>cs.every(([c,S])=>c.raw[i]!==null&&S.has(String(c.raw[i]))))};
+const lvAll=()=>GV?freq(GV,act()).map(x=>x[0]):[];
+const isCmp=()=>!!GV&&mode==='cmp'&&sel.size>=2;
+const fixedDesc=()=>gvars.filter(n=>gsel.get(n)?.size===1).map(n=>`${n} = ${[...gsel.get(n)][0]}`).join('，');
+const partialDesc=()=>splitVars().filter(n=>gsel.get(n).size<lvOf(n).length).map(n=>`${n}：${[...gsel.get(n)].join('、')}`).join('；');
+function syncSel(){for(const n of [...gsel.keys()])if(!gvars.includes(n))gsel.delete(n);
+  for(const n of gvars){const L=lvOf(n),S=gsel.get(n),keep=S?L.filter(l=>S.has(l)):[];gsel.set(n,new Set(keep.length?keep:L))}
+  buildGV();sel=new Set(lvAll());
+  sub=gvars.length&&!isCmp()?gvars.map(n=>`${n} = ${[...gsel.get(n)].join('、')}`).join('，'):'';
   if(isCmp()){if(!t1g)t1g='__g'}else if(t1g==='__g')t1g=''}
 const split=(g,ix)=>freq(g,ix).map(([l])=>({l,ix:ix.filter(i=>g.raw[i]!==null&&String(g.raw[i])===l)}));
 const groupable=(ix,except)=>cols.filter(c=>c.type==='cat'&&c!==except&&(k=>k>=2&&k<=8)(freq(c,ix).length));
-function scopeText(){const g=gcol();if(!g)return `範圍：全部資料（${N} 筆）`;
-  const all=sel.size===lvAll().length,n=act().length;
-  if(!sub)return `範圍：依「${group}」${all?'':'所選的 '}${sel.size} 組並排比較${all?'':`（${[...sel].join('、')}）`}（${n} 筆）`;
-  return `範圍：${sel.size>1?'合併子群':'子群'}「${group} = ${sub}」（${n} / ${N} 筆）`}
+function scopeText(){if(!gvars.length)return `範圍：全部資料（${N} 筆）`;const n=act().length,fx=fixedDesc(),pa=partialDesc();
+  if(isCmp())return `範圍：依「${GV.name}」分 ${sel.size} 組並排比較${pa?`（只含 ${pa}）`:''}${fx?`，只看 ${fx}`:''}（${n} / ${N} 筆）`;
+  return `範圍：子群「${sub}」${GV&&sel.size>1?`（合併 ${sel.size} 組）`:''}（${n} / ${N} 筆）`}
 function profile(c){
   const vals=c.raw.filter(v=>v!==null),nn=vals.length,nums=vals.map(toNum).filter(Number.isFinite),uniq=new Set(vals.map(String)).size;
   Object.assign(c,{nValid:nn,nMiss:c.raw.length-nn,uniq,numShare:nn?nums.length/nn:0});
@@ -802,7 +811,7 @@ function loadRows(rows,label){
   for(let i=0;i<w;i++){let nm=head[i]==null||String(head[i]).trim()===''?`欄位${i+1}`:String(clean(head[i])??`欄位${i+1}`);
     seen[nm]=(seen[nm]||0)+1;if(seen[nm]>1)nm+=`_${seen[nm]}`;
     const c={name:nm,raw:body.map(r=>clean(r[i]))};profile(c);cols.push(c)}
-  FCACHE.clear();N=body.length;ALL=[...Array(N).keys()];src=label;group='';sub='';t1g='';sel=new Set;mode='cmp';gvars=[];GV=null;renderAll();
+  FCACHE.clear();N=body.length;ALL=[...Array(N).keys()];src=label;group='';sub='';t1g='';sel=new Set;mode='cmp';gvars=[];GV=null;gsel=new Map;renderAll();
 }
 
 /* ---------- rendering ---------- */
@@ -810,13 +819,13 @@ const draws=new WeakMap;
 const ro=new ResizeObserver(es=>{for(const e of es)draws.get(e.target)?.()});
 function renderAll(){
   const gopts=groupable(ALL);
-  gvars=gvars.filter(n=>gopts.some(c=>c.name===n));buildGV();
-  syncSel();const g=gcol(),L=lvAll(),cnt=g?new Map(freq(g,ALL)):null;
-  $('#gsum').textContent=gvars.length>1?`交叉分組：${group}（${L.length} 個組合）`:gvars.length?'可再點其他變項做交叉分組':'可複選，多選時交叉分組';
+  gvars=gvars.filter(n=>gopts.some(c=>c.name===n));
+  syncSel();const g=gcol(),L=lvAll(),fx=fixedDesc();
+  $('#gsum').textContent=!gvars.length?'可複選，多選時交叉分組':[GV?(splitVars().length>1?`交叉分組：${GV.name}（${L.length} 組）`:`分組：${GV.name}`):'',fx?`篩選：${fx}`:''].filter(Boolean).join('｜');
   $('#glist').innerHTML=gopts.length?gopts.map(c=>`<button type="button" class="chip gv" data-gv="${esc(c.name)}" aria-pressed="${isG(c)}">${esc(c.name)} <small>${freq(c).length} 類</small></button>`).join('')+(gvars.length?'<button type="button" class=mini2 id=gclear>不分組</button>':''):'<span class=hint>沒有 2–8 類的類別變項可以分組。</span>';
-  $('#chips').innerHTML=g?L.map((l,k)=>`<button type="button" class=chip data-i="${k}" aria-pressed="${sel.has(l)}" title="點選加入或移除這一組">${esc(l)} <small>${cnt.get(l)}</small></button>`).join('')+
-    `<span class=gtools>${sel.size<L.length?'<button type="button" class=mini2 data-a="all">全選</button>':''}<details class=onlym><summary>只看…</summary><div>${L.map((l,k)=>`<button type="button" data-o="${k}">只看 ${esc(l)} <small>${cnt.get(l)}</small></button>`).join('')}</div></details>`+
-    (sel.size>=2?`<span class=seg role=group aria-label="檢視方式"><button type="button" data-m="cmp" aria-pressed="${mode==='cmp'}">並排比較</button><button type="button" data-m="pool" aria-pressed="${mode==='pool'}">合併檢視</button></span>`:'')+`</span>`
+  $('#chips').innerHTML=gvars.length?gvars.map((n,vi)=>{const c=cols.find(x=>x.name===n),fr=freq(c),S=gsel.get(n),role=S.size>=2?'分組比較':'篩選';
+      return `<div class=gvlv><span class=gvn>${esc(n)}</span>${fr.map(([l,k],li)=>`<button type="button" class=chip data-v="${vi}" data-l="${li}" aria-pressed="${S.has(l)}" title="點選加入或移除這一類">${esc(l)} <small>${k}</small></button>`).join('')}${S.size<fr.length?`<button type="button" class=mini2 data-all="${vi}">全部</button>`:''}${fr.length>2?`<details class=onlym><summary>只看…</summary><div>${fr.map(([l,k],li)=>`<button type="button" data-v="${vi}" data-only="${li}">只看 ${esc(l)} <small>${k}</small></button>`).join('')}</div></details>`:''}<span class="gvrole ${S.size>=2?'sp':'fx'}">→ ${role}</span></div>`}).join('')+
+    (GV&&sel.size>=2?`<div class=gvlv><span class=gvn>檢視方式</span><span class=seg role=group aria-label="檢視方式"><button type="button" data-m="cmp" aria-pressed="${mode==='cmp'}">並排比較</button><button type="button" data-m="pool" aria-pressed="${mode==='pool'}">合併檢視</button></span></div>`:'')
     :`<span class=hint>在「分組變項」勾選一個或多個類別變項，就能分組比較、合併檢視或只看單一子群。</span>`;
   const A=act(),cont=cols.filter(c=>c.type==='cont'),cat=cols.filter(c=>c.type==='cat'),cells=A.length*cols.length,miss=cols.reduce((a,c)=>a+A.filter(i=>c.raw[i]===null).length,0);
   $('#src').textContent=src?`目前資料：${src}`:'';
@@ -830,16 +839,16 @@ function renderAll(){
   renderVlist();applySec();scheduleAnalysis();
 }
 function renderT1(){
-  const A=act(),g=gcol(),opts=groupable(A).filter(c=>!(g&&isG(c))),gv=!!g&&sel.size>=2;
+  const A=act(),g=gcol(),opts=groupable(A).filter(c=>!isG(c)),gv=!!g&&sel.size>=2;
   if(t1g==='__g'?!gv:!opts.some(c=>c.name===t1g))t1g='';
   $('#grp').innerHTML=`<option value="">不分組</option>`+(gv?`<option value="__g"${t1g==='__g'?' selected':''}>${esc(group)}（分組變項）</option>`:'')+opts.map(c=>`<option value="${esc(c.name)}"${c.name===t1g?' selected':''}>${esc(c.name)}</option>`).join('');
   const g2=t1g==='__g'?g:t1g?cols.find(c=>c.name===t1g):null,parts=g2?split(g2,A):[],lv=parts.map(p=>p.l),idx=parts.map(p=>p.ix),used=new Set,sp=!!g2&&!!SH.t1.p,es=!!g2&&!!SH.t1.es&&parts.length>=2,adj=SH.t1.adj||'none',P=[],esUsed=new Set;
   $('#padj').value=adj;
   const ps=(p,m)=>{if(p==null)return '—';used.add(m);P.push(p);return `\u0001${P.length-1}\u0001<sup>${m}</sup>`};
   const ex=G=>sp?1:0;
-  let h=`<thead><tr><th>變項</th><th>${!g?'全部':sub?(sel.size>1?'合併子群':'子群'):sel.size<lvAll().length?'所選各組':'全部'} (n=${A.length})</th>${lv.map((l,k)=>`<th>${esc(l)} (n=${idx[k].length})</th>`).join('')}${sp?'<th>p 值</th>':''}${es?'<th>效果量 Effect size</th>':''}</tr></thead><tbody>`;
+  let h=`<thead><tr><th>變項</th><th>${!gvars.length?'全部':isCmp()?(A.length<N?'所選範圍':'全部'):'子群'} (n=${A.length})</th>${lv.map((l,k)=>`<th>${esc(l)} (n=${idx[k].length})</th>`).join('')}${sp?'<th>p 值</th>':''}${es?'<th>效果量 Effect size</th>':''}</tr></thead><tbody>`;
   const tail=(p,e)=>(sp?`<td>${p}</td>`:'')+(es?`<td>${e||''}</td>`:''),blank=(sp?'<td></td>':'')+(es?'<td></td>':'');
-  for(const c of cols){if(!c.show||c===g2||(g2&&g2.virtual&&isG(c))||c.type==='skip'||(g&&sel.size===1&&isG(c)))continue;
+  for(const c of cols){if(!c.show||c===g2||(g2&&g2.virtual&&isG(c))||c.type==='skip'||isFixed(c))continue;
     if(c.type==='cont'){const x=c.raw.map(toNum),pick=ix=>ix.map(i=>x[i]).filter(Number.isFinite),d=desc(pick(A));if(!d)continue;
       const sk=Math.abs(d.sk)>1,f=d=>!d?'—':sk?`${fmt(d.med)} [${fmt(d.q1)}, ${fmt(d.q3)}]`:`${fmt(d.m)} ± ${fmt(d.sd)}`,gs=idx.map(pick);
       let p='',e='';if(sp){const [pp,,m]=cmpCont(gs,sk);p=ps(pp,m)}
@@ -892,10 +901,10 @@ function posthoc(name,gs,labs,sk,p){if(labs.length<3||!SH.st.ph)return '';
   return `<details class=ph${ok?' open':''}><summary>事後比較 Post hoc：${meth}${rf(...(sk?[20,21]:[19]))}${ok?'':'（整體檢定不顯著，僅供參考）'}</summary><div class=scroll><table class=mini><thead><tr><th>比較</th><th class=n>${sk?'平均等級差':'平均差'}</th><th class=n>${sk?'校正後 p':'p'}</th></tr></thead><tbody>${rows.map(o=>{const q=sk?o.padj:o.p;return `<tr><td>${esc(o.a)} vs ${esc(o.b)}</td><td class=n>${o.diff==null?'—':esc(fmt(o.diff))}</td><td class=n>${q==null?'—':`<span${q<.05?' class=sig':''}>${esc(pv(q))}</span>`}</td></tr>`}).join('')}</tbody></table></div></details>`}
 function renderCards(){
   ro.disconnect();for(const id in (typeof demoDraw==='object'?demoDraw:{})){const v=document.getElementById(id);if(v)ro.observe(v)}
-  const g=gcol(),A=act(),cmp=isCmp(),parts=cmp?split(g,A):null,scope=sub?`${group}=${sub}`:'全部';
+  const g=gcol(),A=act(),cmp=isCmp(),parts=cmp?split(g,A):null,scope=sub||'全部';
   const cont=cols.filter(c=>c.show&&c.type==='cont'&&!isG(c)),cat=cols.filter(c=>c.show&&c.type==='cat'&&!isG(c)),S=SH.st,F=SH.fig;
   const lg=cmp?parts.map((p,k)=>`<span><i class=dot style="background:${GC[k%8]}"></i>${esc(p.l)}（${p.ix.length}）</span>`).join(''):'';
-  const gnote=g?`<span class=mute style="font-weight:400">分組變項「${esc(group)}」${cmp?'用來分組':'用來篩選子群'}，不另列卡片。</span>`:'';
+  const gnote=gvars.length?`<span class=mute style="font-weight:400">分組變項（${esc(gvars.join('、'))}）用來${cmp?'分組或篩選':'篩選子群'}，不另列卡片。</span>`:'';
   $$('.lg').forEach(e=>{e.innerHTML=lg+gnote});
   const dl=a=>a.length?`<dl class=st>${a.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:'';
   const head=(c,t)=>`<header><h3>${esc(c.name)}</h3><span class="tag${t==='類別'?' c':''}">${t} ${t==='類別'?'Categorical':'Continuous'}</span></header>`;
@@ -1297,7 +1306,7 @@ function initDemos(){demoHook('dm-skew-svg',dSkew);demoHook('dm-corr-svg',dCorr)
 /* ---------- export ---------- */
 let DL=null;
 const emsg=t=>{$('#emsg').textContent=t;clearTimeout(emsg.t);emsg.t=setTimeout(()=>{$('#emsg').textContent=''},4000)};
-const baseName=()=>((fname||'範例資料').replace(/\.[^.]+$/,'')+(sub?`_${group}-${sub}`:group?`_依${group}`:'')).replaceAll(' × ','x').replaceAll('、','+').replace(/[^\p{L}\p{N} ._+-]/gu,'_').slice(0,80);
+const baseName=()=>((fname||'範例資料').replace(/\.[^.]+$/,'')+(sub?`_${sub}`:group?`_依${group}`:'')+(isCmp()&&fixedDesc()?`_${fixedDesc()}`:'')).replaceAll(' × ','x').replaceAll(' = ','-').replaceAll('，','_').replaceAll('、','+').replace(/[^\p{L}\p{N} ._+-]/gu,'_').replace(/\s+/g,'').slice(0,90);
 const cellText=c=>{const k=c.cloneNode(true);k.querySelectorAll('sup').forEach(s=>s.remove());return k.textContent.trim()};
 const t1AOA=()=>[...$('#t1').rows].map(r=>{const o=[];for(const c of r.cells){o.push(cellText(c));for(let i=1;i<c.colSpan;i++)o.push('')}return o});
 async function save(filename,data){
@@ -1334,7 +1343,7 @@ async function chartPngs(){const W=640,out={cont:[],cat:[]},off=document.createE
   finally{off.remove()}return out}
 let EJP=null;
 const loadEJ=()=>EJP||(EJP=new Promise((res,rej)=>{if(window.ExcelJS)return res(window.ExcelJS);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';sc.onload=()=>window.ExcelJS?res(window.ExcelJS):rej(new Error('ExcelJS 無法使用'));sc.onerror=()=>{EJP=null;rej(new Error('ExcelJS 載入失敗'))};document.head.appendChild(sc)}));
-async function exportXlsx(liteOnly){
+async function exportXlsx(liteOnly){liteOnly=liteOnly===true;
   const btn=$('#xx');btn.disabled=true;emsg('正在產生圖表與活頁簿…');
   try{
     let EJ=null;if(!liteOnly&&!window.OFFLINE){try{EJ=await loadEJ()}catch(e){emsg('圖表元件載入失敗，改匯出不含圖的版本。')}}
@@ -1467,15 +1476,17 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#panel').hidden
 renderOpts();
 $('#glist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='gclear')gvars=[];else{const n=b.dataset.gv;gvars=gvars.includes(n)?gvars.filter(x=>x!==n):[...gvars,n]}
-  buildGV();sel=new Set(lvAll());mode='cmp';t1g=gvars.length?'__g':'';renderAll();
+  if(b.id!=='gclear'){const n=b.dataset.gv;if(gvars.includes(n))gsel.set(n,new Set(lvOf(n)));else gsel.delete(n)}else gsel.clear();
+  mode='cmp';t1g=gvars.length?'__g':'';renderAll();
   const f=b.id==='gclear'?null:$$('#glist .gv').find(x=>x.dataset.gv===b.dataset.gv);(f||$('#glist .gv'))?.focus()});
 document.addEventListener('click',e=>{for(const d of $$('details.onlym[open]'))if(!d.contains(e.target))d.open=false});
 const keepFocus=q=>{renderAll();$(q)?.focus()};
-$('#chips').addEventListener('click',e=>{const L=lvAll(),b=e.target.closest('button');if(!b)return;
-  if(b.classList.contains('chip')){const l=L[+b.dataset.i];if(sel.has(l)){if(sel.size===1)return;sel.delete(l)}else sel.add(l);keepFocus(`#chips .chip[data-i="${b.dataset.i}"]`)}
-  else if(b.dataset.a==='all'){sel=new Set(L);keepFocus('#chips .chip')}
-  else if(b.dataset.m){mode=b.dataset.m;keepFocus(`#chips [data-m="${mode}"]`)}
-  else if(b.dataset.o!=null){sel=new Set([L[+b.dataset.o]]);mode='cmp';keepFocus(`#chips .chip[data-i="${b.dataset.o}"]`)}});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.m){mode=b.dataset.m;keepFocus(`#chips [data-m="${mode}"]`);return}
+  const vi=b.dataset.v??b.dataset.all;if(vi==null)return;const n=gvars[+vi],L=lvOf(n),S=gsel.get(n);
+  if(b.dataset.all!=null){gsel.set(n,new Set(L));keepFocus(`#chips .chip[data-v="${vi}"]`);return}
+  if(b.dataset.only!=null){gsel.set(n,new Set([L[+b.dataset.only]]));keepFocus(`#chips .chip[data-v="${vi}"][data-l="${b.dataset.only}"]`);return}
+  const l=L[+b.dataset.l];if(S.has(l)){if(S.size===1)return;S.delete(l)}else S.add(l);keepFocus(`#chips .chip[data-v="${vi}"][data-l="${b.dataset.l}"]`)});
 
 $('#grp').addEventListener('change',e=>{t1g=e.target.value;renderT1()});
 $('#advise').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -1484,7 +1495,7 @@ $('#advise').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('#padj').addEventListener('change',e=>{SH.t1.adj=e.target.value;saveSH();renderT1()});
 $('#adv').addEventListener('change',e=>{const t=e.target;if(t.dataset.adv){SH.adv[t.dataset.adv]=t.checked?1:0;saveSH();renderAdv();if(t.checked)$('#adv-'+t.dataset.adv)?.scrollIntoView({block:'nearest'});$(`#advpick input[data-adv="${t.dataset.adv}"]`)?.focus({preventScroll:true})}
   else if(t.dataset.ap){AP[t.dataset.ap]=t.value;renderAdv();$(`#advcards select[data-ap="${t.dataset.ap}"]`)?.focus()}});
-$('#xx').addEventListener('click',exportXlsx);
+$('#xx').addEventListener('click',()=>exportXlsx(false));
 $('#xh').addEventListener('click',exportHtml);
 const VKEY='xa-offline-dl',fresh=d=>{const t=Date.parse((d||'').replace(' ','T')+':00+08:00');return Number.isFinite(t)&&Date.now()-t<14*864e5};
 const logHtml=()=>APPVER.notes.length?`<p style="margin:0"><b>更新紀錄</b></p><ul class="chlog">${APPVER.notes.slice(0,6).map(n=>`<li><b>${esc(n.date)}</b>　${esc(n.text)}</li>`).join('')}</ul>`:'';
