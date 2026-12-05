@@ -47,6 +47,21 @@
 | 字型 | 網路字型 | 電腦內建字型 |
 | 更新 | 自動最新版 | 需重新下載 |
 
-離線版由 `tools/build_offline.py index.html offline.html` 從網頁版產生。兩個版本都只在瀏覽器中處理資料，不會上傳檔案。
+### 更新離線版
+
+修改 `index.html` 後，在 repo 根目錄執行：
+
+```
+python3 tools/build_offline.py index.html offline.html --note "這次更新的說明"
+```
+
+這個指令會：
+1. 在 `index.html` 蓋上版本時間，並把說明加入 `tools/changelog.json` 更新紀錄；
+2. 產生 `offline.html`；
+3. 產生 `version.json`，離線版按「檢查更新」時會比對這個檔案。
+
+接著把 `index.html`、`offline.html`、`version.json`、`tools/changelog.json` 一起 commit 並 push。
+
+網頁版會顯示離線版的更新時間與更新紀錄；曾下載過舊版的使用者會看到重新下載的提醒。離線版只有在使用者按下「檢查更新」時才會連線到 GitHub 讀取 `version.json`。兩個版本都只在瀏覽器中處理資料，不會上傳檔案。
 
 > 在 Claude artifact 中開啟時，匯出使用平台的下載確認；在一般網頁或離線版中則直接以瀏覽器下載。
