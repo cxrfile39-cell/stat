@@ -450,6 +450,42 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
     <div class="tipbox"><p>相關不等於因果（correlation is not causation）。計算前先看散佈圖：非線性關係、少數極端值或不同子群混在一起，都可能讓 r 誤導<sup><a href="#learn-ref-11">11</a></sup>。</p></div>
   </section>
 
+  <section id="learn-agree">
+    <h2>觀察者間一致性 <small class=en>Inter-reader agreement</small></h2>
+    <p>當兩位以上的醫師、評分者或儀器對同一批對象做判讀或測量時，需要評估彼此的一致程度。只算「一致百分比」不夠，因為即使隨便猜也會有一部分剛好相同；κ（kappa）與 ICC 會扣除機遇造成的一致<sup><a href="#learn-ref-29">29</a>,<a href="#learn-ref-33">33</a></sup>。</p>
+    <div class="scroll"><table class="flow">
+      <thead><tr><th>資料類型 Data</th><th>評分者人數 Raters</th><th>建議指標 Method</th></tr></thead>
+      <tbody>
+        <tr><td data-l="資料類型 Data">名目類別（如良性／惡性）</td><td data-l="評分者人數 Raters">2 位</td><td data-l="建議指標 Method">Cohen's κ（Cohen's kappa）<sup><a href="#learn-ref-29">29</a></sup></td></tr>
+        <tr><td data-l="資料類型 Data">序位類別（如 1–4 級）</td><td data-l="評分者人數 Raters">2 位</td><td data-l="建議指標 Method">加權 κ（weighted kappa），差一級比差三級的扣分少<sup><a href="#learn-ref-30">30</a></sup></td></tr>
+        <tr><td data-l="資料類型 Data">名目或序位類別</td><td data-l="評分者人數 Raters">3 位以上</td><td data-l="建議指標 Method">Fleiss' κ（Fleiss' kappa）<sup><a href="#learn-ref-31">31</a></sup></td></tr>
+        <tr><td data-l="資料類型 Data">連續數值（如測量長度）</td><td data-l="評分者人數 Raters">2 位以上</td><td data-l="建議指標 Method">組內相關係數 ICC（intraclass correlation coefficient）<sup><a href="#learn-ref-34">34</a>,<a href="#learn-ref-35">35</a></sup></td></tr>
+        <tr><td data-l="資料類型 Data">連續數值</td><td data-l="評分者人數 Raters">2 位（或兩種方法）</td><td data-l="建議指標 Method">Bland–Altman 分析：平均差與 95% 一致界限<sup><a href="#learn-ref-36">36</a></sup></td></tr>
+      </tbody></table></div>
+    <h3>κ 怎麼解讀</h3>
+    <p>κ = 1 代表完全一致，0 代表和機遇一樣，負值代表比機遇還差。Landis 與 Koch 的常用分級為<sup><a href="#learn-ref-32">32</a></sup>：</p>
+    <div class="scroll"><table style="max-width:520px"><thead><tr><th>κ</th><th>一致程度</th></tr></thead><tbody>
+      <tr><td>&lt; 0</td><td>差 poor</td></tr><tr><td>0.00 – 0.20</td><td>輕微 slight</td></tr><tr><td>0.21 – 0.40</td><td>尚可 fair</td></tr><tr><td>0.41 – 0.60</td><td>中等 moderate</td></tr><tr><td>0.61 – 0.80</td><td>高度 substantial</td></tr><tr><td>0.81 – 1.00</td><td>近乎完全 almost perfect</td></tr></tbody></table></div>
+    <div class="tipbox"><p>McHugh 指出這個分級用在醫療研究可能過於寬鬆，例如 κ 只有 0.41 就被稱為「中等」；健康相關研究宜要求更高的一致性，並同時報告一致百分比<sup><a href="#learn-ref-33">33</a></sup>。</p></div>
+    <h3>ICC 怎麼選、怎麼解讀</h3>
+    <p>ICC 有多種形式，結果可能差很多，報告時一定要寫清楚「模式（model）、類型（type）、定義（definition）」<sup><a href="#learn-ref-34">34</a>,<a href="#learn-ref-35">35</a></sup>：</p>
+    <ul>
+      <li><b>模式</b>：評分者是從更大群體隨機抽出、結果要推論到其他評分者 → 雙因子隨機（two-way random）；只關心這幾位特定評分者 → 雙因子混合（two-way mixed）。</li>
+      <li><b>定義</b>：要求數值完全相同 → 絕對一致（absolute agreement）；只要排序一致、可接受固定偏差 → 一致性（consistency）。</li>
+      <li><b>類型</b>：實務上只用一位評分者的結果 → 單一（single）；最後採用多位評分者的平均 → 平均（average）。</li>
+    </ul>
+    <p>Koo 與 Li 建議依 ICC 的 95% 信賴區間判斷：小於 0.5 為差、0.5–0.75 為中等、0.75–0.9 為良好、大於 0.9 為極佳<sup><a href="#learn-ref-35">35</a></sup>。</p>
+    <h3>為什麼連續數值不要只用相關係數</h3>
+    <p>兩位測量者的數值即使高度相關，也可能存在固定偏差（例如 B 總是比 A 多量 1 mm）。Bland 與 Altman 建議畫出「兩者平均 vs 差值」，計算平均差與 95% 一致界限（平均差 ± 1.96 × 差值的標準差），再由臨床專業判斷這個誤差範圍是否可接受<sup><a href="#learn-ref-36">36</a></sup>。</p>
+    <div class="demo"><div class="dtag">互動練習 Try it</div><h3 style="margin-top:0">一致性計算器 <small class=en>Agreement calculator</small></h3>
+      <div class="dctl"><label>資料來源 <select id="ag-src"><option value="ex1">範例：2 位醫師 1–4 級（序位）</option><option value="ex2">範例：3 位病理師分類（名目）</option><option value="ex3">範例：2 位測量者腫瘤大小（連續）</option><option value="file">使用目前上傳的檔案欄位</option></select></label></div>
+      <div id="ag-file" hidden><p class="dout">點選代表不同評分者的欄位（2 個以上），每一列應是同一個受評對象。資料範圍會跟隨分析工具的分組／子群設定。</p><div class="avpick" id="ag-cols"></div>
+        <div class="dctl"><label>資料類型 <select id="ag-type"><option value="auto">自動判斷</option><option value="nom">名目類別</option><option value="ord">序位類別</option><option value="cont">連續數值</option></select></label></div></div>
+      <div id="ag-out"></div>
+    </div>
+    <h3>報告時要寫什麼</h3>
+    <p>依 GRRAS 報告指引，應說明評分者的人數與背景、受評對象如何選取、評分者是否彼此盲化、使用的指標形式（例如 ICC 的模式與定義），並報告數值與 95% 信賴區間<sup><a href="#learn-ref-37">37</a></sup>。</p>
+  </section>
   <section id="learn-charts">
     <h2>各種圖怎麼看 <small class=en>Reading the charts</small></h2>
     <ul>
@@ -480,6 +516,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
   <section id="learn-limits">
     <h2>本工具的限制 <small class=en>Limitations</small></h2>
     <ul>
+      <li>一致性計算器的信賴區間以 bootstrap 估計；Fleiss' κ 假設每個對象由相同人數的評分者評分，且只使用所有評分者都有值的資料列。</li>
       <li>沒有提供配對資料檢定（paired test，例如配對 t 檢定、Wilcoxon 符號等級檢定）、重複測量分析與迴歸分析（regression）。</li>
       <li>Hodges–Lehmann 信賴區間使用常態近似，未做同分校正；大型表格的 Fisher 檢定以蒙地卡羅模擬估計，每次結果可能有極小差異。</li>
       <li>所有檢定都假設各筆資料彼此獨立（independent observations）；同一人重複測量的資料不適用。</li>
@@ -519,6 +556,15 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
       <li id="learn-ref-26">Freeman GH, Halton JH. Note on an exact treatment of contingency, goodness of fit and other problems of significance. <i>Biometrika</i>. 1951;38(1–2):141–149. <a href="https://doi.org/10.1093/biomet/38.1-2.141">doi:10.1093/biomet/38.1-2.141</a></li>
       <li id="learn-ref-27">Shapiro SS, Wilk MB. An analysis of variance test for normality (complete samples). <i>Biometrika</i>. 1965;52(3–4):591–611. <a href="https://doi.org/10.1093/biomet/52.3-4.591">doi:10.1093/biomet/52.3-4.591</a></li>
       <li id="learn-ref-28">Royston P. Remark AS R94: a remark on Algorithm AS 181: the W-test for normality. <i>Appl Stat</i>. 1995;44(4):547–551. <a href="https://doi.org/10.2307/2986146">doi:10.2307/2986146</a></li>
+      <li id="learn-ref-29">Cohen J. A coefficient of agreement for nominal scales. <i>Educ Psychol Meas</i>. 1960;20(1):37–46. <a href="https://doi.org/10.1177/001316446002000104">doi:10.1177/001316446002000104</a></li>
+      <li id="learn-ref-30">Cohen J. Weighted kappa: nominal scale agreement with provision for scaled disagreement or partial credit. <i>Psychol Bull</i>. 1968;70(4):213–220. <a href="https://doi.org/10.1037/h0026256">doi:10.1037/h0026256</a></li>
+      <li id="learn-ref-31">Fleiss JL. Measuring nominal scale agreement among many raters. <i>Psychol Bull</i>. 1971;76(5):378–382. <a href="https://doi.org/10.1037/h0031619">doi:10.1037/h0031619</a></li>
+      <li id="learn-ref-32">Landis JR, Koch GG. The measurement of observer agreement for categorical data. <i>Biometrics</i>. 1977;33(1):159–174. <a href="https://pubmed.ncbi.nlm.nih.gov/843571/">PMID: 843571</a></li>
+      <li id="learn-ref-33">McHugh ML. Interrater reliability: the kappa statistic. <i>Biochem Med (Zagreb)</i>. 2012;22(3):276–282. <a href="https://pubmed.ncbi.nlm.nih.gov/23092060/">PMID: 23092060</a></li>
+      <li id="learn-ref-34">Shrout PE, Fleiss JL. Intraclass correlations: uses in assessing rater reliability. <i>Psychol Bull</i>. 1979;86(2):420–428. <a href="https://doi.org/10.1037/0033-2909.86.2.420">doi:10.1037/0033-2909.86.2.420</a></li>
+      <li id="learn-ref-35">Koo TK, Li MY. A guideline of selecting and reporting intraclass correlation coefficients for reliability research. <i>J Chiropr Med</i>. 2016;15(2):155–163. <a href="https://doi.org/10.1016/j.jcm.2016.02.012">doi:10.1016/j.jcm.2016.02.012</a></li>
+      <li id="learn-ref-36">Bland JM, Altman DG. Statistical methods for assessing agreement between two methods of clinical measurement. <i>Lancet</i>. 1986;1(8476):307–310. <a href="https://pubmed.ncbi.nlm.nih.gov/2868172/">PMID: 2868172</a></li>
+      <li id="learn-ref-37">Kottner J, Audigé L, Brorson S, et al. Guidelines for Reporting Reliability and Agreement Studies (GRRAS) were proposed. <i>J Clin Epidemiol</i>. 2011;64(1):96–106. <a href="https://doi.org/10.1016/j.jclinepi.2010.03.002">doi:10.1016/j.jclinepi.2010.03.002</a></li>
     </ol>
     <p class="mute" style="font-size:14px">期刊文獻書目資料經 PubMed 與出版者頁面核對。本頁為教學整理，不能取代統計專業諮詢。</p>
   </section>
@@ -1112,6 +1158,26 @@ function renderAdvise(){const A=act(),pool=cols.filter(c=>c.type!=='skip');AVN=A
   $('#avout').innerHTML=h}
 
 /* ---------- tutorial demos ---------- */
+/* ---------- agreement statistics ---------- */
+function kappa2(a,b,levels,w){const k=levels.length,ix=new Map(levels.map((l,i)=>[l,i])),n=a.length,M=Array.from({length:k},()=>new Array(k).fill(0));
+  for(let i=0;i<n;i++)M[ix.get(a[i])][ix.get(b[i])]++;
+  const W=(i,j)=>w==='lin'?1-Math.abs(i-j)/(k-1):w==='quad'?1-((i-j)/(k-1))**2:i===j?1:0,r=M.map(x=>x.reduce((s,v)=>s+v,0)/n),c=levels.map((_,j)=>M.reduce((s,x)=>s+x[j],0)/n);
+  let po=0,pe=0;for(let i=0;i<k;i++)for(let j=0;j<k;j++){po+=W(i,j)*M[i][j]/n;pe+=W(i,j)*r[i]*c[j]}
+  return {k:pe<1?(po-pe)/(1-pe):1,po,pe,M}}
+function fleissK(rows,levels){const N=rows.length,m=rows[0].length,ix=new Map(levels.map((l,i)=>[l,i])),pj=new Array(levels.length).fill(0);let Pbar=0;
+  for(const r of rows){const cnt=new Array(levels.length).fill(0);for(const v of r)cnt[ix.get(v)]++;Pbar+=(cnt.reduce((s,c)=>s+c*c,0)-m)/(m*(m-1));cnt.forEach((c,j)=>pj[j]+=c)}
+  Pbar/=N;const pe=pj.reduce((s,v)=>s+(v/(N*m))**2,0);return {k:pe<1?(Pbar-pe)/(1-pe):1,po:Pbar,pe}}
+function iccAll(Y){const n=Y.length,k=Y[0].length,g=Y.flat().reduce((s,v)=>s+v,0)/(n*k),rm=Y.map(r=>r.reduce((s,v)=>s+v,0)/k),cm=Y[0].map((_,j)=>Y.reduce((s,r)=>s+r[j],0)/n);
+  let ssr=0,ssc=0,sst=0;rm.forEach(v=>ssr+=k*(v-g)**2);cm.forEach(v=>ssc+=n*(v-g)**2);Y.forEach(r=>r.forEach(v=>sst+=(v-g)**2));
+  const sse=sst-ssr-ssc,msr=ssr/(n-1),msc=ssc/(k-1),mse=sse/((n-1)*(k-1)),msw=(ssc+sse)/(n*(k-1));
+  return {n,k,msr,msc,mse,msw,
+    icc1:(msr-msw)/(msr+(k-1)*msw),icc1k:(msr-msw)/msr,
+    icc21:(msr-mse)/(msr+(k-1)*mse+k*(msc-mse)/n),icc2k:(msr-mse)/(msr+(msc-mse)/n),
+    icc31:(msr-mse)/(msr+(k-1)*mse),icc3k:(msr-mse)/msr}}
+function blandAltman(a,b){const d=a.map((v,i)=>v-b[i]),m=a.map((v,i)=>(v+b[i])/2),D=desc(d);if(!D||D.n<3)return null;const se=D.sd/Math.sqrt(D.n),t=tcrit(D.n-1);
+  return {d,m,bias:D.m,sd:D.sd,lo:D.m-1.96*D.sd,hi:D.m+1.96*D.sd,bcl:D.m-t*se,bch:D.m+t*se,n:D.n,pBias:se?pT(Math.abs(D.m/se),D.n-1):null}}
+function bootCI(n,stat,B=1000,seed=99){const r=mul32(seed),v=[];for(let b=0;b<B;b++){const ix=Array.from({length:n},()=>Math.floor(r()*n));const s=stat(ix);if(Number.isFinite(s))v.push(s)}v.sort((a,b)=>a-b);if(v.length<B*.5)return null;return [v[Math.floor(v.length*.025)],v[Math.ceil(v.length*.975)-1]]}
+
 const mul32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const gauss=r=>{let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())};
 const demoDraw={};
@@ -1154,10 +1220,59 @@ function dWiz(){const ty=$('#wz-type').value,g=$('#wz-g').value,nm=$('#wz-n').va
   else if(nm==='yes')r=['平均 ± 標準差（mean ± SD）',g==='2'?'Welch t 檢定（Welch\'s t-test）':'單因子變異數分析（one-way ANOVA），顯著後做 Games-Howell 事後比較（post hoc test）','learn-tests'];
   else r=['中位數 [四分位距]（median [IQR]）',g==='2'?'Mann-Whitney U 檢定（Mann-Whitney U test）':'Kruskal-Wallis 檢定（Kruskal-Wallis H test），顯著後做 Dunn 事後比較','learn-tests'];
   $('#wz-n').disabled=ty==='cat';$('#wz-out').innerHTML=`描述方式：<b>${r[0]}</b><br>建議方法：<b>${r[1]}</b><br><a href="#${r[2]}">看詳細說明 →</a>`}
+/* ---------- agreement calculator ---------- */
+const AG={src:'ex1',cols:[],type:'auto'};
+function agExample(id){const r=mul32(id==='ex1'?21:id==='ex2'?22:23),pick=(p)=>{let u=r(),s=0;for(let i=0;i<p.length;i++){s+=p[i];if(u<s)return i}return p.length-1};
+  if(id==='ex1'){const names=['醫師 A','醫師 B'],rows=[];for(let i=0;i<80;i++){const t=1+pick([.3,.3,.25,.15]),f=()=>{const u=r();return Math.min(4,Math.max(1,u<.78?t:u<.89?t+1:t-1))};rows.push([f(),f()])}return {names,rows,type:'ord',desc:'範例：兩位放射科醫師將 80 張影像的病灶嚴重度分為 1–4 級（虛構資料）'}}
+  if(id==='ex2'){const L=['良性','可疑','惡性'],names=['病理師 1','病理師 2','病理師 3'],rows=[];for(let i=0;i<50;i++){const t=pick([.5,.2,.3]);rows.push(names.map(()=>{const u=r();return L[u<.8?t:pick([.4,.3,.3])]}))}return {names,rows,type:'nom',desc:'範例：三位病理師將 50 張切片分為良性／可疑／惡性（虛構資料）'}}
+  const names=['測量者 A','測量者 B'],rows=[];for(let i=0;i<60;i++){const t=30+8*gauss(r);rows.push([+(t+1.5*gauss(r)).toFixed(1),+(t+.8+1.5*gauss(r)).toFixed(1)])}return {names,rows,type:'cont',desc:'範例：兩位測量者在 60 張超音波影像上量測腫瘤大小（mm，虛構資料）'}}
+function agData(){if(AG.src!=='file')return agExample(AG.src);const cs=AG.cols.map(n=>cols.find(c=>c.name===n)).filter(Boolean);if(cs.length<2)return null;
+  const A=act(),rows=[];for(const i of A){const v=cs.map(c=>c.raw[i]);if(v.some(x=>x===null))continue;rows.push(v)}
+  let type=AG.type;if(type==='auto'){const allC=cs.every(c=>c.type==='cont');const vals=rows.flat().map(String),num=vals.every(v=>Number.isFinite(toNum(v))),lv=new Set(vals).size;type=allC&&lv>10?'cont':num&&lv<=10?'ord':'nom'}
+  if(type==='cont')rows.forEach((r,i)=>rows[i]=r.map(toNum));else rows.forEach((r,i)=>rows[i]=r.map(String));
+  return {names:cs.map(c=>c.name),rows:rows.filter(r=>type!=='cont'||r.every(Number.isFinite)),type,desc:`目前檔案：${cs.map(c=>c.name).join('、')}（範圍內各欄都有值的 ${rows.length} 筆）`}}
+const LK=k=>k<0?'差（poor）':k<=.2?'輕微（slight）':k<=.4?'尚可（fair）':k<=.6?'中等（moderate）':k<=.8?'高度（substantial）':'近乎完全（almost perfect）';
+const KL=v=>v<.5?'差（poor）':v<.75?'中等（moderate）':v<.9?'良好（good）':'極佳（excellent）';
+const fx=(v,d=3)=>Number.isFinite(v)?v.toFixed(d):'—',fci=c=>c?`[${fx(c[0])}, ${fx(c[1])}]`:'—';
+function agMatrix(s,M,levels,names){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const k=levels.length,L=70,T=34,cw=Math.min(70,(W-L-10)/k),ch=Math.min(46,(H-T-10)/k),mx=Math.max(1,...M.flat());let o=`<text class=lbl x="${L+cw*k/2}" y="12" text-anchor="middle">${esc(names[1])} →</text><text class=lbl transform="translate(12,${T+ch*k/2}) rotate(-90)" text-anchor="middle">${esc(names[0])} →</text>`;
+  levels.forEach((l,j)=>{o+=`<text x="${L+cw*j+cw/2}" y="${T-6}" text-anchor="middle">${esc(lbl(String(l),6))}</text><text x="${L-6}" y="${T+ch*j+ch/2+4}" text-anchor="end">${esc(lbl(String(l),6))}</text>`});
+  M.forEach((r,i)=>r.forEach((v,j)=>{const a=v/mx,col=i===j?'35,162,109':'255,46,126';o+=`<rect x="${L+cw*j+1}" y="${T+ch*i+1}" width="${cw-2}" height="${ch-2}" rx="4" fill="rgba(${col},${(.08+a*.8).toFixed(2)})"/><text x="${L+cw*j+cw/2}" y="${T+ch*i+ch/2+4}" text-anchor="middle" ${a>.55?'fill="#fff"':'class=lbl'}>${v}</text>`}));s.innerHTML=o}
+function agBA(s,ba){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const ys=[...ba.d,ba.lo,ba.hi,0],F=frame(W,H,{l:46,r:104,t:10,b:40},[mn(ba.m),mxv(ba.m)],[mn(ys),mxv(ys)],{xl:'兩者平均 (A + B) / 2',yl:'差值 A − B'});let o=F.o;
+  const ln=(y,c,dash,t)=>{o+=`<line x1="46" x2="${W-104}" y1="${F.Y(y)}" y2="${F.Y(y)}" stroke="${c}" stroke-width="2" ${dash?'stroke-dasharray="6 4"':''}/><text x="${W-100}" y="${F.Y(y)+4}" style="font-size:11px" fill="${c}">${t}</text>`};
+  ln(0,'#9fb3bd',true,'0');ln(ba.hi,'#e8a317',true,`+1.96SD ${fmt(ba.hi)}`);ln(ba.lo,'#e8a317',true,`−1.96SD ${fmt(ba.lo)}`);ln(ba.bias,'#ff2e7e',false,`平均差 ${fmt(ba.bias)}`);
+  ba.m.forEach((x,i)=>{o+=`<circle cx="${F.X(x)}" cy="${F.Y(ba.d[i])}" r="3.5" fill="#1f8fbf" fill-opacity=".65"/>`});s.innerHTML=o}
+function renderAgree(){const box=$('#ag-out');if(!box)return;
+  $('#ag-file').hidden=AG.src!=='file';
+  if(AG.src==='file'){const pool=cols.filter(c=>c.type!=='skip');AG.cols=AG.cols.filter(n=>pool.some(c=>c.name===n));
+    $('#ag-cols').innerHTML=pool.length?pool.map(c=>`<button type="button" class="avc ${c.type}" data-ag="${esc(c.name)}" aria-pressed="${AG.cols.includes(c.name)}">${esc(c.name)}</button>`).join(''):'<span class=mute>目前沒有可用的欄位，請先在「分析工具」上傳檔案。</span>'}
+  const D=agData();if(!D||D.rows.length<3){box.innerHTML=`<p class="dout">${AG.src==='file'?'請點選至少 2 個代表不同評分者的欄位（每一列是同一個受評對象）。':'資料不足。'}</p>`;return}
+  const {names,rows,type}=D,n=rows.length,k=names.length,R=[];let chart='',draw=null,facts=[esc(D.desc),`評分者 ${k} 位，受評對象 n = ${n}，資料類型：${{nom:'名目類別',ord:'序位類別',cont:'連續數值'}[type]}`];
+  if(type!=='cont'){const lv=[...new Set(rows.flat())];const allNum=lv.every(v=>Number.isFinite(toNum(v)));lv.sort((a,b)=>allNum?toNum(a)-toNum(b):String(a).localeCompare(String(b),'zh-Hant'));
+    if(lv.length<2){box.innerHTML='<p class=dout>所有評分都相同，無法計算 κ。</p>';return}
+    if(k===2){const a=rows.map(r=>r[0]),b=rows.map(r=>r[1]),K=kappa2(a,b,lv),sub=(ix,w)=>kappa2(ix.map(i=>a[i]),ix.map(i=>b[i]),lv,w).k;
+      R.push(['一致百分比（percent agreement）',`${(K.po*100).toFixed(1)}%`,'—','未扣除機遇一致，通常會高估',[33]]);
+      R.push(['Cohen\'s κ（未加權）',fx(K.k),fci(bootCI(n,ix=>sub(ix))),LK(K.k),[29,32]]);
+      if(type==='ord'&&lv.length>2){const Kl=kappa2(a,b,lv,'lin'),Kq=kappa2(a,b,lv,'quad');R.push(['加權 κ（線性權重，linear）',fx(Kl.k),fci(bootCI(n,ix=>sub(ix,'lin'))),LK(Kl.k),[30,32]]);R.push(['加權 κ（二次權重，quadratic）',fx(Kq.k),fci(bootCI(n,ix=>sub(ix,'quad'))),LK(Kq.k),[30,32]])}
+      chart=`<div class="fig" style="height:${Math.min(380,60+lv.length*46)}px;min-height:0"><svg id="ag-svg" role="img" aria-label="一致性矩陣"></svg></div><p class="dout mute">一致性矩陣：綠色對角線是兩人給相同分數的個數，粉紅色是不一致的個數。</p>`;draw=s=>agMatrix(s,K.M,lv,names)}
+    else{const F=fleissK(rows,lv);R.push(['Fleiss\' κ',fx(F.k),fci(bootCI(n,ix=>fleissK(ix.map(i=>rows[i]),lv).k)),LK(F.k),[31,32]]);
+      const pr=[];for(let i=0;i<k;i++)for(let j=i+1;j<k;j++){const K=kappa2(rows.map(r=>r[i]),rows.map(r=>r[j]),lv);pr.push(`${esc(names[i])} vs ${esc(names[j])}：κ = ${fx(K.k)}（一致 ${(K.po*100).toFixed(0)}%）`)}
+      R.push(['兩兩 Cohen\'s κ（參考）',pr.join('<br>'),'—','可看出哪一位評分者和其他人差異較大',[29]])}}
+  else{if(n<3){box.innerHTML='<p class=dout>資料不足。</p>';return}const I=iccAll(rows),sub=(ix,f)=>iccAll(ix.map(i=>rows[i]))[f];
+    const ic=[['ICC(2,1) 雙因子隨機、絕對一致、單一評分者','icc21','評分者是從更大群體中隨機抽出，且要求數值完全相同時使用（最常用）'],['ICC(2,k) 雙因子隨機、絕對一致、平均評分','icc2k','最終使用 k 位評分者的平均值時使用'],['ICC(3,1) 雙因子混合、一致性、單一評分者','icc31','只關心排序是否一致、不在意系統性偏差時使用'],['ICC(3,k) 雙因子混合、一致性、平均評分','icc3k','同上，但使用平均值']];
+    ic.forEach(([t,f,u])=>{const ci=bootCI(n,ix=>sub(ix,f));R.push([t,fx(I[f]),fci(ci),`${KL(I[f])}；${u}`,[34,35]])});
+    facts.push(`變異來源：受評對象 MS = ${fmt(I.msr)}，評分者 MS = ${fmt(I.msc)}，誤差 MS = ${fmt(I.mse)}`);
+    const ba=blandAltman(rows.map(r=>r[0]),rows.map(r=>r[1]));if(ba){R.push([`Bland–Altman：${esc(names[0])} − ${esc(names[1])}`,`平均差（bias）${fmt(ba.bias)}`,`[${fmt(ba.bcl)}, ${fmt(ba.bch)}]`,`95% 一致界限（limits of agreement）${fmt(ba.lo)} 到 ${fmt(ba.hi)}；${ba.pBias!=null&&ba.pBias<.05?'存在顯著的系統性偏差':'沒有顯著的系統性偏差'}（p ${ba.pBias<.001?'< 0.001':'= '+pv(ba.pBias)}）`,[36]]);
+      chart=`<div class="fig" style="height:320px;min-height:0"><svg id="ag-svg" role="img" aria-label="Bland-Altman 圖"></svg></div><p class="dout mute">Bland–Altman 圖：橫軸為兩人平均，縱軸為差值。粉紅實線是平均差（系統性偏差），橘色虛線是 95% 一致界限；判斷這個範圍在臨床上是否可接受，要依專業知識決定。${k>2?' 目前只畫前兩位評分者。':''}</p>`;draw=s=>agBA(s,ba)}}
+  box.innerHTML=`<ul class="facts">${facts.map(f=>`<li>${f}</li>`).join('')}</ul><div class=scroll><table class=aitab><thead><tr><th>指標</th><th>數值</th><th>95% CI</th><th>解讀</th></tr></thead><tbody>${R.map(([a,b,c,d,rr])=>`<tr><td><b>${a}</b>${rf(...rr)}</td><td>${b}</td><td style="white-space:nowrap">${c}</td><td>${d}</td></tr>`).join('')}</tbody></table></div><p class="dout mute">95% CI 以 bootstrap 法（重抽受評對象 1000 次）估計。</p>${chart}`;
+  if(draw)demoHook('ag-svg',draw)}
+
 function initDemos(){demoHook('dm-skew-svg',dSkew);demoHook('dm-corr-svg',dCorr);demoHook('dm-err-svg',dErr);demoHook('dm-qq-svg',dQQ);dMulti();dWiz();
   $('#learn').addEventListener('input',e=>{const id=e.target.id;
     if(id==='dm-skew')dSkew($('#dm-skew-svg'));else if(id==='dm-r'||id==='dm-out')dCorr($('#dm-corr-svg'));else if(id==='dm-n')dErr($('#dm-err-svg'));else if(id==='dm-k')dMulti();else if(id==='dm-qq')dQQ($('#dm-qq-svg'));else if(id.startsWith('wz-'))dWiz()});
-  $('#dm-sim').addEventListener('click',dSim)}
+  $('#dm-sim').addEventListener('click',dSim);
+  $('#ag-src').addEventListener('change',e=>{AG.src=e.target.value;renderAgree()});$('#ag-type').addEventListener('change',e=>{AG.type=e.target.value;renderAgree()});
+  $('#ag-cols').addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(!b)return;const n=b.dataset.ag;AG.cols=AG.cols.includes(n)?AG.cols.filter(x=>x!==n):[...AG.cols,n];renderAgree();$$('#ag-cols [data-ag]').find(x=>x.dataset.ag===n)?.focus()});
+  renderAgree()}
 
 /* ---------- export ---------- */
 let DL=null;
