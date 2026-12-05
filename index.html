@@ -46,8 +46,9 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
 </style>
 <header class="band top" id="top"><div class="wrap">
   <h1>Excel 欄位分析器</h1>
-  <p class="lead">上傳 Excel 或 CSV，自動判斷每個欄位是<b>連續變項（continuous variable）</b>或<b>類別變項（categorical variable）</b>並分別分析。可以選一個類別變項當<b>分組</b>，各組並排比較，或只看某個<b>子群</b>；結果可匯出成 Excel 或 HTML 報告。檔案只在你的瀏覽器裡處理，不會上傳。</p>
-  <div class="drop" id="drop">
+  <nav class="vtabs" aria-label="頁面"><a href="#top" id="tab-tool">分析工具</a><a href="#learn" id="tab-learn">統計分析教學</a></nav>
+  <p class="lead tool">上傳 Excel 或 CSV，自動判斷每個欄位是<b>連續變項（continuous variable）</b>或<b>類別變項（categorical variable）</b>並分別分析。可以選一個類別變項當<b>分組</b>，各組並排比較，或只看某個<b>子群</b>；結果可匯出成 Excel 或 HTML 報告。檔案只在你的瀏覽器裡處理，不會上傳。</p>
+  <div class="drop tool" id="drop">
     <div>
       <h3 style="font-size:22px">把檔案拖進這裡</h3>
       <p class="mute" style="margin:6px 0 0">支援 .xlsx、.xls、.csv。第一列請放欄位名稱，每一列是一筆資料。</p>
@@ -76,7 +77,7 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
       </svg>
     </div>
   </div>
-  <p class="src mute" id="src"></p>
+  <p class="src mute tool" id="src"></p>
 </div></header>
 
 <style>
@@ -127,8 +128,15 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
 .vr .ck{overflow-wrap:anywhere;align-items:flex-start;padding:7px 0}.vr .ck input{margin-top:2px}.why{display:block;font-size:13px;line-height:1.4;margin-top:2px}.vr select{min-height:36px;padding:0 6px}
 #reset{min-height:38px;font-size:14px;border-color:var(--line)}
 @media(max-width:860px){.panel{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .vr{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:8px}
+  .vr select{width:calc(100% - 28px);margin-left:28px}
+  .panel{padding:14px;max-height:75vh}
+  #t1 td:first-child,#t1 th:first-child,#cols td:first-child{min-width:8.5em}
+  table.mini td:first-child{min-width:5.5em}
+}
 </style>
-<div class="ctlband"><div class="wrap"><div class="ctl">
+<div class="ctlband tool"><div class="wrap"><div class="ctl">
   <div class="gvrow"><span class="lab">分組變項 <small id="gsum">可複選，多選時交叉分組</small></span><div class="gchips" id="glist" role="group" aria-label="分組變項（可複選）"></div></div>
   <div class="chips" id="chips" role="group" aria-label="子群"></div>
   <button type="button" class="tog" id="setb" aria-expanded="false" aria-controls="panel">顯示設定</button>
@@ -169,7 +177,7 @@ h2 .en{font:500 .6em Inter,sans-serif;color:var(--mute);margin-left:6px;white-sp
 #coldet[open] summary{border-radius:12px 12px 0 0}
 .on1{color:var(--hot);font-weight:700}
 </style>
-<section class="band" id="ov" style="padding-top:20px"><div class="wrap">
+<section class="band tool" id="ov" style="padding-top:20px"><div class="wrap">
   <h2>資料概覽</h2>
   <p class="scope"></p>
   <div class="figs" id="figs"></div>
@@ -187,7 +195,7 @@ h2 .en{font:500 .6em Inter,sans-serif;color:var(--mute);margin-left:6px;white-sp
 .sig{color:var(--hot);font-weight:700}
 #flash{font-weight:600;color:var(--hot)}
 </style>
-<section class="band" id="t1sec" style="padding-top:0"><div class="wrap">
+<section class="band tool" id="t1sec" style="padding-top:0"><div class="wrap">
   <h2>描述統計總表</h2>
   <p class="scope"></p>
   <div class="t1bar">
@@ -222,12 +230,12 @@ table.mini{font-size:14px;background:transparent}table.mini th,table.mini td{pad
 .lgd{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;font-weight:600}
 .note{font-size:13px;margin:0;color:var(--mute)}.empty{background:var(--card);border-radius:14px;padding:24px;color:var(--mute)}
 </style>
-<section class="band" id="contsec" style="padding-top:0"><div class="wrap">
+<section class="band tool" id="contsec" style="padding-top:0"><div class="wrap">
   <h2>連續變項 <small class=en>Continuous variables</small></h2>
   <p class="scope"></p><div class="lgd lg"></div>
   <div class="cards" id="cont"></div>
 </div></section>
-<section class="band" id="catsec" style="padding-top:0"><div class="wrap">
+<section class="band tool" id="catsec" style="padding-top:0"><div class="wrap">
   <h2>類別變項 <small class=en>Categorical variables</small></h2>
   <p class="scope"></p><div class="lgd lg"></div>
   <div class="cards" id="cat"></div>
@@ -244,13 +252,183 @@ table.mini{font-size:14px;background:transparent}table.mini th,table.mini td{pad
 .ainfo{margin:0;font-size:14px;font-weight:600}
 .fig .gd{stroke:var(--line);stroke-dasharray:2 3}.fig .ink{stroke:var(--ink)}.fig .inkf{fill:var(--ink)}.fig .lbl{fill:var(--ink);font-weight:600}
 </style>
-<section class="band" id="adv" style="padding-top:0"><div class="wrap">
+<section class="band tool" id="adv" style="padding-top:0"><div class="wrap">
   <h2>進階圖表</h2>
   <p class="scope"></p>
   <p class="mute" style="margin:6px 0 0;max-width:80ch">勾選想看的圖表種類，下方就會出現對應的圖。每種圖都會跟著目前的分組與範圍變化，也會一起匯出到 Excel 與 HTML 報告。</p>
   <div class="advpick" id="advpick"></div>
   <div class="acards" id="advcards"></div>
 </div></section>
+
+<style>
+.vtabs{display:flex;gap:6px;margin:14px 0 4px;flex-wrap:wrap}
+.vtabs a{text-decoration:none;color:var(--ink);font-weight:600;padding:10px 18px;border-radius:99px;background:var(--card);min-height:44px;display:inline-flex;align-items:center}
+.vtabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+body[data-view=learn] .tool{display:none!important}
+body:not([data-view=learn]) #learn{display:none}
+#learn .wrap{max-width:980px}
+#learn section{padding:8px 0 26px;border-bottom:1px solid var(--line)}
+#learn h2{margin:18px 0 10px}
+#learn h3{font-size:18px;margin:18px 0 6px}
+#learn p,#learn li{font-size:16.5px;line-height:1.75;max-width:72ch}
+#learn p a,#learn li a{color:var(--hot)}#learn sup a{color:var(--hot);text-decoration:none;font-weight:700;font-size:12px}
+#learn table{font-size:15px;margin:10px 0}#learn td,#learn th{vertical-align:top}
+.tipbox{background:var(--card);border-left:4px solid var(--hot);border-radius:10px;padding:12px 16px;margin:12px 0}
+.tipbox p{margin:0}
+.refs li{font-size:15px;margin:6px 0;overflow-wrap:anywhere}
+.refs a{color:var(--ink)}
+.flow td:first-child{font-weight:600;white-space:nowrap}
+.chip2{display:inline-block;padding:1px 9px;border-radius:99px;background:var(--soft);font-size:13.5px;font-weight:600;white-space:nowrap}
+</style>
+<main class="band" id="learn" style="padding-top:8px"><div class="wrap">
+  <h2 id="learn-intro" style="margin-top:4px">統計分析教學</h2>
+  <p>這一頁說明分析工具背後用到的統計觀念：怎麼判斷變項類型、怎麼描述資料、什麼情況用哪一種檢定、p 值與相關係數怎麼解讀，以及各種圖怎麼看。每段後面的上標數字對應頁尾的<a href="#learn-refs">參考資料</a>。</p>
+
+  <section id="learn-flow">
+    <h2>一張表選對方法</h2>
+    <p>先決定變項類型，再看分幾組、資料分布是否接近常態。工具會依這張表自動選擇描述方式與檢定。</p>
+    <div class="scroll"><table class="flow">
+      <thead><tr><th>情境</th><th>描述方式</th><th>建議檢定</th></tr></thead>
+      <tbody>
+        <tr><td>連續變項，2 組，接近常態</td><td>平均 ± 標準差</td><td>Welch t 檢定<sup><a href="#learn-ref-6">6</a>,<a href="#learn-ref-15">15</a></sup></td></tr>
+        <tr><td>連續變項，3 組以上，接近常態</td><td>平均 ± 標準差</td><td>單因子變異數分析（ANOVA）</td></tr>
+        <tr><td>連續變項，明顯偏態或離群值多</td><td>中位數 [IQR]</td><td>2 組：Mann-Whitney U；3 組以上：Kruskal-Wallis<sup><a href="#learn-ref-7">7</a>,<a href="#learn-ref-16">16</a></sup></td></tr>
+        <tr><td>類別變項，比較各組比例</td><td>n（%）</td><td>卡方檢定；期望值小於 5 的格子超過 20% 時改用 Fisher 精確檢定<sup><a href="#learn-ref-8">8</a></sup></td></tr>
+        <tr><td>兩個連續變項的關係</td><td>散佈圖</td><td>Pearson r（線性、近似常態）或 Spearman ρ（單調關係、偏態或序位資料）<sup><a href="#learn-ref-11">11</a></sup></td></tr>
+      </tbody></table></div>
+    <div class="tipbox"><p>本工具以「偏態絕對值大於 1」作為改用中位數與無母數檢定的經驗門檻。兩組時用的 Kruskal-Wallis 檢定，結果等同 Mann-Whitney U 檢定（常態近似）。</p></div>
+  </section>
+
+  <section id="learn-types">
+    <h2>變項類型</h2>
+    <h3>連續變項 Continuous variable</h3>
+    <p>可以測量、數值之間的差距有意義的資料，例如年齡、血壓、BMI、住院天數。可以計算平均、標準差，也可以畫直方圖。</p>
+    <h3>類別變項 Categorical variable</h3>
+    <ul>
+      <li><b>名目（nominal）</b>：類別之間沒有順序，例如性別、血型、組別。</li>
+      <li><b>序位（ordinal）</b>：類別有順序，但間距不一定相等，例如疼痛程度、1–5 分的滿意度量表。</li>
+      <li><b>二元（binary）</b>：只有兩種值，例如有／無糖尿病（常編碼成 0／1）。</li>
+    </ul>
+    <div class="tipbox"><p>用數字編碼不代表就是連續變項。0／1、1–5 分量表通常應當成類別處理。工具在數字欄位只有 10 個以下相異值時會判成類別，你也可以在「顯示設定」改判。病歷號、姓名這類每筆都不同的欄位沒有分析意義，會自動排除。</p></div>
+  </section>
+
+  <section id="learn-desc">
+    <h2>描述統計</h2>
+    <h3>平均 ± 標準差，還是中位數 [IQR]？</h3>
+    <p>資料接近常態、左右對稱時，平均與標準差（SD）能完整描述中心與離散程度。資料明顯偏斜或有極端值時，平均會被拉走，改用中位數與四分位距（IQR，第 25 到第 75 百分位）比較能代表大多數人的狀況<sup><a href="#learn-ref-1">1</a></sup>。</p>
+    <h3>標準差（SD）與標準誤（SE）不一樣</h3>
+    <p>SD 描述個體之間的差異有多大；SE 等於 SD 除以樣本數的平方根，描述「平均值」這個估計有多精確。描述資料本身應該用 SD，不要用 SE 讓資料看起來比較集中<sup><a href="#learn-ref-2">2</a></sup>。</p>
+    <h3>離群值</h3>
+    <p>盒鬚圖沿用 Tukey 的定義：低於 Q1 − 1.5×IQR 或高於 Q3 + 1.5×IQR 的值標成離群值<sup><a href="#learn-ref-17">17</a></sup>。離群值不一定是錯誤，先回頭確認是否為輸入錯誤，再決定是否保留。</p>
+    <h3>缺失值</h3>
+    <p>每個變項都應報告缺失筆數。工具在計算時會略過缺失值，所以不同變項的有效 n 可能不同；缺失比例很高時，結果可能有偏誤<sup><a href="#learn-ref-13">13</a></sup>。</p>
+  </section>
+
+  <section id="learn-normal">
+    <h2>檢查常態性</h2>
+    <p>t 檢定與 ANOVA 假設資料（或殘差）接近常態。檢查方法分成看圖與看數字兩類，各有優缺點，最好一起使用<sup><a href="#learn-ref-1">1</a>,<a href="#learn-ref-4">4</a></sup>。</p>
+    <ul>
+      <li><b>直方圖</b>：看形狀是否大致對稱、單峰。</li>
+      <li><b>Q-Q 圖</b>：把排序後的資料對應到常態分布的理論分位數；點大致落在直線上代表接近常態，偏離直線代表偏離常態<sup><a href="#learn-ref-5">5</a></sup>。</li>
+      <li><b>偏態與峰度</b>：常態分布的偏態為 0、超額峰度為 0（工具顯示的是超額峰度）。Kim 建議依樣本數採用不同標準：樣本數大於 300 時，偏態絕對值大於 2 或峰度大於 7 可視為明顯偏離常態<sup><a href="#learn-ref-3">3</a></sup>。</li>
+      <li><b>正式檢定</b>（如 Shapiro-Wilk，本工具未提供）：樣本小時檢定力不足，樣本大時又容易對很小的偏離也判定顯著，因此不能只看檢定結果<sup><a href="#learn-ref-4">4</a></sup>。</li>
+    </ul>
+    <div class="tipbox"><p>樣本夠大（每組約 30–40 筆以上）時，輕度偏離常態通常不會造成大問題<sup><a href="#learn-ref-4">4</a></sup>；但明顯偏態或極端值仍會影響平均與 t 檢定，此時改用中位數與無母數檢定較穩健。</p></div>
+  </section>
+
+  <section id="learn-tests">
+    <h2>組間比較的檢定</h2>
+    <h3>Welch t 檢定（兩組）</h3>
+    <p>傳統的 Student t 檢定假設兩組變異數相等，這個假設常常不成立。Welch t 檢定不需要這個假設，在變異數不等時更能控制第一型錯誤，在變異數相等時損失也很小，因此建議作為預設選擇<sup><a href="#learn-ref-6">6</a>,<a href="#learn-ref-15">15</a></sup>。</p>
+    <h3>單因子 ANOVA（三組以上）</h3>
+    <p>檢定「各組平均是否全部相等」。結果顯著只代表至少有一組不同，要知道是哪兩組不同，需要再做事後比較（例如 Tukey HSD 或 Games-Howell，本工具未提供）。</p>
+    <h3>Mann-Whitney U 與 Kruskal-Wallis（無母數）</h3>
+    <p>以排序（rank）取代原始數值，不受極端值影響，適合偏態資料<sup><a href="#learn-ref-16">16</a></sup>。要注意：Mann-Whitney 不只是比較中位數，兩組分布的離散程度或形狀不同時，即使中位數相同也可能顯著<sup><a href="#learn-ref-7">7</a></sup>。</p>
+    <h3>卡方檢定與 Fisher 精確檢定（類別）</h3>
+    <p>比較各組的類別比例是否相同。卡方檢定依賴大樣本近似；當期望次數小於 5 的格子超過 20% 時，近似不準確，應改用 Fisher 精確檢定<sup><a href="#learn-ref-8">8</a></sup>。工具遇到這種情況會在 p 值旁註記提醒，但不會自動計算 Fisher 檢定。</p>
+  </section>
+
+  <section id="learn-p">
+    <h2>p 值怎麼解讀</h2>
+    <p>美國統計學會（ASA）對 p 值提出六項原則，重點包括<sup><a href="#learn-ref-9">9</a></sup>：</p>
+    <ul>
+      <li>p 值不是「虛無假設為真的機率」，也不是「結果出於偶然的機率」。</li>
+      <li>科學結論不應只依 p 值是否小於某個門檻（如 0.05）來決定。</li>
+      <li>p 值不代表效果大小或重要性；樣本很大時，微小的差異也會顯著。</li>
+      <li>需要完整報告分析過程，不能只挑顯著的結果。</li>
+    </ul>
+    <p>因此除了 p 值，也要報告效果大小（例如兩組平均差、比例差）與信賴區間，並以研究脈絡判斷意義<sup><a href="#learn-ref-10">10</a></sup>。</p>
+    <div class="tipbox"><p><b>多重比較</b>：總表一次比較很多變項，即使各組其實沒有差異，平均每 20 個檢定也會有約 1 個 p &lt; 0.05。檢定數量多時，解讀要保守，或用 Bonferroni 等方法校正。</p></div>
+  </section>
+
+  <section id="learn-corr">
+    <h2>相關分析</h2>
+    <p><b>Pearson r</b> 衡量線性關係，對極端值敏感；<b>Spearman ρ</b> 以排序計算，衡量單調關係，適合偏態或序位資料。Mukaka 整理的經驗分級如下<sup><a href="#learn-ref-11">11</a></sup>：</p>
+    <div class="scroll"><table style="max-width:420px"><thead><tr><th>|r|</th><th>相關強度</th></tr></thead><tbody>
+      <tr><td>0.90 – 1.00</td><td>非常高</td></tr><tr><td>0.70 – 0.90</td><td>高</td></tr><tr><td>0.50 – 0.70</td><td>中等</td></tr><tr><td>0.30 – 0.50</td><td>低</td></tr><tr><td>0.00 – 0.30</td><td>可忽略</td></tr></tbody></table></div>
+    <div class="tipbox"><p>相關不等於因果。計算前先看散佈圖：非線性關係、少數極端值或不同子群混在一起，都可能讓 r 誤導<sup><a href="#learn-ref-11">11</a></sup>。</p></div>
+  </section>
+
+  <section id="learn-charts">
+    <h2>各種圖怎麼看</h2>
+    <ul>
+      <li><b>直方圖</b>：資料分布的形狀，看是否對稱、單峰。</li>
+      <li><b>盒鬚圖</b>：盒子是 IQR，中線是中位數，鬚延伸到 1.5×IQR 以內的最遠值，之外的點是離群值<sup><a href="#learn-ref-17">17</a></sup>。</li>
+      <li><b>長條圖／分組長條圖</b>：類別的次數與比例；分組時比較的是「組內百分比」。</li>
+      <li><b>散佈圖</b>：兩個連續變項的關係，搭配迴歸線與相關係數。</li>
+      <li><b>相關係數熱圖</b>：多個連續變項兩兩相關的總覽，用來找出高度相關的變項。</li>
+      <li><b>平均值加誤差線圖</b>：先確認誤差線代表什麼。SD 表示個體差異，SE 與 95% 信賴區間表示平均值的精確度，三者長度差很多，圖說必須註明<sup><a href="#learn-ref-2">2</a></sup>。</li>
+      <li><b>小提琴圖</b>：盒鬚圖加上兩側的密度曲線，能看出雙峰或分群等盒鬚圖看不到的形狀<sup><a href="#learn-ref-12">12</a></sup>。密度曲線以 Silverman 經驗法則決定平滑程度<sup><a href="#learn-ref-18">18</a></sup>。</li>
+      <li><b>Q-Q 圖</b>：檢查常態性，點越貼近對角線越接近常態<sup><a href="#learn-ref-5">5</a></sup>。</li>
+      <li><b>堆疊百分比長條圖</b>：每條加總 100%，比較各組的組成結構。</li>
+    </ul>
+  </section>
+
+  <section id="learn-report">
+    <h2>撰寫報告與 Table 1</h2>
+    <ul>
+      <li>描述研究對象的基本特性：連續變項寫平均（SD）或中位數（IQR），類別變項寫 n（%），並註明每個變項的缺失筆數<sup><a href="#learn-ref-13">13</a></sup>。</li>
+      <li>在方法段寫清楚使用的檢定，以及何時改用無母數檢定。</li>
+      <li>隨機分派試驗的基線表不建議做顯著性檢定，因為組間差異本來就是隨機造成的<sup><a href="#learn-ref-14">14</a></sup>；可在「顯示設定」關掉總表的 p 值欄。</li>
+      <li>觀察性研究的組間差異可能來自干擾因子，單變項比較的結果不能直接解讀為因果<sup><a href="#learn-ref-13">13</a></sup>。需要調整干擾因子時，應使用迴歸等多變項方法（本工具未提供）。</li>
+    </ul>
+  </section>
+
+  <section id="learn-limits">
+    <h2>本工具的限制</h2>
+    <ul>
+      <li>沒有提供事後比較、Fisher 精確檢定、Shapiro-Wilk 常態檢定、配對資料檢定與迴歸分析。</li>
+      <li>所有檢定都假設各筆資料彼此獨立；同一人重複測量的資料不適用。</li>
+      <li>欄位類型是自動判斷的，分析前請確認每個欄位的類型是否正確。</li>
+      <li>結果適合作為探索與初步整理；正式發表前，建議用統計軟體複核或諮詢統計人員。</li>
+    </ul>
+  </section>
+
+  <section id="learn-refs">
+    <h2>參考資料</h2>
+    <ol class="refs">
+      <li id="learn-ref-1">Mishra P, Pandey CM, Singh U, et al. Descriptive statistics and normality tests for statistical data. <i>Ann Card Anaesth</i>. 2019;22(1):67–72. <a href="https://doi.org/10.4103/aca.ACA_157_18">doi:10.4103/aca.ACA_157_18</a></li>
+      <li id="learn-ref-2">Altman DG, Bland JM. Standard deviations and standard errors. <i>BMJ</i>. 2005;331(7521):903. <a href="https://doi.org/10.1136/bmj.331.7521.903">doi:10.1136/bmj.331.7521.903</a></li>
+      <li id="learn-ref-3">Kim HY. Statistical notes for clinical researchers: assessing normal distribution (2) using skewness and kurtosis. <i>Restor Dent Endod</i>. 2013;38(1):52–54. <a href="https://doi.org/10.5395/rde.2013.38.1.52">doi:10.5395/rde.2013.38.1.52</a></li>
+      <li id="learn-ref-4">Ghasemi A, Zahediasl S. Normality tests for statistical analysis: a guide for non-statisticians. <i>Int J Endocrinol Metab</i>. 2012;10(2):486–489. <a href="https://doi.org/10.5812/ijem.3505">doi:10.5812/ijem.3505</a></li>
+      <li id="learn-ref-5">NIST/SEMATECH. e-Handbook of Statistical Methods, 1.3.3.21 Normal Probability Plot. <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/normprpl.htm">itl.nist.gov/div898/handbook/eda/section3/normprpl.htm</a></li>
+      <li id="learn-ref-6">Delacre M, Lakens D, Leys C. Why psychologists should by default use Welch's t-test instead of Student's t-test. <i>Int Rev Soc Psychol</i>. 2017;30(1):92–101. <a href="https://doi.org/10.5334/irsp.82">doi:10.5334/irsp.82</a></li>
+      <li id="learn-ref-7">Hart A. Mann-Whitney test is not just a test of medians: differences in spread can be important. <i>BMJ</i>. 2001;323(7309):391–393. <a href="https://doi.org/10.1136/bmj.323.7309.391">doi:10.1136/bmj.323.7309.391</a></li>
+      <li id="learn-ref-8">Kim HY. Statistical notes for clinical researchers: Chi-squared test and Fisher's exact test. <i>Restor Dent Endod</i>. 2017;42(2):152–155. <a href="https://doi.org/10.5395/rde.2017.42.2.152">doi:10.5395/rde.2017.42.2.152</a></li>
+      <li id="learn-ref-9">Wasserstein RL, Lazar NA. The ASA's statement on p-values: context, process, and purpose. <i>Am Stat</i>. 2016;70(2):129–133. <a href="https://doi.org/10.1080/00031305.2016.1154108">doi:10.1080/00031305.2016.1154108</a></li>
+      <li id="learn-ref-10">Wasserstein RL, Schirm AL, Lazar NA. Moving to a world beyond "p &lt; 0.05". <i>Am Stat</i>. 2019;73(sup1):1–19. <a href="https://doi.org/10.1080/00031305.2019.1583913">doi:10.1080/00031305.2019.1583913</a></li>
+      <li id="learn-ref-11">Mukaka MM. Statistics corner: a guide to appropriate use of correlation coefficient in medical research. <i>Malawi Med J</i>. 2012;24(3):69–71. <a href="https://pubmed.ncbi.nlm.nih.gov/23638278/">PMID: 23638278</a></li>
+      <li id="learn-ref-12">Hintze JL, Nelson RD. Violin plots: a box plot-density trace synergism. <i>Am Stat</i>. 1998;52(2):181–184. <a href="https://doi.org/10.1080/00031305.1998.10480559">doi:10.1080/00031305.1998.10480559</a></li>
+      <li id="learn-ref-13">Vandenbroucke JP, von Elm E, Altman DG, et al. Strengthening the Reporting of Observational Studies in Epidemiology (STROBE): explanation and elaboration. <i>PLoS Med</i>. 2007;4(10):e297. <a href="https://doi.org/10.1371/journal.pmed.0040297">doi:10.1371/journal.pmed.0040297</a></li>
+      <li id="learn-ref-14">Moher D, Hopewell S, Schulz KF, et al. CONSORT 2010 explanation and elaboration: updated guidelines for reporting parallel group randomised trials. <i>BMJ</i>. 2010;340:c869. <a href="https://doi.org/10.1136/bmj.c869">doi:10.1136/bmj.c869</a></li>
+      <li id="learn-ref-15">Welch BL. The generalization of "Student's" problem when several different population variances are involved. <i>Biometrika</i>. 1947;34(1–2):28–35. <a href="https://doi.org/10.1093/biomet/34.1-2.28">doi:10.1093/biomet/34.1-2.28</a></li>
+      <li id="learn-ref-16">Kruskal WH, Wallis WA. Use of ranks in one-criterion variance analysis. <i>J Am Stat Assoc</i>. 1952;47(260):583–621. <a href="https://doi.org/10.1080/01621459.1952.10483441">doi:10.1080/01621459.1952.10483441</a></li>
+      <li id="learn-ref-17">Tukey JW. <i>Exploratory Data Analysis</i>. Reading, MA: Addison-Wesley; 1977.</li>
+      <li id="learn-ref-18">Silverman BW. <i>Density Estimation for Statistics and Data Analysis</i>. London: Chapman &amp; Hall; 1986.</li>
+    </ol>
+    <p class="mute" style="font-size:14px">期刊文獻書目資料經 PubMed 與出版者頁面核對。本頁為教學整理，不能取代統計專業諮詢。</p>
+  </section>
+</div></main>
 
 <style>
 #toc{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px}
@@ -531,7 +709,15 @@ function renderCards(){
       (F.note&&few?`<p class=note>${few} 個類別少於 5 筆，分析時可考慮合併。</p>`:'')+`</article>`}).join(''):none('cat','類別');
   $$('#cont .card').forEach((el,k)=>{el.id='v'+cols.indexOf(cont[k])});$$('#cat .card').forEach((el,k)=>{el.id='v'+cols.indexOf(cat[k])});
 }
-function renderToc(){const sub=q=>$$(q).filter(e=>e.id).map(e=>[e.id,e.querySelector('h3')?.textContent||'']);
+let VIEW='tool';
+function setView(){const h=location.hash.slice(1),v=h==='learn'||h.startsWith('learn-')?'learn':'tool';
+  if(v!==VIEW){VIEW=v;document.body.dataset.view=v;renderToc();if(h==='learn')scrollTo(0,0)}
+  $('#tab-tool').toggleAttribute('aria-current',v==='tool');$('#tab-learn').toggleAttribute('aria-current',v==='learn');
+  if(v==='tool')$('#tab-tool').setAttribute('aria-current','page');else $('#tab-learn').setAttribute('aria-current','page')}
+function renderToc(){if(VIEW==='learn'){const L=$$('#learn section').map(s=>[s.id,s.querySelector('h2').textContent]);
+    $('#secnav').innerHTML=`<a href="#learn">↑ 頂部</a>`+L.map(([id,t])=>`<a href="#${id}">${esc(t)}</a>`).join('');
+    $('#tocl').innerHTML='<div class=tt>統計分析教學</div><a href="#learn">↑ 回到頂部</a>'+L.map(([id,t])=>`<a href="#${id}">${esc(t)}</a>`).join('')+'<a href="#top" style="margin-top:10px">← 回到分析工具</a>';spy();return}
+const sub=q=>$$(q).filter(e=>e.id).map(e=>[e.id,e.querySelector('h3')?.textContent||'']);
   const L=[['top','↑ 回到頂部'],SH.sec.ov&&['ov','資料概覽'],SH.sec.t1&&['t1sec','描述統計總表'],SH.sec.cont&&['contsec','連續變項 Continuous',sub('#cont .card')],SH.sec.cat&&['catsec','類別變項 Categorical',sub('#cat .card')],SH.sec.adv&&['adv','進階圖表',sub('#advcards .card')]].filter(Boolean);
   $('#secnav').innerHTML=L.map(([id,t])=>`<a href="#${id}">${id==='top'?'↑ 頂部':t}</a>`).join('');
   $('#tocl').innerHTML='<div class=tt>目錄</div>'+L.map(([id,t,vs])=>`<a href="#${id}">${t}${vs?` <small>${vs.length}</small>`:''}</a>`+(vs||[]).map(([h,n])=>`<a class=sub href="#${h}">${esc(n)}</a>`).join('')).join('');
@@ -539,10 +725,11 @@ function renderToc(){const sub=q=>$$(q).filter(e=>e.id).map(e=>[e.id,e.querySele
 }
 function spy(){
   for(const sel of ['#tocl a','#secnav a']){const links=$$(sel);let cur=null;
-    for(const a of links){const el=document.getElementById(a.getAttribute('href').slice(1));if(el&&!el.closest('[hidden]')&&el.getBoundingClientRect().top<160)cur=a}
+    for(const a of links){if(VIEW==='learn'&&a.getAttribute('href')==='#top')continue;const el=document.getElementById(a.getAttribute('href').slice(1));if(el&&!el.closest('[hidden]')&&el.getBoundingClientRect().top<160)cur=a}
     links.forEach(a=>a.setAttribute('aria-current',a===cur))}
 }
-let spyQ=0;addEventListener('scroll',()=>{if(!spyQ)spyQ=requestAnimationFrame(()=>{spyQ=0;spy()})},{passive:true});
+let spyQ=0;addEventListener('hashchange',setView);
+addEventListener('scroll',()=>{if(!spyQ)spyQ=requestAnimationFrame(()=>{spyQ=0;spy()})},{passive:true});
 const tocOpen=o=>{$('#tocl').hidden=!o;$('#tocb').setAttribute('aria-expanded',o)};
 $('#tocb').addEventListener('click',()=>tocOpen($('#tocl').hidden));
 $('#tocl').addEventListener('click',e=>{if(e.target.closest('a')&&innerWidth<1280)tocOpen(false)});
@@ -826,7 +1013,7 @@ $('#xh').addEventListener('click',exportHtml);
 $('#copy').addEventListener('click',async()=>{const t=t1AOA().map(r=>r.join('\t')).join('\n');
   try{await navigator.clipboard.writeText(t);$('#flash').textContent='已複製，可直接貼到 Excel 或 Word。'}catch{$('#flash').textContent='瀏覽器不允許自動複製，請直接選取表格複製。'}
   setTimeout(()=>{$('#flash').textContent=''},3000)});
-sample();
+sample();setView();
 }
 </script>
 </body>
