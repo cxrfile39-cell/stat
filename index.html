@@ -228,7 +228,7 @@ table.aitab{font-size:14.5px;background:transparent}table.aitab td{vertical-alig
 .badge.ok{background:#23a26d;color:#fff}.badge.warn{background:#e8a317;color:#1a1300}.badge.no{background:var(--soft);color:var(--mute)}
 tr.st-no td{color:var(--mute)}
 .mini3{margin-top:12px;min-height:40px;font-size:14.5px}
-@media(max-width:600px){table.aitab thead{display:none}table.aitab tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}table.aitab td{display:block;border:0;padding:3px 0}}
+@media(max-width:600px){table.aitab thead{display:none}table.aitab tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}table.aitab td{display:block;border:0;padding:3px 0}table.aitab td[data-l]{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:baseline}table.aitab td[data-l]::before{content:attr(data-l);font-size:13px;color:var(--mute)}table.aitab td.aipair{font-weight:700;padding-bottom:6px}}.aiwhy{display:block;color:var(--mute);font-size:13px}
 </style>
 <section class="band tool" id="advise" style="padding-top:0"><div class="wrap">
   <h2>統計方法建議 <small class=en>Method advisor</small></h2>
@@ -638,7 +638,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
-const APPVER={"v": "202612050910", "date": "2026-12-05 09:10", "notes": [{"date": "2026-12-05 09:10", "text": "網頁版連結改為 GitHub Pages"}, {"date": "2026-12-05 09:03", "text": "減少畫面閃爍：點選分組時不再讓結果區變淡，圖表直接更新；計算超過 0.3 秒才顯示「計算中」"}, {"date": "2026-12-05 09:01", "text": "手機開啟說明：網頁程式未執行時（如手機檔案預覽）會顯示原因與改用方式；手機上開啟離線版時建議改用網頁版"}, {"date": "2026-12-05 08:59", "text": "修正離線版在部分瀏覽器無法讀取 Excel 的問題：內建解壓縮功能、相容更多 .xlsx 格式，讀取失敗時顯示原因"}, {"date": "2026-12-05 08:55", "text": "分組變項可各自選擇類別：選 2 類以上用來分組比較，只選 1 類則作為篩選（例如依組別比較、只看女性）；修正網頁版匯出 Excel 沒有圖表的問題"}, {"date": "2026-12-05 08:49", "text": "新增版本時間顯示、更新提醒與「檢查更新」功能"}, {"date": "2026-12-05 08:45", "text": "首次推出離線版：內建 .xlsx／.csv 讀寫器，完全不連外部網站"}]};/*APPVER*/
+const APPVER={"v": "202612050912", "date": "2026-12-05 09:12", "notes": [{"date": "2026-12-05 09:12", "text": "手機直式：統計方法建議的表格加上欄位名稱；修正 p < 0.001 的組合不顯示建議方法"}, {"date": "2026-12-05 09:10", "text": "網頁版連結改為 GitHub Pages"}, {"date": "2026-12-05 09:03", "text": "減少畫面閃爍：點選分組時不再讓結果區變淡，圖表直接更新；計算超過 0.3 秒才顯示「計算中」"}, {"date": "2026-12-05 09:01", "text": "手機開啟說明：網頁程式未執行時（如手機檔案預覽）會顯示原因與改用方式；手機上開啟離線版時建議改用網頁版"}, {"date": "2026-12-05 08:59", "text": "修正離線版在部分瀏覽器無法讀取 Excel 的問題：內建解壓縮功能、相容更多 .xlsx 格式，讀取失敗時顯示原因"}, {"date": "2026-12-05 08:55", "text": "分組變項可各自選擇類別：選 2 類以上用來分組比較，只選 1 類則作為篩選（例如依組別比較、只看女性）；修正網頁版匯出 Excel 沒有圖表的問題"}, {"date": "2026-12-05 08:49", "text": "新增版本時間顯示、更新提醒與「檢查更新」功能"}, {"date": "2026-12-05 08:45", "text": "首次推出離線版：內建 .xlsx／.csv 讀寫器，完全不連外部網站"}]};/*APPVER*/
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MISS=new Set(['','na','n/a','nan','null','none','.','-','—','missing','缺失','無資料','#n/a']);
@@ -1139,7 +1139,7 @@ function studentT(a,b){const A=desc(a),B=desc(b);if(!A||!B||A.n<2||B.n<2)return 
 function normCheck(x){const d=desc(x);if(!d)return null;const sw=shapiro(x),sk=Math.abs(d.sk),swOk=!sw||sw.p>=.05,big=d.n>=30;
   const iq=d.q3-d.q1,ext=d.s.filter(v=>v<d.q1-3*iq||v>d.q3+3*iq).length,ok=sk<=1&&(swOk||(big&&sk<=.5)),txt=`n = ${d.n}，偏態 ${d.sk.toFixed(2)}${sw?`，Shapiro-Wilk p ${pvs(sw.p)}`:''}${d.out?`，離群值 ${d.out} 筆${ext?`（其中極端值 ${ext} 筆）`:''}`:''}`;return {d,sw,ok,big,sk,txt,ext}}
 function advRow(name,status,why,res,refs){return {name,status,why,res,refs}}
-function advTable(rows){return `<div class=scroll><table class=aitab><thead><tr><th>方法 Method</th><th>判定</th><th>原因</th><th>結果</th></tr></thead><tbody>${rows.map(r=>`<tr class="st-${ST[r.status][1]}"><td><b>${r.name}</b>${rf(...(r.refs||[]))}</td><td><span class="badge ${ST[r.status][1]}">${ST[r.status][0]}</span></td><td><ul>${r.why.map(w=>`<li>${w}</li>`).join('')}</ul></td><td>${r.res||'—'}</td></tr>`).join('')}</tbody></table></div>`}
+function advTable(rows){return `<div class=scroll><table class=aitab><thead><tr><th>方法 Method</th><th>判定</th><th>原因</th><th>結果</th></tr></thead><tbody>${rows.map(r=>`<tr class="st-${ST[r.status][1]}"><td><b>${r.name}</b>${rf(...(r.refs||[]))}</td><td><span class="badge ${ST[r.status][1]}">${ST[r.status][0]}</span></td><td><ul>${r.why.map(w=>`<li>${w}</li>`).join('')}</ul></td><td data-l="結果">${r.res||'—'}</td></tr>`).join('')}</tbody></table></div>`}
 function adviseOne(c,A){const rows=[];
   if(c.type==='cont'){const x=numIx(c,A),N=normCheck(x);if(!N)return {rows:[],facts:['這個範圍內沒有有效數值。']};const {d,sw,ok}=N;
     rows.push(advRow('平均 ± 標準差（mean ± SD）',ok?'ok':'no',ok?['偏態絕對值 ≤ 1'+(sw?`，Shapiro-Wilk p ${pvs(sw.p)}${sw.p<.05?'（樣本大，輕微偏離可接受）':''}`:''),'資料接近對稱，平均能代表中心位置']:[`偏態 ${d.sk.toFixed(2)}${Math.abs(d.sk)>1?'（絕對值 > 1，明顯偏斜）':''}`,sw&&sw.p<.05?`Shapiro-Wilk p ${pvs(sw.p)}，顯著偏離常態`:'',d.out?`有 ${d.out} 個離群值，會把平均拉走`:''].filter(Boolean),`${fmt(d.m)} ± ${fmt(d.sd)}`,[1,2]));
@@ -1198,10 +1198,10 @@ function renderAdvise(){const A=act(),pool=cols.filter(c=>c.type!=='skip');AVN=A
   if(!vs.length)h=`<p class=empty>點選上方 1 個變項看描述方式建議，點選 2 個變項看該用哪種檢定或相關分析；點選 3 個以上會列出所有兩兩組合的建議。</p>`;
   else if(vs.length===1)h=body(`${esc(vs[0].name)}（${vs[0].type==='cont'?'連續':'類別'}）的描述方式`,adviseOne(vs[0],A));
   else if(vs.length===2)h=body(`${esc(vs[0].name)} × ${esc(vs[1].name)}`,adviseTwo(vs[0],vs[1],A));
-  else{const prs=[];for(let i=0;i<vs.length;i++)for(let j=i+1;j<vs.length;j++){const r=adviseTwo(vs[i],vs[j],A),best=r.rows.find(x=>x.status==='ok'&&/p = /.test(x.res||''));const mm=best&&best.res.match(/p (=|&lt;) ([0-9.]+)/);prs.push({a:vs[i].name,b:vs[j].name,best,p:mm?(mm[1]==='&lt;'?.0005:+mm[2]):null})}
-    const adj=holm(prs.map(x=>x.p));prs.forEach((x,i)=>EX.ai.push(['兩兩組合',`${x.a} × ${x.b}`,x.best?x.best.name.replace(/<[^>]+>/g,''):'—','',x.p==null?'':`p ${x.p<.001?'< 0.001':'= '+x.p.toFixed(3)}，Holm 校正 ${adj[i]==null?'—':adj[i].toFixed(3)}`]));
-    h=`<div class=aibox><h3>${vs.length} 個變項的兩兩組合</h3><ul class=facts><li>同時分析 3 個以上變項（例如多元迴歸、ANCOVA、邏輯斯迴歸）本工具未提供，以下列出每一對變項的建議方法。</li><li>一次做很多檢定會增加偽陽性，右欄附 Holm 校正後的 p 值${rf(21)}。點選其中 2 個變項可看完整說明。</li></ul>
-      <div class=scroll><table class=aitab><thead><tr><th>變項組合</th><th>建議方法</th><th>p</th><th>Holm 校正後 p</th></tr></thead><tbody>${prs.map((x,i)=>`<tr><td>${esc(x.a)} × ${esc(x.b)}</td><td>${x.best?x.best.name:'—'}</td><td>${x.p==null?'—':(x.p<.001?'&lt; 0.001':x.p.toFixed(3))}</td><td>${adj[i]==null?'—':`<span${adj[i]<.05?' class=sig':''}>${adj[i]<.001?'&lt; 0.001':adj[i].toFixed(3)}</span>`}</td></tr>`).join('')}</tbody></table></div></div>`}
+  else{const prs=[];for(let i=0;i<vs.length;i++)for(let j=i+1;j<vs.length;j++){const r=adviseTwo(vs[i],vs[j],A),ok=r.rows.filter(x=>x.status==='ok'),best=ok.find(x=>/p (=|&lt;) /.test(x.res||''))||ok[0];const mm=best&&(best.res||'').match(/p (=|&lt;) ([0-9.]+)/);prs.push({a:vs[i].name,b:vs[j].name,best,p:mm?(mm[1]==='&lt;'?.0005:+mm[2]):null,why:best?'':((r.facts||[])[0]||'目前沒有適用的方法')})}
+    const adj=holm(prs.map(x=>x.p));prs.forEach((x,i)=>EX.ai.push(['兩兩組合',`${x.a} × ${x.b}`,x.best?x.best.name.replace(/<[^>]+>/g,''):'— '+x.why.replace(/<[^>]+>/g,''),'',x.p==null?'':`p ${x.p<.001?'< 0.001':'= '+x.p.toFixed(3)}，Holm 校正 ${adj[i]==null?'—':adj[i].toFixed(3)}`]));
+    h=`<div class=aibox><h3>${vs.length} 個變項的兩兩組合</h3><ul class=facts><li>同時分析 3 個以上變項（例如多元迴歸、ANCOVA、邏輯斯迴歸）本工具未提供，以下列出每一對變項的建議方法。</li><li>一次做很多檢定會增加偽陽性，表格附 Holm 校正後的 p 值${rf(21)}。點選其中 2 個變項可看完整說明。</li></ul>
+      <div class=scroll><table class=aitab><thead><tr><th>變項組合</th><th>建議方法</th><th>p</th><th>Holm 校正後 p</th></tr></thead><tbody>${prs.map((x,i)=>`<tr><td class=aipair>${esc(x.a)} × ${esc(x.b)}</td><td data-l="建議方法">${x.best?x.best.name:`— <small class=aiwhy>${x.why}</small>`}</td><td data-l="p">${x.p==null?'—':(x.p<.001?'&lt; 0.001':x.p.toFixed(3))}</td><td data-l="Holm 校正後 p">${adj[i]==null?'—':`<span${adj[i]<.05?' class=sig':''}>${adj[i]<.001?'&lt; 0.001':adj[i].toFixed(3)}</span>`}</td></tr>`).join('')}</tbody></table></div></div>`}
   $('#avout').innerHTML=h}
 
 /* ---------- tutorial demos ---------- */
@@ -1310,7 +1310,7 @@ function renderAgree(){const box=$('#ag-out');if(!box)return;
     facts.push(`變異來源：受評對象 MS = ${fmt(I.msr)}，評分者 MS = ${fmt(I.msc)}，誤差 MS = ${fmt(I.mse)}`);
     const ba=blandAltman(rows.map(r=>r[0]),rows.map(r=>r[1]));if(ba){R.push([`Bland–Altman：${esc(names[0])} − ${esc(names[1])}`,`平均差（bias）${fmt(ba.bias)}`,`[${fmt(ba.bcl)}, ${fmt(ba.bch)}]`,`95% 一致界限（limits of agreement）${fmt(ba.lo)} 到 ${fmt(ba.hi)}；${ba.pBias!=null&&ba.pBias<.05?'存在顯著的系統性偏差':'沒有顯著的系統性偏差'}（p ${ba.pBias<.001?'< 0.001':'= '+pv(ba.pBias)}）`,[36]]);
       chart=`<div class="fig" style="height:320px;min-height:0"><svg id="ag-svg" role="img" aria-label="Bland-Altman 圖"></svg></div><p class="dout mute">Bland–Altman 圖：橫軸為兩人平均，縱軸為差值。粉紅實線是平均差（系統性偏差），橘色虛線是 95% 一致界限；判斷這個範圍在臨床上是否可接受，要依專業知識決定。${k>2?' 目前只畫前兩位評分者。':''}</p>`;draw=s=>agBA(s,ba)}}
-  box.innerHTML=`<ul class="facts">${facts.map(f=>`<li>${f}</li>`).join('')}</ul><div class=scroll><table class=aitab><thead><tr><th>指標</th><th>數值</th><th>95% CI</th><th>解讀</th></tr></thead><tbody>${R.map(([a,b,c,d,rr])=>`<tr><td><b>${a}</b>${rf(...rr)}</td><td>${b}</td><td style="white-space:nowrap">${c}</td><td>${d}</td></tr>`).join('')}</tbody></table></div><p class="dout mute">95% CI 以 bootstrap 法（重抽受評對象 1000 次）估計。</p>${chart}`;
+  box.innerHTML=`<ul class="facts">${facts.map(f=>`<li>${f}</li>`).join('')}</ul><div class=scroll><table class=aitab><thead><tr><th>指標</th><th>數值</th><th>95% CI</th><th>解讀</th></tr></thead><tbody>${R.map(([a,b,c,d,rr])=>`<tr><td><b>${a}</b>${rf(...rr)}</td><td data-l="數值">${b}</td><td data-l="95% CI" style="white-space:nowrap">${c}</td><td data-l="解讀">${d}</td></tr>`).join('')}</tbody></table></div><p class="dout mute">95% CI 以 bootstrap 法（重抽受評對象 1000 次）估計。</p>${chart}`;
   if(draw)demoHook('ag-svg',draw)}
 
 function initDemos(){demoHook('dm-skew-svg',dSkew);demoHook('dm-corr-svg',dCorr);demoHook('dm-err-svg',dErr);demoHook('dm-qq-svg',dQQ);dMulti();dWiz();
