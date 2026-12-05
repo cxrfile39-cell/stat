@@ -47,7 +47,7 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
   <div class="nojs" id="nojs">⚠ <b>網頁程式目前沒有執行，所以無法上傳與分析。</b>常見原因是用手機的「檔案」App、檔案管理員或郵件附件預覽開啟了這個 HTML 檔，這些預覽不會執行網頁程式。請改用<b>電腦的瀏覽器</b>（Chrome、Edge、Safari、Firefox）開啟這個檔案；在手機上請使用網頁版：<a href="https://claude.ai/artifact/DSwK4QURkfWqPFdRHbQSXj">https://claude.ai/artifact/DSwK4QURkfWqPFdRHbQSXj</a></div>
   <h1>Excel 欄位分析器 <small class="offbadge">離線版</small></h1>
   <p class="warnbar" role="note"><b>⚠ 使用提醒</b>此網頁僅供教學與快速瀏覽資料表格使用；如需進行學術研究分析或發表，請使用專業統計軟體（如 R、SAS、SPSS、Stata）進行統計分析。</p>
-  <div class="offnote"><p>你正在使用<b>離線版</b>（版本 2026-12-05 09:01）：不連線到任何外部網站。可讀取 .xlsx 與 .csv（不支援舊版 .xls）；匯出的 Excel 不含圖表圖片，圖表請匯出 HTML 報告。</p><p><button type="button" id="chkbtn">檢查更新</button> <small class="mute">按下後才會連線到 GitHub 比對版本，不會傳送任何資料。</small></p><div id="chkmsg" role="status"></div></div>
+  <div class="offnote"><p>你正在使用<b>離線版</b>（版本 2026-12-05 09:03）：不連線到任何外部網站。可讀取 .xlsx 與 .csv（不支援舊版 .xls）；匯出的 Excel 不含圖表圖片，圖表請匯出 HTML 報告。</p><p><button type="button" id="chkbtn">檢查更新</button> <small class="mute">按下後才會連線到 GitHub 比對版本，不會傳送任何資料。</small></p><div id="chkmsg" role="status"></div></div>
   <nav class="vtabs" aria-label="頁面"><a href="#top" id="tab-tool">分析工具</a><a href="#learn" id="tab-learn">統計分析教學</a></nav>
   <p class="lead tool">上傳 Excel 或 CSV，自動判斷每個欄位是<b>連續變項（continuous variable）</b>或<b>類別變項（categorical variable）</b>並分別分析。可以選一個類別變項當<b>分組</b>，各組並排比較，或只看某個<b>子群</b>；結果可匯出成 Excel 或 HTML 報告。檔案只在你的瀏覽器裡處理，不會上傳。</p>
   <div class="drop tool" id="drop">
@@ -92,9 +92,7 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
 .chip[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
 .chip small{color:inherit;opacity:.75;font-weight:400}
 .chip[aria-pressed=true]::before{content:"✓ "}
-.busy{font-size:14px;font-weight:700;color:#fff;background:var(--hot);border-radius:99px;padding:4px 12px;animation:pulse 1s ease-in-out infinite alternate}
-@keyframes pulse{from{opacity:.55}to{opacity:1}}
-body.busy #t1,body.busy .cards,body.busy #avout,body.busy #advcards{opacity:.45;transition:opacity .15s}
+.busy{font-size:14px;font-weight:600;color:var(--bg);border:1.5px solid color-mix(in srgb,var(--bg) 45%,transparent);border-radius:99px;padding:3px 12px}
 .gtools{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}
 .gvrow{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
 .gvrow .lab small{color:inherit;opacity:.7;font-weight:400;margin-left:4px}
@@ -623,7 +621,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 
 <script>
 {
-const APPVER={"v": "202612050901", "date": "2026-12-05 09:01", "notes": [{"date": "2026-12-05 09:01", "text": "手機開啟說明：網頁程式未執行時（如手機檔案預覽）會顯示原因與改用方式；手機上開啟離線版時建議改用網頁版"}, {"date": "2026-12-05 08:59", "text": "修正離線版在部分瀏覽器無法讀取 Excel 的問題：內建解壓縮功能、相容更多 .xlsx 格式，讀取失敗時顯示原因"}, {"date": "2026-12-05 08:55", "text": "分組變項可各自選擇類別：選 2 類以上用來分組比較，只選 1 類則作為篩選（例如依組別比較、只看女性）；修正網頁版匯出 Excel 沒有圖表的問題"}, {"date": "2026-12-05 08:49", "text": "新增版本時間顯示、更新提醒與「檢查更新」功能"}, {"date": "2026-12-05 08:45", "text": "首次推出離線版：內建 .xlsx／.csv 讀寫器，完全不連外部網站"}]};/*APPVER*/
+const APPVER={"v": "202612050903", "date": "2026-12-05 09:03", "notes": [{"date": "2026-12-05 09:03", "text": "減少畫面閃爍：點選分組時不再讓結果區變淡，圖表直接更新；計算超過 0.3 秒才顯示「計算中」"}, {"date": "2026-12-05 09:01", "text": "手機開啟說明：網頁程式未執行時（如手機檔案預覽）會顯示原因與改用方式；手機上開啟離線版時建議改用網頁版"}, {"date": "2026-12-05 08:59", "text": "修正離線版在部分瀏覽器無法讀取 Excel 的問題：內建解壓縮功能、相容更多 .xlsx 格式，讀取失敗時顯示原因"}, {"date": "2026-12-05 08:55", "text": "分組變項可各自選擇類別：選 2 類以上用來分組比較，只選 1 類則作為篩選（例如依組別比較、只看女性）；修正網頁版匯出 Excel 沒有圖表的問題"}, {"date": "2026-12-05 08:49", "text": "新增版本時間顯示、更新提醒與「檢查更新」功能"}, {"date": "2026-12-05 08:45", "text": "首次推出離線版：內建 .xlsx／.csv 讀寫器，完全不連外部網站"}]};/*APPVER*/
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MISS=new Set(['','na','n/a','nan','null','none','.','-','—','missing','缺失','無資料','#n/a']);
@@ -649,7 +647,7 @@ const filterV=()=>{const q=$('#vq').value.trim().toLowerCase();$$('#vlist .vr').
 const vcount=()=>{const n=cols.filter(c=>c.show).length,off=cols.filter(c=>!c.show&&c.type!=='skip').length;$('#vcount').textContent=`已選 ${n} / ${cols.length}`;$('#setb').textContent=off?`顯示設定（${off} 個未選）`:'顯示設定'};
 const showErr=(where,e)=>{console.error(e);const m=`<p class=empty style="color:var(--hot)">${where}產生時發生錯誤：${esc(e&&e.message||e)}。請把這段訊息回報給開發者。</p>`;if(where==='總表')$('#t1').innerHTML=`<tbody><tr><td>${m}</td></tr></tbody>`;else{$('#cont').innerHTML=m;$('#cat').innerHTML=''}};
 let ANT=0;
-function scheduleAnalysis(){clearTimeout(ANT);document.body.classList.add('busy');$('#busy').hidden=false;ANT=setTimeout(()=>requestAnimationFrame(()=>setTimeout(()=>{try{renderAnalysis()}finally{document.body.classList.remove('busy');$('#busy').hidden=true}},0)),20)}
+function scheduleAnalysis(){clearTimeout(ANT);clearTimeout(scheduleAnalysis.t);scheduleAnalysis.t=setTimeout(()=>{$('#busy').hidden=false},300);ANT=setTimeout(()=>{try{renderAnalysis()}finally{clearTimeout(scheduleAnalysis.t);$('#busy').hidden=true}},0)}
 const renderAnalysis=()=>{try{renderT1()}catch(e){showErr('總表',e)}try{renderCards()}catch(e){showErr('變項卡片',e)}try{renderAdvise()}catch(e){console.error(e);$('#avout').innerHTML=`<p class=empty style="color:var(--hot)">方法建議產生時發生錯誤：${esc(e&&e.message||e)}</p>`}try{renderAdv()}catch(e){console.error(e);$('#advcards').innerHTML=`<p class=empty style="color:var(--hot)">進階圖表產生時發生錯誤：${esc(e&&e.message||e)}</p>`}};
 const status=t=>{$('#status').textContent=t};
 const pad=n=>String(n).padStart(2,'0');
@@ -934,7 +932,7 @@ function renderCards(){
     return `<article class=card>${head(c,'連續')}${F.cf?`<div class=fig><svg data-k="${i}" role="img" aria-label="${esc(c.name)} 的直方圖與盒鬚圖"></svg></div>`:''}`+dl(items)+
       (F.note?`<p class=note>分布：${d.sk>0&&a>=.5?'右':d.sk<0&&a>=.5?'左':''}${shape}。${F.cf?'上方盒鬚圖：粉紅線為中位數、圓點為平均。':''}${bad?` 另有 ${bad} 筆非數字已略過。`:''}${rf(3,17)}</p>`:'')+`</article>`}).join(''):none('cont','連續');
   cont.forEach((c,i)=>{if(jobs[i])EX.cc.push({t:c.name,f:jobs[i],h:cmp?40+parts.length*36:220,s:meta[i].s,n:meta[i].f})});
-  $$('#cont svg[data-k]').forEach(s=>{const f=jobs[+s.dataset.k];if(f){draws.set(s,()=>f(s));ro.observe(s)}});
+  $$('#cont svg[data-k]').forEach(s=>{const f=jobs[+s.dataset.k];if(f){draws.set(s,()=>f(s));ro.observe(s);f(s)}});
   $('#cat').innerHTML=cat.length?cat.map(c=>{
     const fr=freq(c,A),miss=A.filter(j=>c.raw[j]===null).length,nv=A.length-miss;
     if(!fr.length)return `<article class=card>${head(c,'類別')}<p class=note>這個範圍內沒有有效值。</p></article>`;
@@ -1111,7 +1109,7 @@ function renderAdv(){
     card('st',sel('stV',KV,'變項'),Math.min(900,40+Math.ceil(lv.length/4)*20+G.length*40),s=>drawStack(s,G,c,lv),info,
       `${gnote}每條代表一組，各色塊為該類別在組內所佔的百分比，加總為 100%。${cmp?'':'目前沒有分組，只顯示一條；在控制列選分組變項即可比較各組組成。'}${cmp?rf(8):''}`,c.name)}}
   $('#advcards').innerHTML=out.join('')||`<p class=empty>勾選上方的圖表種類，就會在這裡顯示。</p>`;
-  for(const [k,f] of jobs){const s=$(`svg[data-adv="${k}"]`);if(s){draws.set(s,()=>f(s));ro.observe(s);advSv.push(s)}}
+  for(const [k,f] of jobs){const s=$(`svg[data-adv="${k}"]`);if(s){draws.set(s,()=>f(s));ro.observe(s);advSv.push(s);f(s)}}
   renderToc();
 }
 
