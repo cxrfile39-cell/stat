@@ -408,7 +408,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 .dctl button{min-height:40px;font-size:15px}
 #learn p.dout{font-size:15px;margin:8px 0 0;line-height:1.6}
 .pbar{height:14px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:6px}.pbar i{display:block;height:100%;background:var(--hot);border-radius:99px;transition:width .2s}
-.credit{padding:28px max(5vw,16px) 40px;text-align:center;font-size:14px;color:var(--mute)}.credit b{color:var(--ink)}
+.credit{padding:28px max(5vw,16px) 40px;text-align:center;font-size:14px;color:var(--mute)}.credit p{max-width:90ch;margin-left:auto!important;margin-right:auto!important}.credit b{color:var(--ink)}
 .chip2{display:inline-block;padding:1px 9px;border-radius:99px;background:var(--soft);font-size:13.5px;font-weight:600;white-space:nowrap}
 </style>
 <nav class="secnav" id="learnnav" aria-label="教學章節捷徑"></nav>
@@ -721,7 +721,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 
   <section id="learn-verify">
     <h2>與 R 的核對結果 <small class=en>Verification against R</small></h2>
-    <p>本工具的計算都在瀏覽器內以 JavaScript 自行實作。為了確認結果正確，我們用工具的範例資料與教學頁的範例，在 <b>R 4.6.2</b>（Google Colab）以標準函式重新計算同樣的 229 個數值逐一比對，<b>全部一致</b>。核對腳本（含資料與工具算出的數值）放在 GitHub 的 <code>tools/r_check/</code>，可自行重跑。</p>
+    <p>本工具以 JavaScript 撰寫，所有統計計算都在瀏覽器內自行實作，沒有呼叫 R、Python 或其他統計軟體與套件。為了確認結果正確，我們用工具的範例資料與教學頁的範例，在 <b>R 4.6.2</b>（Google Colab）以標準函式重新計算同樣的 229 個數值逐一比對，<b>全部一致</b>。核對腳本（含資料與工具算出的數值）放在 GitHub 的 <code>tools/r_check/</code>，可自行重跑。</p>
     <div class="scroll"><table class="rtab vtab"><thead><tr><th>統計方法</th><th>對照的 R 函式</th><th style="white-space:nowrap">項目數</th><th style="white-space:nowrap">最大相對差異</th><th>結果</th></tr></thead><tbody>
       <tr><td>Welch t 檢定（Welch's t-test）、平均差 95% CI</td><td data-l="R 函式"><code>t.test()</code></td><td data-l="項目數">4</td><td data-l="最大差異">&lt; 10⁻⁶</td><td data-l="結果">✓ 一致</td></tr>
       <tr><td>Student t 檢定（Student's t-test）</td><td data-l="R 函式"><code>t.test(var.equal = TRUE)</code></td><td data-l="項目數">1</td><td data-l="最大差異">&lt; 10⁻⁶</td><td data-l="結果">✓ 一致</td></tr>
@@ -874,7 +874,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
   </section>
 </div></main>
 
-<footer class="credit"><p style="margin:0 0 6px">此網頁僅供教學與快速瀏覽資料表格使用；如需進行學術研究分析或發表，請使用專業統計軟體（如 R、SAS、SPSS、Stata）進行統計分析。</p>製作者：<b>JH CHIU</b>｜Made with <b>Claude Opus 5.5</b>｜<span class="appver"></span></footer>
+<footer class="credit"><p style="margin:0 0 6px">此網頁僅供教學與快速瀏覽資料表格使用；如需進行學術研究分析或發表，請使用專業統計軟體（如 R、SAS、SPSS、Stata）進行統計分析。</p><p style="margin:0 0 6px">技術說明：本工具以 HTML、CSS 與 <b>JavaScript</b> 撰寫，在你的瀏覽器中執行，不需要伺服器，也不呼叫 R、Python、SPSS 或 SAS。所有統計計算（檢定、迴歸、存活分析、ROC 等）都是以 JavaScript 自行實作，沒有使用統計套件，並已與 R 4.6.2 逐項核對（見教學頁「與 R 的核對結果」）；圖表以 SVG 繪製。線上版讀取 Excel 使用 SheetJS（xlsx.js），離線版使用內建的讀取程式。頁面上的 R、SAS、SPSS 程式碼只是提供給你在那些軟體重現結果，工具本身不會執行它們。</p>製作者：<b>JH CHIU</b>｜Made with <b>Claude Opus 5.5</b>｜<span class="appver"></span></footer>
 <style>
 #toc{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px}
 #tocb{background:var(--ink);color:var(--bg);border:0;border-radius:99px;box-shadow:0 8px 24px rgb(0 0 0/.25);padding:0 20px}
@@ -907,7 +907,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
-const APPVER={"v": "202612062232", "date": "2026-12-06 22:32", "notes": [{"date": "2026-12-06 22:32", "text": "二元邏輯斯迴歸新增校準度評估：Hosmer-Lemeshow 適合度檢定、校準圖與 Brier 分數，附 R／SAS／SPSS；教學頁新增說明；「本工具的限制」中存活分析的部分改寫為逐項詳細說明"}, {"date": "2026-12-06 16:39", "text": "更新「本工具的限制」：序位模型的使用條件、各種邏輯斯迴歸皆為 Wald CI、Brant 檢定與 R／SPSS／SAS 的差異"}, {"date": "2026-12-06 16:38", "text": "R 核對更新：加入 PPV／NPV、多類別與序位邏輯斯迴歸後共 229 項，全部與 R 4.6.2 一致（Brant 檢定的微小差異已說明原因）"}, {"date": "2026-12-06 16:11", "text": "迴歸分析新增多類別邏輯斯迴歸（multinomial logistic regression）與序位邏輯斯迴歸（ordinal logistic regression，含 Brant 檢定、可調整類別順序），附 R／SAS／SPSS；教學頁新增兩個小節"}, {"date": "2026-12-06 16:04", "text": "ROC 曲線新增最佳切點的 PPV／NPV（Clopper-Pearson 精確 95% CI）與概似比，可輸入預期盛行率換算；附 R／SAS／SPSS"}, {"date": "2026-12-06 15:59", "text": "更新「本工具的限制」：Cox 迴歸已提供；註明 R 程式碼已核對、SPSS 與 SAS 未實際執行"}, {"date": "2026-12-06 15:57", "text": "教學頁新增「與 R 的核對結果」：列出 29 類統計方法、182 個項目與 R 4.6.2 的比對結果"}, {"date": "2026-12-06 15:02", "text": "R 核對更新：加入存活分析與 ROC 後共 182 項，全部與 R 4.6.2 一致"}, {"date": "2026-12-06 13:05", "text": "新增「存活分析」（Kaplan-Meier、log-rank、Cox 比例風險迴歸）與「ROC 曲線」（AUC、DeLong 信賴區間與比較、Youden 最佳切點）兩個區塊，附 R／SAS／SPSS；教學頁新增兩個章節；範例資料加入追蹤月數與死亡"}, {"date": "2026-12-06 11:13", "text": "所有統計分析名稱都附上英文；統計方法建議在有二元變項時列出邏輯斯迴歸（logistic regression）與勝算比，並附 R／SAS／SPSS"}]};/*APPVER*/
+const APPVER={"v": "202612062313", "date": "2026-12-06 23:13", "notes": [{"date": "2026-12-06 23:13", "text": "頁尾新增技術說明：本工具以 JavaScript 撰寫、在瀏覽器中執行，統計計算為自行實作並已與 R 核對"}, {"date": "2026-12-06 22:32", "text": "二元邏輯斯迴歸新增校準度評估：Hosmer-Lemeshow 適合度檢定、校準圖與 Brier 分數，附 R／SAS／SPSS；教學頁新增說明；「本工具的限制」中存活分析的部分改寫為逐項詳細說明"}, {"date": "2026-12-06 16:39", "text": "更新「本工具的限制」：序位模型的使用條件、各種邏輯斯迴歸皆為 Wald CI、Brant 檢定與 R／SPSS／SAS 的差異"}, {"date": "2026-12-06 16:38", "text": "R 核對更新：加入 PPV／NPV、多類別與序位邏輯斯迴歸後共 229 項，全部與 R 4.6.2 一致（Brant 檢定的微小差異已說明原因）"}, {"date": "2026-12-06 16:11", "text": "迴歸分析新增多類別邏輯斯迴歸（multinomial logistic regression）與序位邏輯斯迴歸（ordinal logistic regression，含 Brant 檢定、可調整類別順序），附 R／SAS／SPSS；教學頁新增兩個小節"}, {"date": "2026-12-06 16:04", "text": "ROC 曲線新增最佳切點的 PPV／NPV（Clopper-Pearson 精確 95% CI）與概似比，可輸入預期盛行率換算；附 R／SAS／SPSS"}, {"date": "2026-12-06 15:59", "text": "更新「本工具的限制」：Cox 迴歸已提供；註明 R 程式碼已核對、SPSS 與 SAS 未實際執行"}, {"date": "2026-12-06 15:57", "text": "教學頁新增「與 R 的核對結果」：列出 29 類統計方法、182 個項目與 R 4.6.2 的比對結果"}, {"date": "2026-12-06 15:02", "text": "R 核對更新：加入存活分析與 ROC 後共 182 項，全部與 R 4.6.2 一致"}, {"date": "2026-12-06 13:05", "text": "新增「存活分析」（Kaplan-Meier、log-rank、Cox 比例風險迴歸）與「ROC 曲線」（AUC、DeLong 信賴區間與比較、Youden 最佳切點）兩個區塊，附 R／SAS／SPSS；教學頁新增兩個章節；範例資料加入追蹤月數與死亡"}]};/*APPVER*/
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MISS=new Set(['','na','n/a','nan','null','none','.','-','—','missing','缺失','無資料','#n/a']);
