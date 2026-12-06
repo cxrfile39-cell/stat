@@ -557,7 +557,7 @@ sdf <- survdiff(Surv(time, event) ~ g, data = sv); add("lr_chi", sdf$chisq); add
 cx <- coxph(Surv(time, event) ~ g + age + dm, data = sv); sc <- summary(cx)
 for (i in 1:3) { add(paste0("cox_b", i - 1), coef(cx)[i]); add(paste0("cox_se", i - 1), sc$coefficients[i, "se(coef)"])
   add(paste0("cox_p", i - 1), sc$coefficients[i, "Pr(>|z|)"]); add(paste0("cox_hrlo", i - 1), sc$conf.int[i, "lower .95"]); add(paste0("cox_hrhi", i - 1), sc$conf.int[i, "upper .95"]) }
-add("cox_LR", sc$logtest["test"]); add("cox_W", sc$waldtest["test"]); add("cox_score", sc$sctest["test"]); add("cox_C", sc$concordance["C"])
+add("cox_LR", sc$logtest["test"]); add("cox_W", unname(cx$wald.test), note = "summary() 的 waldtest 只印到小數第 2 位，改用 cx$wald.test"); add("cox_score", sc$sctest["test"]); add("cox_C", sc$concordance["C"])
 q2 <- quantile(survfit(Surv(los, as.integer(sat >= 3)) ~ 1, data = dat), 0.5)
 add("km2_med", q2$quantile); add("km2_medlo", q2$lower); add("km2_medhi", q2$upper)
 
