@@ -402,7 +402,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 .wftip{margin:6px 0 0!important;font-size:14.5px!important;color:var(--mute)}
 .wflinks{margin:6px 0 0!important;display:flex;flex-wrap:wrap;gap:6px}.wflinks a{font-size:14px;font-weight:600;text-decoration:none;color:var(--hot)!important;background:var(--soft);padding:6px 12px;border-radius:99px}
 @media(max-width:600px){ol.wf>li{grid-template-columns:48px minmax(0,1fr);gap:10px}.wfdot{width:46px;height:46px;border-radius:12px}.wfdot .wfi{width:24px;height:24px}ol.wf>li:not(:last-child)::before{left:23px;top:48px}}
-.aione>summary{font-size:17px;font-weight:700}.aione>.aibox>h3{display:none}.gcard{border-top:1.5px solid var(--line);padding:18px 0 6px}.gcard h3{margin:0 0 10px}.gwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 26px;align-items:start}.gtxt p{margin:0 0 8px}.gtxt ul{margin:0 0 8px;padding-left:1.2em}.gtxt li{margin:4px 0}.gwarn{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:15px}@media(max-width:760px){.gwrap{grid-template-columns:1fr}}.demo{background:var(--card);border-radius:14px;padding:16px 18px;margin:16px 0;border:1.5px solid var(--line)}
+.prsug{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:6px}.prsug .rgob[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.avc.prgm{border-style:dashed}.aione>summary{font-size:17px;font-weight:700}.aione>.aibox>h3{display:none}.gcard{border-top:1.5px solid var(--line);padding:18px 0 6px}.gcard h3{margin:0 0 10px}.gwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 26px;align-items:start}.gtxt p{margin:0 0 8px}.gtxt ul{margin:0 0 8px;padding-left:1.2em}.gtxt li{margin:4px 0}.gwarn{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:15px}@media(max-width:760px){.gwrap{grid-template-columns:1fr}}.demo{background:var(--card);border-radius:14px;padding:16px 18px;margin:16px 0;border:1.5px solid var(--line)}
 .dtag{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--hot);border-radius:99px;padding:2px 10px;margin-bottom:8px}
 .dctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:6px 0 10px;font-size:15px}.dctl select{min-height:40px}.dctl input[type=range]{width:min(260px,70vw);accent-color:var(--hot);vertical-align:middle}
 .dctl button{min-height:40px;font-size:15px}
@@ -1024,7 +1024,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
-const APPVER={"v": "202612070536", "date": "2026-12-07 05:36", "notes": [{"date": "2026-12-07 05:36", "text": "統計方法建議：選 2 個以上變項時，除了兩兩組合，也會列出每個變項各自的描述方式（可展開或收合）"}, {"date": "2026-12-07 05:33", "text": "教學頁「各種圖怎麼看」改版：14 種圖都即時用範例資料畫出工具實際的圖，逐一說明回答什麼問題、怎麼看、常見誤讀與從圖上讀出的數值，並新增 11 篇參考文獻；修正所有下拉選單選完後又再彈出、要點選單外才會收起的問題"}, {"date": "2026-12-07 01:09", "text": "R 核對更新：加入 Hosmer-Lemeshow 檢定與 Brier 分數後共 232 項，全部與 R 4.6.2 一致"}, {"date": "2026-12-06 23:13", "text": "頁尾新增技術說明：本工具以 JavaScript 撰寫、在瀏覽器中執行，統計計算為自行實作並已與 R 核對"}, {"date": "2026-12-06 22:32", "text": "二元邏輯斯迴歸新增校準度評估：Hosmer-Lemeshow 適合度檢定、校準圖與 Brier 分數，附 R／SAS／SPSS；教學頁新增說明；「本工具的限制」中存活分析的部分改寫為逐項詳細說明"}, {"date": "2026-12-06 16:39", "text": "更新「本工具的限制」：序位模型的使用條件、各種邏輯斯迴歸皆為 Wald CI、Brant 檢定與 R／SPSS／SAS 的差異"}, {"date": "2026-12-06 16:38", "text": "R 核對更新：加入 PPV／NPV、多類別與序位邏輯斯迴歸後共 229 項，全部與 R 4.6.2 一致（Brant 檢定的微小差異已說明原因）"}, {"date": "2026-12-06 16:11", "text": "迴歸分析新增多類別邏輯斯迴歸（multinomial logistic regression）與序位邏輯斯迴歸（ordinal logistic regression，含 Brant 檢定、可調整類別順序），附 R／SAS／SPSS；教學頁新增兩個小節"}, {"date": "2026-12-06 16:04", "text": "ROC 曲線新增最佳切點的 PPV／NPV（Clopper-Pearson 精確 95% CI）與概似比，可輸入預期盛行率換算；附 R／SAS／SPSS"}, {"date": "2026-12-06 15:59", "text": "更新「本工具的限制」：Cox 迴歸已提供；註明 R 程式碼已核對、SPSS 與 SAS 未實際執行"}]};/*APPVER*/
+const APPVER={"v": "202612070603", "date": "2026-12-07 06:03", "notes": [{"date": "2026-12-07 06:03", "text": "配對與重複測量：依欄位名稱（_3月、前測／後測、T1／T2、基線等）自動找出可能是同一指標的重複測量欄位，排在最前面並可一鍵依時間順序選入；迴歸分析：類別參考組與依變項類別改以完整資料為準，依變項某類在完整資料中沒有人時自動略過並說明，無法估計時列出各變項缺失人數、參數數目與建議做法"}, {"date": "2026-12-07 05:36", "text": "統計方法建議：選 2 個以上變項時，除了兩兩組合，也會列出每個變項各自的描述方式（可展開或收合）"}, {"date": "2026-12-07 05:33", "text": "教學頁「各種圖怎麼看」改版：14 種圖都即時用範例資料畫出工具實際的圖，逐一說明回答什麼問題、怎麼看、常見誤讀與從圖上讀出的數值，並新增 11 篇參考文獻；修正所有下拉選單選完後又再彈出、要點選單外才會收起的問題"}, {"date": "2026-12-07 01:09", "text": "R 核對更新：加入 Hosmer-Lemeshow 檢定與 Brier 分數後共 232 項，全部與 R 4.6.2 一致"}, {"date": "2026-12-06 23:13", "text": "頁尾新增技術說明：本工具以 JavaScript 撰寫、在瀏覽器中執行，統計計算為自行實作並已與 R 核對"}, {"date": "2026-12-06 22:32", "text": "二元邏輯斯迴歸新增校準度評估：Hosmer-Lemeshow 適合度檢定、校準圖與 Brier 分數，附 R／SAS／SPSS；教學頁新增說明；「本工具的限制」中存活分析的部分改寫為逐項詳細說明"}, {"date": "2026-12-06 16:39", "text": "更新「本工具的限制」：序位模型的使用條件、各種邏輯斯迴歸皆為 Wald CI、Brant 檢定與 R／SPSS／SAS 的差異"}, {"date": "2026-12-06 16:38", "text": "R 核對更新：加入 PPV／NPV、多類別與序位邏輯斯迴歸後共 229 項，全部與 R 4.6.2 一致（Brant 檢定的微小差異已說明原因）"}, {"date": "2026-12-06 16:11", "text": "迴歸分析新增多類別邏輯斯迴歸（multinomial logistic regression）與序位邏輯斯迴歸（ordinal logistic regression，含 Brant 檢定、可調整類別順序），附 R／SAS／SPSS；教學頁新增兩個小節"}, {"date": "2026-12-06 16:04", "text": "ROC 曲線新增最佳切點的 PPV／NPV（Clopper-Pearson 精確 95% CI）與概似比，可輸入預期盛行率換算；附 R／SAS／SPSS"}]};/*APPVER*/
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MISS=new Set(['','na','n/a','nan','null','none','.','-','—','missing','缺失','無資料','#n/a']);
@@ -1331,7 +1331,25 @@ let PRN=[],prSv=[];
 const POSL=['1','是','有','yes','Yes','YES','true','TRUE','陽性','positive','Positive','異常','控制良好'];
 const binLv=c=>{const f=freq(c,act()).map(x=>x[0]);if(f.length!==2)return null;const p=f.find(v=>POSL.includes(v))??[...f].sort((a,b)=>a.localeCompare(b,'zh-Hant'))[1];return [f.find(v=>v!==p),p]};
 const isBin=c=>c&&c.type==='cat'&&freq(c,act()).length===2;
-const prPool=()=>cols.filter(c=>c.type==='cont'||isBin(c));
+/* 依欄位名稱猜測「同一指標的重複測量」：去掉名稱前後的時間標記（_3月、前測、T2、基線…），剩下相同主幹的欄位視為一組 */
+const PRT=[[/^(基線|基期|baseline|base|bl|pre|前|前測|治療前|術前|入院)$/i,()=>-1],[/^(post|後|後測|治療後|術後|出院)$/i,()=>1e9],[/^(追蹤|fu|follow-?up)$/i,()=>1e8],
+  [/^(?:t|v|visit|time|wave|w|第)?\s*(\d+(?:\.\d+)?)\s*(次|期|波)?$/i,m=>+m[1]],
+  [/^(\d+(?:\.\d+)?)\s*(小時|hr?s?|h)$/i,m=>+m[1]/24],[/^(\d+(?:\.\d+)?)\s*(天|日|days?|d)$/i,m=>+m[1]],[/^(\d+(?:\.\d+)?)\s*(週|周|weeks?|wks?)$/i,m=>+m[1]*7],
+  [/^(\d+(?:\.\d+)?)\s*(個月|月|months?|mo|m)$/i,m=>+m[1]*30.44],[/^(\d+(?:\.\d+)?)\s*(年|years?|yrs?|y)$/i,m=>+m[1]*365.25],[/^第\s*(\d+)\s*(週|周)$/,m=>+m[1]*7],[/^第\s*(\d+)\s*(個月|月)$/,m=>+m[1]*30.44]];
+const prTime=t=>{t=t.trim();for(const [re,f] of PRT){const m=t.match(re);if(m)return f(m)}return null};
+function prSplit(name){const out=[],n=name.trim(),seps=/[_\-.\s（）()]+/;
+  const m1=n.match(/^(.*?[^_\-.\s（(])[_\-.\s（(]+([^_\-.\s（）()]+)[）)]?$/);if(m1){const k=prTime(m1[2]);if(k!=null)out.push([m1[1],k])}
+  const m2=n.match(/^([^_\-.\s（）()]+)[_\-.\s]+(.+)$/);if(m2){const k=prTime(m2[1]);if(k!=null)out.push([m2[2],k])}
+  const m3=n.match(/^(.*?\D)(\d+(?:\.\d+)?\s*(?:個月|月|週|周|天|日|年|次|小時))$/);if(m3&&m3[1].length>=1){const k=prTime(m3[2]);if(k!=null)out.push([m3[1].replace(seps,'').trim()||m3[1],k])}
+  const m4=n.match(/^(.*?)(前測|後測|治療前|治療後|術前|術後|基線)$/);if(m4&&m4[1]){out.push([m4[1].replace(/[_\-.\s]+$/,''),prTime(m4[2])])}
+  return out}
+function prGroups(pool){const G=new Map,put=(stem,c,k)=>{const key=stem.trim().toLowerCase();if(!key)return;if(!G.has(key))G.set(key,{stem:stem.trim(),m:new Map});const g=G.get(key);if(!g.m.has(c.name))g.m.set(c.name,{c,k})};
+  for(const c of pool)for(const [stem,k] of prSplit(c.name))put(stem,c,k);
+  for(const c of pool){const g=G.get(c.name.trim().toLowerCase());if(g&&!g.m.has(c.name))g.m.set(c.name,{c,k:-1})}
+  const res=[];for(const g of G.values()){const it=[...g.m.values()];const ty=it[0].c.type;if(it.length<2||it.some(x=>x.c.type!==ty))continue;
+    const ks=it.map(x=>x.k);if(new Set(ks).size!==ks.length)continue;it.sort((a,b)=>a.k-b.k);res.push({stem:g.stem,type:ty,names:it.map(x=>x.c.name)})}
+  const seen=new Set;return res.sort((a,b)=>b.names.length-a.names.length).filter(g=>{const k=g.names.join('|');if(seen.has(k))return false;seen.add(k);return true})}
+const prPool=()=>cols.filter(c=>c.type==='cont'||isBin(c));let PRG=[];
 function prMatrix(vs,ix){const cont=vs[0].type==='cont',lv=cont?null:binLv(vs[0]);const M=[],I=[];
   for(const i of ix){const r=vs.map(c=>cont?toNum(c.raw[i]):c.raw[i]===null?NaN:String(c.raw[i])===lv[1]?1:String(c.raw[i])===lv[0]?0:NaN);if(r.every(Number.isFinite)){M.push(r);I.push(i)}}return {M,I,lv}}
 const col=(M,j)=>M.map(r=>r[j]);
@@ -1387,10 +1405,11 @@ function prCodes(vs,R){const k=vs.length,cont=R.cont,nm=vs.map(c=>c.name),RV2=RV
   else sp.push(`${MP('Analyze','Nonparametric Tests','Legacy Dialogs','K Related Samples')}：放入 ${nm.map(SV).join('、')}，勾 Cochran's Q。`);
   const spn=[];if(cont&&k===2)spn.push('SPSS 的 Wilcoxon 用常態近似且不做連續性校正，p 值與工具（同 R 預設）可能略有不同。');if(cont&&k>2)spn.push('Repeated Measures 需要 Advanced Statistics 模組。');if(!cont&&k===2)spn.push('不一致的筆數少時 SPSS 會自動改用精確二項檢定。');
   return [r.join('\n'),[sp,spn],s.join('\n')]}
-function renderPaired(){const sec=$('#pairsec');if(!sec)return;for(const v of prSv)ro.unobserve(v);prSv=[];EX.pr=[];rClear('p:');const pool=prPool();PRN=PRN.filter(n=>pool.some(c=>c.name===n));
+function renderPaired(){const sec=$('#pairsec');if(!sec)return;for(const v of prSv)ro.unobserve(v);prSv=[];EX.pr=[];rClear('p:');let pool=prPool();PRN=PRN.filter(n=>pool.some(c=>c.name===n));
+  PRG=prGroups(pool);{const inG=new Map;PRG.forEach(g=>g.names.forEach(n=>{if(!inG.has(n))inG.set(n,g.stem)}));const ord=PRG.flatMap(g=>g.names);pool=[...pool].sort((a,b)=>{const ia=ord.indexOf(a.name),ib=ord.indexOf(b.name);return (ia<0?1e9:ia)-(ib<0?1e9:ib)});pool.inG=inG}
   const t0=PRN.length?cols.find(c=>c.name===PRN[0]).type:null;
-  $('#prpick').innerHTML=pool.length?pool.map(c=>{const i=PRN.indexOf(c.name),dis=t0&&c.type!==t0;return `<button type="button" class="avc ${c.type}" data-pr="${esc(c.name)}" aria-pressed="${i>=0}"${dis?' disabled title="與已選的變項類型不同"':''}>${i>=0?`<b class=ord>${i+1}</b>`:''}${esc(c.name)} <small>${c.type==='cont'?'連續':'二元'}</small></button>`}).join('')+(PRN.length?'<button type="button" class="mini2 avclr" data-pr="">清除</button>':''):'<p class=empty>沒有可用的連續變項或二元類別變項。</p>';
-  if(PRN.length<2){$('#prout').innerHTML=`<p class=empty>依時間順序點選 2 個以上「同一批人重複測量」的欄位（例如 收縮壓、收縮壓_3月、收縮壓_6月）。點選順序就是時間順序；連續變項與二元變項不能混選。</p>`;renderToc();return}
+  $('#prpick').innerHTML=(PRG.length?`<div class="prsug"><span class=mute>依欄位名稱判斷，可能是同一指標的重複測量（點一下依時間順序全部選入）：</span>${PRG.map((g,k)=>`<button type="button" class="rgob" data-prg="${k}" aria-pressed="${PRN.join('|')===g.names.join('|')}">${g.names.map(esc).join(' → ')}</button>`).join('')}</div>`:'')+(pool.length?pool.map(c=>{const i=PRN.indexOf(c.name),dis=t0&&c.type!==t0,gs=pool.inG.get(c.name);return `<button type="button" class="avc ${c.type}${gs?' prgm':''}" data-pr="${esc(c.name)}" aria-pressed="${i>=0}"${dis?' disabled title="與已選的變項類型不同"':gs?` title="可能屬於「${esc(gs)}」的重複測量"`:''}>${i>=0?`<b class=ord>${i+1}</b>`:''}${esc(c.name)} <small>${c.type==='cont'?'連續':'二元'}</small></button>`}).join('')+(PRN.length?'<button type="button" class="mini2 avclr" data-pr="">清除</button>':''):'<p class=empty>沒有可用的連續變項或二元類別變項。</p>');
+  if(PRN.length<2){$('#prout').innerHTML=`<p class=empty>依時間順序點選 2 個以上「同一批人重複測量」的欄位（例如 收縮壓、收縮壓_3月、收縮壓_6月）。點選順序就是時間順序；連續變項與二元變項不能混選。工具會依欄位名稱（例如 _3月、_6月、前測／後測、T1／T2、基線）找出可能是同一組的欄位，列在最上方並以虛線框標示，點一下即可依時間順序全部選入；名稱判斷可能有誤，請確認是同一個指標。</p>`;renderToc();return}
   const vs=PRN.map(n=>cols.find(c=>c.name===n)),A=act(),R=prAnalyze(vs,A);let h=`<div class=aibox><h3>${vs.map(c=>esc(c.name)).join(' → ')}</h3>`;
   if(R.err){$('#prout').innerHTML=h+`<p class=empty>${R.err}</p></div>`;return}
   const D=vs.map((c,j)=>{const x=col(R.M,j),d=desc(x);return R.cont?[c.name,d.n,`${fmt(d.m)} ± ${fmt(d.sd)}`,`${fmt(d.med)} [${fmt(d.q1)}, ${fmt(d.q3)}]`]:[c.name,d.n,`${Math.round(d.m*d.n)}（${(d.m*100).toFixed(1)}%）`,'']});
@@ -1455,8 +1474,12 @@ function rgLevels(c,mode){const base=c.type==='cont'?rgNumLv(c)||[]:freq(c,act()
   if(mode==='mn'){const ref=base.includes(RG.ev)?RG.ev:base[0];RG.ev=ref;return [ref,...base.filter(l=>l!==ref)]}
   if(mode==='ord'){if(!(RG.ord.length===base.length&&base.every(l=>RG.ord.includes(l))))RG.ord=c.type==='cont'||base.every(l=>Number.isFinite(toNum(l)))?[...base].sort((a,b)=>toNum(a)-toNum(b)):[...base];return [...RG.ord]}return base}
 const rgPreds=()=>cols.filter(c=>c.name!==RG.y&&(c.type==='cont'||(c.type==='cat'&&freq(c,act()).length>=2&&freq(c,act()).length<=10)));
-function rgDesign(yc,xs,ix,mode){mode=mode||(yc.type==='cat'?'logit':'lin');const logit=mode==='logit',lvs=xs.map(c=>c.type==='cat'?freq(c,ix).map(f=>f[0]):null);
-  const yL=logit?(RG.ev&&freq(yc,ix).some(f=>f[0]===RG.ev)?RG.ev:binLv(yc)[1]):null,yLv=mode==='mn'||mode==='ord'?rgLevels(yc,mode):null;const X=[],y=[],I=[];
+function rgDesign(yc,xs,ix,mode){mode=mode||(yc.type==='cat'?'logit':'lin');const logit=mode==='logit';
+  /* 先找出所有變項都有值的人，類別的參考組與依變項的類別都以這些人為準，避免參考組在完整資料中沒有人 */
+  const yOK=i=>logit||yc.type==='cat'||mode==='mn'||mode==='ord'?(mode==='mn'||mode==='ord'?rgKey(yc,i)!==null:yc.raw[i]!==null):Number.isFinite(toNum(yc.raw[i])),cc=ix.filter(i=>yOK(i)&&xs.every(c=>c.type==='cont'?Number.isFinite(toNum(c.raw[i])):c.raw[i]!==null));
+  const lvs=xs.map(c=>c.type==='cat'?freq(c,cc).map(f=>f[0]):null),miss=[yc,...xs].map(c=>[c.name,ix.filter(i=>c===yc?!yOK(i):c.type==='cont'?!Number.isFinite(toNum(c.raw[i])):c.raw[i]===null).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+  const yL=logit?(RG.ev&&freq(yc,ix).some(f=>f[0]===RG.ev)?RG.ev:binLv(yc)[1]):null;let yLv=mode==='mn'||mode==='ord'?rgLevels(yc,mode):null,yDrop=[];
+  if(yLv){const pres=new Set(cc.map(i=>rgKey(yc,i)));yDrop=yLv.filter(l=>!pres.has(l));yLv=yLv.filter(l=>pres.has(l))}const X=[],y=[],I=[];
   for(const i of ix){let yv;if(logit){if(yc.raw[i]===null)continue;yv=String(yc.raw[i])===yL?1:0}else if(yLv){const k=rgKey(yc,i);yv=k===null?-1:yLv.indexOf(k);if(yv<0)continue}else{yv=toNum(yc.raw[i]);if(!Number.isFinite(yv))continue}
     const row=[1];let ok=true;xs.forEach((c,j)=>{if(c.type==='cont'){const v=toNum(c.raw[i]);if(!Number.isFinite(v))ok=false;row.push(v)}else{if(c.raw[i]===null){ok=false;return}const v=String(c.raw[i]);lvs[j].slice(1).forEach(l=>row.push(v===l?1:0))}});
     if(ok){X.push(row);y.push(yv);I.push(i)}}
@@ -1464,7 +1487,7 @@ function rgDesign(yc,xs,ix,mode){mode=mode||(yc.type==='cat'?'logit':'lin');cons
   const term=[null];xs.forEach((c,j)=>{if(c.type==='cont')term.push(j);else lvs[j].slice(1).forEach(()=>term.push(j))});
   // drop dummy columns that are all zero in the complete-case sample
   const keep=X.length?X[0].map((_,q)=>q===0||X.some(r=>r[q])&&X.some(r=>!r[q]||xs[term[q]].type==='cont')):[];
-  return {X:X.map(r=>r.filter((_,q)=>keep[q])),y,I,names:names.filter((_,q)=>keep[q]),term:term.filter((_,q)=>keep[q]),logit,mode,yLv,yL,lvs,dropped:names.filter((_,q)=>keep.length&&!keep[q])}}
+  return {X:X.map(r=>r.filter((_,q)=>keep[q])),y,I,names:names.filter((_,q)=>keep[q]),term:term.filter((_,q)=>keep[q]),logit,mode,yLv,yDrop,miss,yL,lvs,dropped:names.filter((_,q)=>keep.length&&!keep[q])}}
 function drawResid(s,fit){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const F=frame(W,H,{l:56,r:14,t:10,b:42},[mn(fit.fit),mxv(fit.fit)],[mn(fit.res),mxv(fit.res)],{xl:'預測值（fitted）',yl:'殘差（residual）'});
   let o=F.o+`<line class=ink stroke-dasharray="6 4" x1="${F.X(F.x0)}" x2="${F.X(F.x1)}" y1="${F.Y(0)}" y2="${F.Y(0)}"/>`;fit.fit.forEach((v,i)=>{if(i<5000)o+=`<circle cx="${F.X(v).toFixed(1)}" cy="${F.Y(fit.res[i]).toFixed(1)}" r="3" fill="${GC[1]}" fill-opacity=".55"/>`});s.innerHTML=o}
 function drawRQQ(s,res){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const q=qqData(res);if(!q){s.innerHTML='';return}const lim=Math.max(3,...q.map(p=>Math.max(Math.abs(p[0]),Math.abs(p[1]))));
@@ -1481,9 +1504,13 @@ function drawROC(s,pr,y){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return
   const o0=pr.map((p,i)=>[p,y[i]]).sort((a,b)=>b[0]-a[0]),pts=[[0,0]];let tp=0,fp=0;for(let i=0;i<o0.length;){let j=i;while(j<o0.length&&o0[j][0]===o0[i][0]){if(o0[j][1])tp++;else fp++;j++}pts.push([fp/N,tp/P]);i=j}
   const F=frame(W,H,{l:50,r:14,t:10,b:42},[0,1],[0,1],{xl:'1 − 特異度（偽陽性率）',yl:'敏感度（真陽性率）'});s.innerHTML=F.o+`<line class=ink stroke-dasharray="6 4" x1="${F.X(0)}" y1="${F.Y(0)}" x2="${F.X(1)}" y2="${F.Y(1)}"/><polyline fill="none" stroke="${GC[0]}" stroke-width="2.5" points="${pts.map(([a,b])=>`${F.X(a).toFixed(1)},${F.Y(b).toFixed(1)}`).join(' ')}"/>`}
 function renderRgCat(yc,xs,D,h,facts,fail){const K=D.yLv.length,lv=D.yLv,cnt=Array(K).fill(0);D.y.forEach(v=>cnt[v]++);const mn=D.mode==='mn',p=D.X[0].length;
-  const miss=lv.filter((_,k)=>!cnt[k]);if(miss.length)return fail(`完整資料中「${miss.map(esc).join('、')}」沒有人，請合併或移除該類別。`);
-  const fitM=X=>mn?mnFit(X,D.y,K):ordFit(X.map(r=>r.slice(1)),D.y,K),fit=fitM(D.X);if(!fit)return fail('模型無法估計（自變項完全共線，或類別太多、資料太少）。請移除重複的變項或合併類別。');
-  facts.push(`各類別人數：${lv.map((l,k)=>`${esc(l)} ${cnt[k]}`).join('、')}`);const mc=Math.min(...cnt);
+  if(D.yDrop&&D.yDrop.length)facts.push(`<span class=warnt>依變項的「${D.yDrop.map(esc).join('、')}」在完整資料中沒有人，已不列入模型${mn&&D.yDrop.includes(RG.ev)?`；原本選的參考組沒有人，改以「${esc(lv[0])}」為參考組`:''}</span>`);
+  if(K<2)return fail(`完整資料中依變項只剩 ${K} 個類別（${lv.map(esc).join('、')}），無法做迴歸。通常是因為自變項的缺失太多：可以減少自變項，或先補齊缺失資料。`);
+  if(K===2)facts.push(`完整資料中依變項只剩 2 類，這個模型等同二元邏輯斯迴歸（binary logistic regression）${mn?'':'，不做 Brant 檢定'}`);
+  const np=mn?(K-1)*p:K-1+p-1,fitM=X=>mn?mnFit(X,D.y,K):ordFit(X.map(r=>r.slice(1)),D.y,K),fit=fitM(D.X);
+  if(!fit)return fail(`模型無法估計。完整資料只有 ${D.X.length} 筆，各類別人數為 ${lv.map((l,k)=>`「${esc(l)}」${cnt[k]} 人`).join('、')}，但模型要估計 ${np} 個參數${D.X.length<np*5?'，資料量遠遠不夠':''}；也可能是自變項之間完全共線，或某個類別在某些組合下完全沒有人（完全分離）。可以：① 減少自變項（一般建議人數最少的類別每個自變項至少 10 筆）；② 合併人數少的類別；③ 先用「統計方法建議」對依變項和每個自變項逐一做單變項比較。`);
+  if(D.X.length<np*3)facts.push(`<span class=warnt>完整資料 ${D.X.length} 筆，模型要估計 ${np} 個參數，樣本數相對於參數太少，係數、OR 與 p 值都很不穩定，只適合探索</span>`);
+  facts.push(`各類別人數：${lv.map((l,k)=>`「${esc(l)}」${cnt[k]} 人`).join('、')}`);const mc=Math.min(...cnt);
   if(mn&&mc/(p-1)<10)facts.push(`<span class=warnt>人數最少的類別每個自變項只有 ${(mc/(p-1)).toFixed(1)} 筆（建議至少 10），估計可能不穩定；可合併類別或減少自變項</span>${rf(58)}`);
   if(!mn&&mc<5)facts.push('<span class=warnt>有類別少於 5 筆，可考慮與相鄰類別合併</span>');
   if(fit.sep)facts.push('<span class=warnt>出現完全或準完全分離（某些組合下某類別完全沒有人），係數與 OR 不可信；請合併類別或減少自變項</span>');
@@ -1543,11 +1570,11 @@ function renderReg(){const sec=$('#regsec');if(!sec)return;for(const v of rgSv)r
   if(!yc){$('#rgout').innerHTML='<p class=empty>先選依變項（想解釋或預測的結果）：連續變項會用線性迴歸（linear regression），二元類別變項會用邏輯斯迴歸（logistic regression），三類以上的類別變項可選多類別或序位邏輯斯迴歸（multinomial／ordinal logistic regression）。再點選一個或多個自變項（預測因子）。</p>';renderToc();return}
   if(!RG.x.length){$('#rgout').innerHTML='<p class=empty>點選上方一個或多個自變項。類別自變項會自動轉成虛擬變項（dummy variable），以第一個類別為參考組。</p>';renderToc();return}
   const xs=RG.x.map(n=>cols.find(c=>c.name===n)),D=rgDesign(yc,xs,A,RG.mod),p=D.X.length?D.X[0].length:0;let h=`<div class=aibox><h3>${esc(yc.name)} ~ ${xs.map(c=>esc(c.name)).join(' + ')}</h3>`;
-  const facts=[`使用 <b>${D.X.length}</b> 筆完整資料（${A.length-D.X.length} 筆有缺失已排除）`,`${D.logit?`邏輯斯迴歸（logistic regression），事件 = 「${esc(D.yL)}」`:D.mode==='mn'?`${RGM.mn}，參考組 = 「${esc(D.yLv[0])}」`:D.mode==='ord'?`${RGM.ord}，順序：${D.yLv.map(esc).join(' ＜ ')}`:'線性迴歸（linear regression，最小平方法 ordinary least squares）'}`];
+  const facts=[`使用 <b>${D.X.length}</b> 筆完整資料（${A.length-D.X.length} 筆有缺失已排除${D.miss&&D.miss.length&&A.length>D.X.length?`；各變項缺失人數：${D.miss.slice(0,6).map(([n,k])=>`${esc(n)} ${k}`).join('、')}`:''}）`,`${D.logit?`邏輯斯迴歸（logistic regression），事件 = 「${esc(D.yL)}」`:D.mode==='mn'?`${RGM.mn}，參考組 = 「${esc(D.yLv[0])}」`:D.mode==='ord'?`${RGM.ord}，順序：${D.yLv.map(esc).join(' ＜ ')}`:'線性迴歸（linear regression，最小平方法 ordinary least squares）'}`];
   xs.forEach((c,j)=>{if(c.type==='cat')facts.push(`${esc(c.name)} 的參考組為「${esc(D.lvs[j][0])}」`)});if(D.dropped.length)facts.push(`${D.dropped.map(esc).join('、')} 在完整資料中沒有人，已移除`);
   if(GV&&isCmp()&&!RG.x.some(n=>gvars.includes(n)))facts.push('目前的分組變項沒有放入模型；若要調整組別差異，請把它加為自變項');
   const fail=m=>{$('#rgout').innerHTML=h+`<ul class=facts>${facts.map(f=>`<li>${f}</li>`).join('')}</ul><p class=empty>${m}</p></div>`;renderToc()};
-  if(D.X.length<=p+1)return fail(`資料筆數（${D.X.length}）不足以估計 ${p} 個參數。`);
+  if(D.X.length<=p+1)return fail(`完整資料只有 ${D.X.length} 筆，不足以估計 ${p} 個參數（截距與各自變項的係數；類別自變項每多一類就多一個參數）。可以減少自變項、合併類別，或補齊缺失資料${D.miss&&D.miss.length?`（缺失最多：${D.miss.slice(0,3).map(([n,k])=>`${esc(n)} ${k} 筆`).join('、')}）`:''}。`);
   if(D.mode==='mn'||D.mode==='ord')return renderRgCat(yc,xs,D,h,facts,fail);
   if(!D.logit){const f=olsFit(D.X,D.y);if(!f)return fail('自變項之間完全共線（例如兩個變項其實相同），無法估計。請移除重複的變項。');const V=vifs(D.X),sw=shapiro(f.res),per=D.X.length/(p-1);
     if(per<10)facts.push(`<span class=warnt>每個自變項約只有 ${per.toFixed(1)} 筆資料（建議至少 10–20 筆），估計可能不穩定</span>`);if(V.some(v=>v>5))facts.push(`<span class=warnt>有 VIF 大於 5 的變項，可能有共線性問題</span>`);
@@ -2646,7 +2673,7 @@ $('#advise').addEventListener('click',e=>{const b=e.target.closest('button');if(
   if(b.dataset.av!=null){const n=b.dataset.av;AVN=n===''?[]:AVN.includes(n)?AVN.filter(x=>x!==n):[...AVN,n];renderAdvise();(n?$$('#avpick .avc').find(x=>x.dataset.av===n):$('#avpick .avc'))?.focus();return}
   if(b.dataset.ch){const c=JSON.parse(b.dataset.ch);SH.adv[c[0]]=1;SH.sec.adv=1;saveSH();if(c[0]==='sc'){AP.scX=c[1];AP.scY=c[2]}else if(c[0]==='vi')AP.viV=c[1];else AP.stV=c[1];renderOpts();applySec();renderAdv();$('#adv-'+c[0])?.scrollIntoView({behavior:'smooth',block:'start'})}});
 $('#padj').addEventListener('change',e=>{SH.t1.adj=e.target.value;saveSH();renderT1()});
-$('#pairsec').addEventListener('click',e=>{const b=e.target.closest('button[data-pr]');if(!b)return;const n=b.dataset.pr;PRN=n===''?[]:PRN.includes(n)?PRN.filter(x=>x!==n):[...PRN,n];renderPaired();(n?$$('#prpick .avc').find(x=>x.dataset.pr===n):$('#prpick .avc'))?.focus()});
+$('#pairsec').addEventListener('click',e=>{const g=e.target.closest('button[data-prg]');if(g){const G=PRG[+g.dataset.prg];if(G){PRN=[...G.names];renderPaired();$(`#prpick button[data-prg="${g.dataset.prg}"]`)?.focus()}return}const b=e.target.closest('button[data-pr]');if(!b)return;const n=b.dataset.pr;PRN=n===''?[]:PRN.includes(n)?PRN.filter(x=>x!==n):[...PRN,n];renderPaired();(n?$$('#prpick .avc').find(x=>x.dataset.pr===n):$('#prpick .avc'))?.focus()});
 $('#regsec').addEventListener('click',e=>{const b=e.target.closest('button[data-rg]');if(!b)return;const n=b.dataset.rg;RG.x=n===''?[]:RG.x.includes(n)?RG.x.filter(x=>x!==n):[...RG.x,n];renderReg();(n?$$('#rgpick .avc').find(x=>x.dataset.rg===n):$('#rgpick .avc'))?.focus()});
 $('#rgy').addEventListener('change',e=>{RG.y=e.target.value;RG.x=RG.x.filter(x=>x!==RG.y);RG.ev='';renderReg()});
 $('#rgev').addEventListener('change',e=>{RG.ev=e.target.value;renderReg()});$('#rgmod').addEventListener('change',e=>{RG.mod=e.target.value;renderReg()});
