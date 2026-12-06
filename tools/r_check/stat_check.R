@@ -12,7 +12,7 @@
 #  三分類、ex3 兩位測量者連續值）。tool 向量是工具算出的數值。
 # =====================================================================
 
-pkgs <- c("dunn.test", "irr", "pROC", "brant")   # 都是小套件，安裝很快；其他都用 R 內建功能（survival、MASS、nnet 為 R 隨附）
+pkgs <- c("dunn.test", "irr", "pROC", "brant", "ResourceSelection")   # 都是小套件，安裝很快；其他都用 R 內建功能（survival、MASS、nnet 為 R 隨附）
 miss <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
 if (length(miss)) install.packages(miss)
 
@@ -388,6 +388,9 @@ tool <- c(
   "roc_thr2" = 24.85,
   "roc_se2" = 0.575,
   "roc_sp2" = 0.6212121212,
+  "hl_X2" = 10.51575379,
+  "hl_p" = 0.2306745567,
+  "brier" = 0.16474006,
   "roc_cmp_p" = 0.3337036377,
   "roc_ppv1" = 0.325,
   "roc_ppvlo1" = 0.2244595852,
@@ -590,6 +593,8 @@ for (i in 1:6) { add(paste0("lg_b", i - 1), coef(lgf)[i], tol = 1e-5); add(paste
 ll <- as.numeric(logLik(lgf)); ll0 <- as.numeric(logLik(update(lgf, . ~ 1))); nn <- nrow(lgd)
 add("lg_LR", 2 * (ll - ll0)); add("lg_pLR", pchisq(2 * (ll - ll0), 5, lower.tail = FALSE))
 add("lg_nag", (1 - exp(2 * (ll0 - ll) / nn)) / (1 - exp(2 * ll0 / nn))); add("lg_mcf", 1 - ll / ll0)
+safely("hoslem", { hl <- ResourceSelection::hoslem.test(lgf$y, fitted(lgf), g = 10); add("hl_X2", unname(hl$statistic)); add("hl_p", hl$p.value) })
+add("brier", mean((lgf$y - fitted(lgf))^2))
 pp <- fitted(lgf); yy <- lgd$dm
 add("lg_auc", mean(outer(pp[yy == 1], pp[yy == 0], ">") + 0.5 * outer(pp[yy == 1], pp[yy == 0], "==")))
 
