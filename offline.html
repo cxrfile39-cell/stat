@@ -47,7 +47,7 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
   <div class="nojs" id="nojs">⚠ <b>網頁程式目前沒有執行，所以無法上傳與分析。</b>常見原因是用手機的「檔案」App、檔案管理員或郵件附件預覽開啟了這個 HTML 檔，這些預覽不會執行網頁程式。請改用<b>電腦的瀏覽器</b>（Chrome、Edge、Safari、Firefox）開啟這個檔案；在手機上請使用網頁版：<a href="https://cxrfile39-cell.github.io/stat/">https://cxrfile39-cell.github.io/stat/</a></div>
   <h1>Excel 欄位分析器 <small class="offbadge">離線版</small></h1>
   <p class="warnbar" role="note"><b>⚠ 使用提醒</b>此網頁僅供教學與快速瀏覽資料表格使用；如需進行學術研究分析或發表，請使用專業統計軟體（如 R、SAS、SPSS、Stata）進行統計分析。</p>
-  <div class="offnote"><p>你正在使用<b>離線版</b>（版本 2026-12-07 06:11）：不連線到任何外部網站。可讀取 .xlsx 與 .csv（不支援舊版 .xls）；匯出的 Excel 不含圖表圖片，圖表請匯出 HTML 報告。</p><p><button type="button" id="chkbtn">檢查更新</button> <small class="mute">按下後才會連線到 GitHub 比對版本，不會傳送任何資料。</small></p><div id="chkmsg" role="status"></div></div>
+  <div class="offnote"><p>你正在使用<b>離線版</b>（版本 2026-12-07 06:22）：不連線到任何外部網站。可讀取 .xlsx 與 .csv（不支援舊版 .xls）；匯出的 Excel 不含圖表圖片，圖表請匯出 HTML 報告。</p><p><button type="button" id="chkbtn">檢查更新</button> <small class="mute">按下後才會連線到 GitHub 比對版本，不會傳送任何資料。</small></p><div id="chkmsg" role="status"></div></div>
   <nav class="vtabs" aria-label="頁面"><a href="#top" id="tab-tool">分析工具</a><a href="#learn" id="tab-learn">統計分析教學</a></nav>
   <p class="lead tool">上傳 Excel 或 CSV，自動判斷每個欄位是<b>連續變項（continuous variable）</b>或<b>類別變項（categorical variable）</b>並分別分析。可以選一個類別變項當<b>分組</b>，各組並排比較，或只看某個<b>子群</b>；結果可匯出成 Excel 或 HTML 報告。檔案只在你的瀏覽器裡處理，不會上傳。</p>
   <div class="drop tool" id="drop">
@@ -212,6 +212,12 @@ tr.st-no td{color:var(--mute)}
 .mini3{margin-top:12px;min-height:40px;font-size:14.5px}
 @media(max-width:600px){table.aitab thead{display:none}table.aitab tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}table.aitab td{display:block;border:0;padding:3px 0}table.aitab td[data-l]{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:baseline}table.aitab td[data-l]::before{content:attr(data-l);font-size:13px;color:var(--mute)}table.aitab td.aipair{font-weight:700;padding-bottom:6px}}.aiwhy{display:block;color:var(--mute);font-size:13px}
 </style>
+<section class="band tool" id="recsec" style="padding-top:0"><div class="wrap">
+  <h2>變數整理：合併／分割 <small class=en>Recode variables</small></h2>
+  <p class="refline">原始資料常有需要先整理的欄位：複選題寫在同一格、血壓寫成「120/80」、數字帶單位、同一類別有不同寫法、人數太少的類別，或一個類別變項被拆成多個 0／1 欄位。工具會自動偵測並說明原因，也可以手動選擇要合併或分割的變數與方式。套用後新增欄位，原始欄位保留。</p>
+  <div id="recout"></div>
+</div></section>
+
 <section class="band tool" id="advise" style="padding-top:0"><div class="wrap">
   <h2>統計方法建議 <small class=en>Method advisor</small></h2>
   <p class="scope"></p>
@@ -385,7 +391,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 .wftip{margin:6px 0 0!important;font-size:14.5px!important;color:var(--mute)}
 .wflinks{margin:6px 0 0!important;display:flex;flex-wrap:wrap;gap:6px}.wflinks a{font-size:14px;font-weight:600;text-decoration:none;color:var(--hot)!important;background:var(--soft);padding:6px 12px;border-radius:99px}
 @media(max-width:600px){ol.wf>li{grid-template-columns:48px minmax(0,1fr);gap:10px}.wfdot{width:46px;height:46px;border-radius:12px}.wfdot .wfi{width:24px;height:24px}ol.wf>li:not(:last-child)::before{left:23px;top:48px}}
-.prsug{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:6px}.prsug .rgob[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.avc.prgm{border-style:dashed}.aione>summary{font-size:17px;font-weight:700}.aione>.aibox>h3{display:none}.gcard{border-top:1.5px solid var(--line);padding:18px 0 6px}.gcard h3{margin:0 0 10px}.gwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 26px;align-items:start}.gtxt p{margin:0 0 8px}.gtxt ul{margin:0 0 8px;padding-left:1.2em}.gtxt li{margin:4px 0}.gwarn{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:15px}@media(max-width:760px){.gwrap{grid-template-columns:1fr}}.demo{background:var(--card);border-radius:14px;padding:16px 18px;margin:16px 0;border:1.5px solid var(--line)}
+.recsug{border-top:1px solid var(--line);padding:12px 0 4px}.recsug p{margin:0 0 6px}.recrow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:15px}.recrow label{display:inline-flex;gap:4px;align-items:center}.reclog li{margin:6px 0}.reclog .mini2{margin-left:8px}.prsug{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:6px}.prsug .rgob[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.avc.prgm{border-style:dashed}.aione>summary{font-size:17px;font-weight:700}.aione>.aibox>h3{display:none}.gcard{border-top:1.5px solid var(--line);padding:18px 0 6px}.gcard h3{margin:0 0 10px}.gwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 26px;align-items:start}.gtxt p{margin:0 0 8px}.gtxt ul{margin:0 0 8px;padding-left:1.2em}.gtxt li{margin:4px 0}.gwarn{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:15px}@media(max-width:760px){.gwrap{grid-template-columns:1fr}}.demo{background:var(--card);border-radius:14px;padding:16px 18px;margin:16px 0;border:1.5px solid var(--line)}
 .dtag{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--hot);border-radius:99px;padding:2px 10px;margin-bottom:8px}
 .dctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:6px 0 10px;font-size:15px}.dctl select{min-height:40px}.dctl input[type=range]{width:min(260px,70vw);accent-color:var(--hot);vertical-align:middle}
 .dctl button{min-height:40px;font-size:15px}
@@ -683,7 +689,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
     <p class="mute" style="font-size:14px">快速跳到：<a href="#gc-hist">直方圖</a>・<a href="#gc-box">盒鬚圖</a>・<a href="#gc-bar">長條圖</a>・<a href="#gc-sc">散佈圖</a>・<a href="#gc-hm">相關熱圖</a>・<a href="#gc-eb">誤差線圖</a>・<a href="#gc-vio">小提琴圖</a>・<a href="#gc-qq">Q-Q 圖</a>・<a href="#gc-st">堆疊百分比圖</a>・<a href="#gc-pf">剖面圖</a>・<a href="#gc-rs">殘差圖</a>・<a href="#gc-roc">ROC 曲線</a>・<a href="#gc-cal">校準圖</a>・<a href="#gc-km">Kaplan-Meier 曲線</a></p>
 
     <div class="gcard" id="gc-hist"><h3>直方圖與盒鬚圖 <small class=en>Histogram &amp; box plot</small></h3>
-      <div class="gwrap"><div><div class="dctl"><label>變項 <select id="gl-hist"><option>住院天數</option><option>年齡</option><option>BMI</option></select></label></div><div class="fig" style="height:220px;min-height:0"><svg id="gl-hist-svg" role="img" aria-label="直方圖，上方附水平盒鬚圖"></svg></div><p class="dout" id="gl-hist-cap"></p></div>
+      <div class="gwrap"><div><div class="dctl"><label>變項 <select id="gl-hist-v"><option>住院天數</option><option>年齡</option><option>BMI</option></select></label></div><div class="fig" style="height:220px;min-height:0"><svg id="gl-hist-svg" role="img" aria-label="直方圖，上方附水平盒鬚圖"></svg></div><p class="dout" id="gl-hist-cap"></p></div>
       <div class="gtxt"><p><b>回答：</b>一個連續變項的數值怎麼分布？</p><ul>
         <li><b>橫軸</b>是數值，<b>柱子高度</b>是落在這個區間的人數。工具依 Sturges 規則決定柱子數（約 log₂n + 1 個）<sup><a href="#learn-ref-88">88</a></sup>。</li>
         <li>看<b>形狀</b>：對稱的鐘形接近常態；右邊拖長尾巴是<b>右偏</b>（如住院天數、費用），此時平均值會被長尾拉高，描述時改用中位數與 IQR。</li>
@@ -724,7 +730,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
       <p class="gwarn"><b>常見誤讀：</b>變項多時，單純因機率而 p &lt; 0.05 的格子也會變多（20 對中約有 1 對）；熱圖適合探索，不是證據。</p></div></div></div>
 
     <div class="gcard" id="gc-eb"><h3>平均值加誤差線圖 <small class=en>Mean with error bars</small></h3>
-      <div class="gwrap"><div><div class="dctl"><label>誤差線代表 <select id="gl-eb"><option value="ci">95% 信賴區間（CI）</option><option value="se">標準誤（SE）</option><option value="sd">標準差（SD）</option></select></label></div><div class="fig" style="height:240px;min-height:0"><svg id="gl-eb-svg" role="img" aria-label="兩組收縮壓的平均值與誤差線"></svg></div><p class="dout" id="gl-eb-cap"></p></div>
+      <div class="gwrap"><div><div class="dctl"><label>誤差線代表 <select id="gl-eb-v"><option value="ci">95% 信賴區間（CI）</option><option value="se">標準誤（SE）</option><option value="sd">標準差（SD）</option></select></label></div><div class="fig" style="height:240px;min-height:0"><svg id="gl-eb-svg" role="img" aria-label="兩組收縮壓的平均值與誤差線"></svg></div><p class="dout" id="gl-eb-cap"></p></div>
       <div class="gtxt"><p><b>回答：</b>各組的平均值是多少？估計得有多精確？</p><ul>
         <li>點是平均值，線的長度取決於它代表什麼，<b>三者差很多</b>（切換上方選單比較）：<b>SD</b> 描述個體間的差異；<b>SE</b> 與 <b>95% CI</b> 描述平均值這個估計的精確度，樣本越大越短<sup><a href="#learn-ref-2">2</a>,<a href="#learn-ref-83">83</a></sup>。</li>
         <li>圖說一定要寫明誤差線是 SD、SE 還是 95% CI，以及每組的 n<sup><a href="#learn-ref-84">84</a></sup>。</li>
@@ -740,7 +746,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
       <p class="gwarn"><b>常見誤讀：</b>每組人數很少（例如 &lt; 10）時，密度曲線的形狀主要反映平滑方式而不是資料，此時寧可直接畫點。</p></div></div></div>
 
     <div class="gcard" id="gc-qq"><h3>Q-Q 圖 <small class=en>Quantile-quantile plot</small></h3>
-      <div class="gwrap"><div><div class="dctl"><label>變項 <select id="gl-qq"><option>年齡</option><option>住院天數</option><option>BMI</option></select></label></div><div class="fig" style="height:260px;min-height:0"><svg id="gl-qq-svg" role="img" aria-label="常態 Q-Q 圖"></svg></div><p class="dout" id="gl-qq-cap"></p></div>
+      <div class="gwrap"><div><div class="dctl"><label>變項 <select id="gl-qq-v"><option>年齡</option><option>住院天數</option><option>BMI</option></select></label></div><div class="fig" style="height:260px;min-height:0"><svg id="gl-qq-svg" role="img" aria-label="常態 Q-Q 圖"></svg></div><p class="dout" id="gl-qq-cap"></p></div>
       <div class="gtxt"><p><b>回答：</b>資料是否接近常態分布？</p><ul>
         <li>橫軸是「如果資料是常態，第 k 小的值應該在哪」，縱軸是實際標準化後的值。<b>點貼著虛線</b>就接近常態<sup><a href="#learn-ref-5">5</a>,<a href="#learn-ref-91">91</a></sup>。</li>
         <li><b>兩端往上翹成弧形</b>：右偏；<b>兩端往下彎</b>：左偏；<b>呈 S 形、兩端都偏離</b>：尾巴比常態厚（極端值多）。</li>
@@ -853,6 +859,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
   <section id="learn-limits">
     <h2>本工具的限制 <small class=en>Limitations</small></h2>
     <ul>
+      <li>變數整理（合併／分割）新增的欄位只存在於目前的頁面，重新上傳檔案或換工作表後會消失；自動偵測只依欄位內容的規則判斷（分隔符號、「數字／數字」、數字加單位、大小寫或同義寫法、人數少於 5 的類別、名稱前綴相同且互斥的 0／1 欄位），可能漏判或誤判，套用前請確認。「擷取數字」只取每格的第一個數字，「&lt;0.5」會記為 0.5。</li>
       <li>除了「配對與重複測量」區塊，其他檢定都假設各筆資料彼此獨立（independent observations）；同一人的重複測量請放在不同欄位（寬格式），用「配對與重複測量」分析，不要放在同一欄當作不同的人。</li>
       <li>配對與重複測量只納入每次都有資料的受試者（完整配對），不支援長格式資料；組別 × 時間的交互作用（混合設計 ANOVA）、線性混合模型（linear mixed model）與廣義估計方程式（GEE）沒有提供。</li>
       <li>迴歸分析提供線性迴歸（linear regression）、二元、多類別與序位邏輯斯迴歸（binary／multinomial／ordinal logistic regression），類別依變項最多 10 個類別，數值依變項要是 3–10 個整數值（例如 1–5 分）才能選序位模型，只使用所有變項都有資料的受試者（complete-case analysis，不做缺失值插補）；沒有交互作用項、非線性項（如平方項、樣條）、變項篩選（stepwise）與 Poisson 迴歸（Poisson regression）；Cox 迴歸請用「存活分析」區塊。</li>
@@ -971,6 +978,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
       <li id="learn-ref-89">Pocock SJ, Clayton TC, Altman DG. Survival plots of time-to-event outcomes in clinical trials: good practice and pitfalls. <i>Lancet</i>. 2002;359(9318):1686–1689. <a href="https://pubmed.ncbi.nlm.nih.gov/12020548/">PMID: 12020548</a></li>
       <li id="learn-ref-90">Austin PC, Steyerberg EW. Graphical assessment of internal and external calibration of logistic regression models by using loess smoothers. <i>Stat Med</i>. 2014;33(3):517–535. <a href="https://pubmed.ncbi.nlm.nih.gov/24002997/">PMID: 24002997</a></li>
       <li id="learn-ref-91">Wilk MB, Gnanadesikan R. Probability plotting methods for the analysis of data. <i>Biometrika</i>. 1968;55(1):1–17. <a href="https://doi.org/10.1093/biomet/55.1.1">doi:10.1093/biomet/55.1.1</a></li>
+      <li id="learn-ref-92">Altman DG, Royston P. The cost of dichotomising continuous variables. <i>BMJ</i>. 2006;332(7549):1080. <a href="https://pubmed.ncbi.nlm.nih.gov/16675816/">PMID: 16675816</a></li>
     </ol>
     <p class="mute" style="font-size:14px">期刊文獻書目資料經 PubMed 與出版者頁面核對；軟體文件（38–47、61、71、74）連結至 CRAN、IBM 與 SAS 官方頁面。本頁為教學整理，不能取代統計專業諮詢。</p>
   </section>
@@ -1009,7 +1017,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 
 <script>
 {
-const APPVER={"v": "202612070611", "date": "2026-12-07 06:11", "notes": [{"date": "2026-12-07 06:11", "text": "二元變項的預設事件值更聰明：除了 1／是／陽性，也辨識惡性、死亡、case、abnormal 等；若另一個值是 0／否／陰性／良性／正常／存活／對照等，就以另一個值為事件（邏輯斯迴歸、存活分析、ROC 共用）"}, {"date": "2026-12-07 06:10", "text": "ROC 曲線：「實際狀態」選單依欄位名稱把可能的金標準欄位排在最前面並分組標示；檢驗數值也把名稱像分數、指數、濃度、marker 的欄位排前面並以虛線框標示"}, {"date": "2026-12-07 06:08", "text": "存活分析：追蹤時間與事件的下拉選單依欄位名稱把可能的欄位排在最前面並分組標示；名稱含 censor／設限的欄位自動以 0 為事件並提醒確認"}, {"date": "2026-12-07 06:06", "text": "存活分析：「存活率的時間點 t」旁附上填寫說明（單位、常見填法、預設值），t 超過最長追蹤時間或風險人數太少時會提醒；教學頁新增「特定時間點的存活率」小節"}, {"date": "2026-12-07 06:03", "text": "配對與重複測量：依欄位名稱（_3月、前測／後測、T1／T2、基線等）自動找出可能是同一指標的重複測量欄位，排在最前面並可一鍵依時間順序選入；迴歸分析：類別參考組與依變項類別改以完整資料為準，依變項某類在完整資料中沒有人時自動略過並說明，無法估計時列出各變項缺失人數、參數數目與建議做法"}, {"date": "2026-12-07 05:36", "text": "統計方法建議：選 2 個以上變項時，除了兩兩組合，也會列出每個變項各自的描述方式（可展開或收合）"}, {"date": "2026-12-07 05:33", "text": "教學頁「各種圖怎麼看」改版：14 種圖都即時用範例資料畫出工具實際的圖，逐一說明回答什麼問題、怎麼看、常見誤讀與從圖上讀出的數值，並新增 11 篇參考文獻；修正所有下拉選單選完後又再彈出、要點選單外才會收起的問題"}, {"date": "2026-12-07 01:09", "text": "R 核對更新：加入 Hosmer-Lemeshow 檢定與 Brier 分數後共 232 項，全部與 R 4.6.2 一致"}, {"date": "2026-12-06 23:13", "text": "頁尾新增技術說明：本工具以 JavaScript 撰寫、在瀏覽器中執行，統計計算為自行實作並已與 R 核對"}, {"date": "2026-12-06 22:32", "text": "二元邏輯斯迴歸新增校準度評估：Hosmer-Lemeshow 適合度檢定、校準圖與 Brier 分數，附 R／SAS／SPSS；教學頁新增說明；「本工具的限制」中存活分析的部分改寫為逐項詳細說明"}]};/*APPVER*/
+const APPVER={"v": "202612070622", "date": "2026-12-07 06:22", "notes": [{"date": "2026-12-07 06:22", "text": "新增「變數整理：合併／分割」：自動偵測複選題、一格兩個數字（如 120/80）、數字帶單位、同一類別不同寫法、人數太少的類別、被拆成多個 0／1 的類別變項，說明原因並一鍵套用；也可手動分割（複選題、兩個數字、擷取數字、連續變項依切點或等分分組）或合併（類別合併、多欄合成任一／全部／個數／總和／平均／類別），附 R 程式碼並可移除；修正教學頁「各種圖怎麼看」快速連結會跳回分析工具的問題"}, {"date": "2026-12-07 06:11", "text": "二元變項的預設事件值更聰明：除了 1／是／陽性，也辨識惡性、死亡、case、abnormal 等；若另一個值是 0／否／陰性／良性／正常／存活／對照等，就以另一個值為事件（邏輯斯迴歸、存活分析、ROC 共用）"}, {"date": "2026-12-07 06:10", "text": "ROC 曲線：「實際狀態」選單依欄位名稱把可能的金標準欄位排在最前面並分組標示；檢驗數值也把名稱像分數、指數、濃度、marker 的欄位排前面並以虛線框標示"}, {"date": "2026-12-07 06:08", "text": "存活分析：追蹤時間與事件的下拉選單依欄位名稱把可能的欄位排在最前面並分組標示；名稱含 censor／設限的欄位自動以 0 為事件並提醒確認"}, {"date": "2026-12-07 06:06", "text": "存活分析：「存活率的時間點 t」旁附上填寫說明（單位、常見填法、預設值），t 超過最長追蹤時間或風險人數太少時會提醒；教學頁新增「特定時間點的存活率」小節"}, {"date": "2026-12-07 06:03", "text": "配對與重複測量：依欄位名稱（_3月、前測／後測、T1／T2、基線等）自動找出可能是同一指標的重複測量欄位，排在最前面並可一鍵依時間順序選入；迴歸分析：類別參考組與依變項類別改以完整資料為準，依變項某類在完整資料中沒有人時自動略過並說明，無法估計時列出各變項缺失人數、參數數目與建議做法"}, {"date": "2026-12-07 05:36", "text": "統計方法建議：選 2 個以上變項時，除了兩兩組合，也會列出每個變項各自的描述方式（可展開或收合）"}, {"date": "2026-12-07 05:33", "text": "教學頁「各種圖怎麼看」改版：14 種圖都即時用範例資料畫出工具實際的圖，逐一說明回答什麼問題、怎麼看、常見誤讀與從圖上讀出的數值，並新增 11 篇參考文獻；修正所有下拉選單選完後又再彈出、要點選單外才會收起的問題"}, {"date": "2026-12-07 01:09", "text": "R 核對更新：加入 Hosmer-Lemeshow 檢定與 Brier 分數後共 232 項，全部與 R 4.6.2 一致"}, {"date": "2026-12-06 23:13", "text": "頁尾新增技術說明：本工具以 JavaScript 撰寫、在瀏覽器中執行，統計計算為自行實作並已與 R 核對"}]};/*APPVER*/
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MISS=new Set(['','na','n/a','nan','null','none','.','-','—','missing','缺失','無資料','#n/a']);
@@ -1017,16 +1025,16 @@ const TL={cont:'連續 Continuous',cat:'類別 Categorical',skip:'排除 Exclude
 const GC=['#ff2e7e','#1f8fbf','#e8a317','#23a26d','#7d5cf5','#e0642c','#3fb8c9','#b04f8a'];
 let wb=null,fname='',cols=[],N=0,ALL=[],src='',group='',sub='',t1g='',sel=new Set,mode='cmp',gvars=[],GV=null,gsel=new Map;
 const EX={cont:[],cat:[],catHead:[],ac:[],cc:[],kc:[],pr:[],rg:[],sv:[],rc:[]};
-const DEF={adv:{sc:0,hm:0,eb:0,vi:0,qq:0,st:0},sec:{ov:1,ai:1,t1:1,cont:1,cat:1,pr:1,rg:1,sv:1,rc:1,adv:1},t1:{p:1,es:1,adj:'none'},st:{n:1,miss:1,mean:1,sd:1,med:1,iqr:1,range:1,sk:0,out:0,sw:1,ph:1},fig:{cf:1,kf:1,ksum:1,note:0}};
+const DEF={adv:{sc:0,hm:0,eb:0,vi:0,qq:0,st:0},sec:{ov:1,rec:1,ai:1,t1:1,cont:1,cat:1,pr:1,rg:1,sv:1,rc:1,adv:1},t1:{p:1,es:1,adj:'none'},st:{n:1,miss:1,mean:1,sd:1,med:1,iqr:1,range:1,sk:0,out:0,sw:1,ph:1},fig:{cf:1,kf:1,ksum:1,note:0}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let SH=clone(DEF);
 try{const s=JSON.parse(localStorage.getItem('xa-show-v1')||'null');if(s)for(const g in DEF)Object.assign(SH[g],s[g]||{})}catch{}
 const saveSH=()=>{try{localStorage.setItem('xa-show-v1',JSON.stringify(SH))}catch{}};
-const OPTS=[['opt2',[['顯示區塊',[['sec.ov','資料概覽'],['sec.ai','統計方法建議'],['sec.t1','描述統計總表'],['sec.cont','連續變項 Continuous'],['sec.cat','類別變項 Categorical'],['sec.pr','配對與重複測量'],['sec.rg','迴歸分析'],['sec.sv','存活分析'],['sec.rc','ROC 曲線'],['sec.adv','進階圖表']]],['總表',[['t1.p','p 值欄（有分組時）'],['t1.es','效果量欄（有分組時）']]]]],
+const OPTS=[['opt2',[['顯示區塊',[['sec.ov','資料概覽'],['sec.rec','變數整理（合併／分割）'],['sec.ai','統計方法建議'],['sec.t1','描述統計總表'],['sec.cont','連續變項 Continuous'],['sec.cat','類別變項 Categorical'],['sec.pr','配對與重複測量'],['sec.rg','迴歸分析'],['sec.sv','存活分析'],['sec.rc','ROC 曲線'],['sec.adv','進階圖表']]],['總表',[['t1.p','p 值欄（有分組時）'],['t1.es','效果量欄（有分組時）']]]]],
   ['opt3',[['連續變項卡片',[['fig.cf','圖（直方圖／盒鬚圖）'],['st.n','有效 n'],['st.miss','缺失'],['st.mean','平均'],['st.sd','標準差'],['st.med','中位數'],['st.iqr','IQR'],['st.range','最小 – 最大'],['st.sk','偏態'],['st.out','離群值'],['st.sw','Shapiro-Wilk 常態檢定'],['st.ph','事後比較（3 組以上）']]],
     ['類別變項卡片',[['fig.kf','長條圖'],['fig.ksum','摘要數字（n、缺失、類別數、眾數）']]],['其他',[['fig.note','卡片下方的說明文字']]]]]];
 function renderOpts(){for(const [id,gs] of OPTS)$('#'+id).innerHTML=gs.map(([t,it])=>`<fieldset><legend>${t}</legend>${it.map(([k,l])=>{const [a,b]=k.split('.');return `<label class=ck><input type=checkbox data-s="${k}"${SH[a][b]?' checked':''}>${l}</label>`}).join('')}</fieldset>`).join('')}
-const SEC={ov:'#ov',ai:'#advise',t1:'#t1sec',cont:'#contsec',cat:'#catsec',pr:'#pairsec',rg:'#regsec',sv:'#survsec',rc:'#rocsec',adv:'#adv'};
+const SEC={ov:'#ov',rec:'#recsec',ai:'#advise',t1:'#t1sec',cont:'#contsec',cat:'#catsec',pr:'#pairsec',rg:'#regsec',sv:'#survsec',rc:'#rocsec',adv:'#adv'};
 const applySec=()=>{for(const k in SEC)$(SEC[k]).hidden=!SH.sec[k]};
 function renderVlist(){
   $('#vlist').innerHTML=cols.map((c,i)=>`<div class=vr data-n="${esc(c.name.toLowerCase())}"><label class=ck><input type=checkbox data-v="${i}"${c.show?' checked':''}><span>${esc(c.name)}${c.type==='skip'?`<small class=why>${c.why&&c.auto==='skip'?'自動排除：'+esc(c.why)+'。':'已設為排除。'}勾選即可改為${c.numShare>=.95?'連續':'類別'}並分析。</small>`:''}</span></label><select class="ty ${c.type}" data-i="${i}" aria-label="${esc(c.name)} 的類型">${Object.entries(TL).map(([k,l])=>`<option value="${k}"${k===c.type?' selected':''}>${l}${k===c.auto?'（自動）':''}</option>`).join('')}</select></div>`).join('');
@@ -1784,6 +1792,81 @@ function loadRows(rows,label){
   FCACHE.clear();N=body.length;ALL=[...Array(N).keys()];src=label;group='';sub='';t1g='';sel=new Set;mode='cmp';gvars=[];GV=null;gsel=new Map;renderAll();
 }
 
+/* ---------- 變數整理：合併／分割 ---------- */
+let RECLOG=[];const REC={op:'multi',c:'',d:',',cuts:'',k:'',lv:[],lab:'其他',cs:[],how:'any',nm:''};
+const rDQ=s=>JSON.stringify(String(s)),rCol=n=>/^[A-Za-z.][A-Za-z0-9._]*$/.test(n)?`d$${n}`:`d[[${rDQ(n)}]]`;
+const isPosV=v=>v!==null&&(POSL.includes(String(v))||toNum(v)===1),isNegV=v=>v!==null&&(NEGL.test(String(v))||toNum(v)===0);
+const recName=b=>{let n=b,k=2;while(cols.some(c=>c.name===n))n=`${b}_${k++}`;return n};
+const SYN=[['男','男性','m','male','man','boy'],['女','女性','f','female','woman','girl'],['是','有','yes','y','true','陽性','positive','+'],['否','無','沒有','no','n','false','陰性','negative','-']];
+const normKey=s=>{const t=String(s).normalize('NFKC').trim().toLowerCase().replace(/\s+/g,'');const g=SYN.find(a=>a.includes(t));return g?'§'+g[0]:t};
+const DELIMS=[[',','逗號（,）'],['，','全形逗號（，）'],[';','分號（;）'],['；','全形分號（；）'],['、','頓號（、）'],['|','直線（|）'],['/','斜線（/）'],['+','加號（+）']];
+const splitItems=(v,d)=>String(v).split(d==='auto'?/[,，;；、|\/+]/:d).map(x=>x.trim()).filter(Boolean);
+const PAIR_RE=/^\s*(-?\d+(?:\.\d+)?)\s*[\/xX×*]\s*(-?\d+(?:\.\d+)?)\s*$/,UNIT_RE=/^\s*[<>≤≥~約]?\s*(-?\d+(?:\.\d+)?)\s*[^\d\s].*$/;
+const recKey=o=>({rare:'lv',merge:'lv',combine:'oh',onehot:'oh'}[o.kind]||o.kind)+':'+(o.cs?[...o.cs].sort().join('|'):o.c);
+function recDetect(){const out=[],A=ALL;
+  for(const c of cols){if(c.derivedFrom)continue;const vals=A.map(i=>c.raw[i]).filter(v=>v!==null),n=vals.length;if(n<5)continue;const sv=vals.map(String);
+    if(c.numShare<.95){
+      const pr=sv.filter(s=>PAIR_RE.test(s)).length;if(pr>=n*.8){const ex=sv.find(s=>PAIR_RE.test(s));out.push({c:c.name,kind:'pair',d:'/',title:'一格裡有兩個數字',why:`${Math.round(pr/n*100)}% 的值是「數字／數字」的形式（例如「${esc(ex)}」），像收縮壓／舒張壓。寫在同一格時，工具只能當成文字類別，無法計算平均或做檢定；分割成兩個數值欄位後才能分析。`});continue}
+      const un=sv.filter(s=>UNIT_RE.test(s)&&!PAIR_RE.test(s)).length;if(un>=n*.6&&un>0){const ex=sv.filter(s=>UNIT_RE.test(s)&&!Number.isFinite(toNum(s))).slice(0,2);if(ex.length){out.push({c:c.name,kind:'unit',title:'數字後面帶單位或符號',why:`${Math.round(un/n*100)}% 的值以數字開頭但帶有文字或符號（例如「${ex.map(esc).join('」「')}」），工具無法當成數字分析。擷取數字後會變成連續變項；「&lt;0.5」這類值會記為 0.5，請自行確認是否合適。`});continue}}
+      for(const [d,dl] of DELIMS){const has=sv.filter(s=>s.includes(d)&&!(d==='/'&&PAIR_RE.test(s))),items=new Map;if(has.length<Math.max(2,n*.05))continue;
+        sv.forEach(s=>splitItems(s,d).forEach(x=>items.set(x,(items.get(x)||0)+1)));const uv=new Set(sv).size;
+        if(items.size>=2&&items.size<=30&&items.size<uv){out.push({c:c.name,kind:'multi',d,title:'看起來是複選題',why:`${Math.round(has.length/n*100)}% 的值含${dl}（例如「${esc(has[0])}」），拆開後共有 ${items.size} 個不同的選項，但組合出 ${uv} 種不同的值。整格當成一個類別時，「A${d}B」和「A」會被當成兩個無關的類別；分割成每個選項一個 0／1 欄位，才能分別統計每個選項的比例。`});break}}}
+    if(c.type==='cat'){const fr=freq(c,A);
+      const gk=new Map;fr.forEach(([l,k])=>{const key=normKey(l);if(!gk.has(key))gk.set(key,[]);gk.get(key).push([l,k])});const dup=[...gk.values()].filter(g=>g.length>1);
+      if(dup.length){out.push({c:c.name,kind:'spell',groups:dup,title:'同一類別有不同寫法',why:`${dup.map(g=>g.map(([l,k])=>`「${esc(l)}」${k}`).join('、')).join('；')}：只差在大小寫、空白、全形半形或同義寫法，工具會把它們當成不同類別，造成類別變多、每類人數變少。建議合併成同一種寫法。`});continue}
+      const rare=fr.filter(([,k])=>k<5);if(fr.length>=3&&rare.length){out.push({c:c.name,kind:'rare',lv:rare.map(x=>x[0]),title:'有人數很少的類別',why:`${rare.map(([l,k])=>`「${esc(l)}」只有 ${k} 人`).join('、')}（共 ${fr.length} 類）。人數太少的類別會讓卡方檢定的期望次數不足、迴歸係數不穩定或無法估計<sup><a href="#learn-ref-8">8</a></sup>。可以合併成「其他」，或併入意義相近的類別。`})}}}
+  /* one-hot：多個 0/1 欄位、名稱前綴相同、每人最多一個為 1 */
+  const bins=cols.filter(c=>!c.derivedFrom&&c.type==='cat'&&freq(c,ALL).length<=2&&c.raw.every(v=>v===null||isPosV(v)||isNegV(v))),pg=new Map;
+  bins.forEach(c=>{const m=c.name.match(/^(.+?)[_\-.\s:：]+(.+)$/);if(m){if(!pg.has(m[1]))pg.set(m[1],[]);pg.get(m[1]).push(c)}});
+  for(const [p,cs] of pg){if(cs.length<2)continue;let ok=0,tot=0;for(const i of ALL){const v=cs.map(c=>c.raw[i]);if(v.some(x=>x===null))continue;tot++;if(v.filter(isPosV).length<=1)ok++}
+    if(tot>=5&&ok>=tot*.95)out.push({cs:cs.map(c=>c.name),c:cs[0].name,kind:'onehot',prefix:p,title:'多個 0／1 欄位其實是同一個類別變項',why:`${cs.map(c=>`「${esc(c.name)}」`).join('、')} 名稱開頭相同（「${esc(p)}」），而且 ${Math.round(ok/tot*100)}% 的人最多只有一欄為 1，看起來是把一個類別變項拆成虛擬變項（dummy／one-hot）。合併成一個類別變項後，才能做卡方檢定、分組比較或放進迴歸當一個變項。`})}
+  return out.filter(s=>!RECLOG.some(L=>L.key===recKey(s)))}
+function recApply(o){const A=ALL,src=cols.find(c=>c.name===o.c),add=[],R=[];let desc='';
+  const mk=(name,raw,from)=>{const c={name:recName(name),raw,derivedFrom:from};profile(c);add.push(c);return c};
+  if(o.kind==='multi'){const items=new Map;A.forEach(i=>{if(src.raw[i]!==null)splitItems(src.raw[i],o.d).forEach(x=>items.set(x,(items.get(x)||0)+1))});const L=[...items.keys()].sort((a,b)=>items.get(b)-items.get(a));
+    const nm=L.map(l=>mk(`${src.name}_${l}`,src.raw.map(v=>v===null?null:splitItems(v,o.d).includes(l)?1:0),src.name).name);desc=`分割「${src.name}」（以「${o.d}」分隔）→ ${nm.length} 個 0／1 欄位：${nm.join('、')}`;
+    R.push(`# ${desc}`,`sp <- lapply(strsplit(as.character(${rCol(src.name)}), ${o.d==='auto'?'"[,，;；、|/+]"':rDQ(o.d)}${o.d==='auto'?'':', fixed = TRUE'}), trimws)`,...L.map((l,k)=>`${rCol(nm[k])} <- ifelse(is.na(${rCol(src.name)}), NA, as.integer(sapply(sp, function(v) ${rDQ(l)} %in% v)))`))}
+  else if(o.kind==='pair'){const a=[],b=[];src.raw.forEach(v=>{const m=v===null?null:String(v).match(PAIR_RE);a.push(m?+m[1]:null);b.push(m?+m[2]:null)});const bp=/血壓|bp|blood/i.test(src.name),n1=mk(o.n1||(bp?`${src.name}_收縮壓`:`${src.name}_1`),a,src.name).name,n2=mk(o.n2||(bp?`${src.name}_舒張壓`:`${src.name}_2`),b,src.name).name;
+    desc=`分割「${src.name}」→ 兩個數值欄位：${n1}、${n2}`;R.push(`# ${desc}`,`m <- regmatches(as.character(${rCol(src.name)}), regexec("^\\\\s*(-?[0-9.]+)\\\\s*[/xX*]\\\\s*(-?[0-9.]+)\\\\s*$", as.character(${rCol(src.name)})))`,`${rCol(n1)} <- as.numeric(sapply(m, function(x) if (length(x) == 3) x[2] else NA))`,`${rCol(n2)} <- as.numeric(sapply(m, function(x) if (length(x) == 3) x[3] else NA))`)}
+  else if(o.kind==='unit'){const nm=mk(`${src.name}_數值`,src.raw.map(v=>{if(v===null)return null;if(typeof v==='number')return v;const m=String(v).match(/-?\d+(?:\.\d+)?/);return m?+m[0]:null}),src.name).name;
+    desc=`擷取「${src.name}」的數字 → ${nm}`;R.push(`# ${desc}（取每格第一個數字；「<0.5」記為 0.5）`,`x <- as.character(${rCol(src.name)}); x[is.na(x)] <- ""; m <- regexpr("-?[0-9]+(\\\\.[0-9]+)?", x)`,`${rCol(nm)} <- NA_real_; ${rCol(nm)}[m > 0] <- as.numeric(regmatches(x, m))`)}
+  else if(o.kind==='cut'){const cuts=o.cuts;const lab=x=>{if(!Number.isFinite(x))return null;let k=0;while(k<cuts.length&&x>=cuts[k])k++;return k===0?`<${fmt(cuts[0])}`:k===cuts.length?`≥${fmt(cuts[k-1])}`:`${fmt(cuts[k-1])}–<${fmt(cuts[k])}`};
+    const nm=mk(o.nm||`${src.name}_分組`,src.raw.map(v=>lab(toNum(v))),src.name);const ordL=[`<${fmt(cuts[0])}`,...cuts.slice(1).map((c,k)=>`${fmt(cuts[k])}–<${fmt(c)}`),`≥${fmt(cuts[cuts.length-1])}`];nm.order=new Map(ordL.map((l,k)=>[l,k]));
+    desc=`「${src.name}」依切點 ${cuts.map(fmt).join('、')} 分組 → ${nm.name}（每組含下限、不含上限）`;R.push(`# ${desc}`,`${rCol(nm.name)} <- cut(${rCol(src.name)}, breaks = c(-Inf, ${cuts.join(', ')}, Inf), right = FALSE, labels = c(${ordL.map(rDQ).join(', ')}))`)}
+  else if(o.kind==='merge'||o.kind==='rare'||o.kind==='spell'){const map=new Map;if(o.kind==='spell')o.groups.forEach(g=>{const top=[...g].sort((a,b)=>b[1]-a[1])[0][0];g.forEach(([l])=>map.set(l,top))});else o.lv.forEach(l=>map.set(l,o.lab||'其他'));
+    const nm=mk(o.nm||`${src.name}_合併`,src.raw.map(v=>v===null?null:map.has(String(v))?map.get(String(v)):(typeof v==='number'?v:String(v))),src.name).name;
+    const pairs=[...map].filter(([a,b])=>a!==b);desc=`合併「${src.name}」的類別（${pairs.map(([a,b])=>`${a} → ${b}`).join('、')}）→ ${nm}`;
+    R.push(`# ${desc}`,`${rCol(nm)} <- as.character(${rCol(src.name)})`,...[...new Set(pairs.map(p=>p[1]))].map(t=>`${rCol(nm)}[${rCol(nm)} %in% c(${pairs.filter(p=>p[1]===t).map(p=>rDQ(p[0])).join(', ')})] <- ${rDQ(t)}`))}
+  else if(o.kind==='combine'||o.kind==='onehot'){const cs=o.cs.map(n=>cols.find(c=>c.name===n)).filter(Boolean),how=o.kind==='onehot'?'cat':o.how,pre=o.prefix||'';
+    const strip=n=>pre&&n.startsWith(pre)?n.slice(pre.length).replace(/^[_\-.\s:：]+/,''):n;
+    const raw=ALL.map(i=>{const v=cs.map(c=>c.raw[i]);if(how==='any'){if(v.some(isPosV))return 1;return v.some(x=>x===null)?null:0}if(how==='all'){if(v.some(x=>x!==null&&!isPosV(x)))return 0;return v.some(x=>x===null)?null:1}
+      if(how==='cnt'){if(v.some(x=>x===null))return null;return v.filter(isPosV).length}
+      if(how==='sum'||how==='mean'){const x=v.map(toNum);if(x.some(z=>!Number.isFinite(z)))return null;const s=x.reduce((a,b)=>a+b,0);return how==='sum'?s:+(s/x.length).toFixed(6)}
+      if(how==='cat'){if(v.some(x=>x===null))return null;const k=cs.filter((c,j)=>isPosV(v[j]));return k.length===0?'無':k.length===1?strip(k[0].name):'多於一項'}return null});
+    const base=o.nm||(o.kind==='onehot'?pre:`${cs.map(c=>c.name).join('+')}_${{any:'任一',all:'全部',cnt:'個數',sum:'總和',mean:'平均',cat:'類別'}[how]}`);const nm=mk(base,raw,cs.map(c=>c.name).join('、')).name;
+    const HN={any:'任一為是（OR）',all:'全部為是（AND）',cnt:'為是的個數',sum:'加總',mean:'平均',cat:'合併成一個類別變項'}[how];desc=`合併 ${cs.map(c=>c.name).join('、')}（${HN}）→ ${nm}`;
+    const V=`d[, c(${cs.map(c=>rDQ(c.name)).join(', ')})]`;R.push(`# ${desc}`,`v <- ${V}`);
+    if(how==='sum'||how==='mean')R.push(`${rCol(nm)} <- ${how==='sum'?'rowSums':'rowMeans'}(sapply(v, as.numeric))   # 任一缺失則為 NA，與工具相同`);
+    else{R.push(`pos <- sapply(v, function(x) as.character(x) %in% ${rDQ('1')} | as.character(x) %in% c(${POSL.filter(x=>x!=='1').slice(0,8).map(rDQ).join(', ')}))`,`pos[is.na(as.matrix(v))] <- NA`);
+      if(how==='any')R.push(`${rCol(nm)} <- ifelse(rowSums(pos, na.rm = TRUE) > 0, 1L, ifelse(rowSums(is.na(pos)) > 0, NA, 0L))`);
+      else if(how==='all')R.push(`${rCol(nm)} <- ifelse(rowSums(!pos, na.rm = TRUE) > 0, 0L, ifelse(rowSums(is.na(pos)) > 0, NA, 1L))`);
+      else if(how==='cnt')R.push(`${rCol(nm)} <- rowSums(pos)   # 任一缺失則為 NA`);
+      else R.push(`k <- rowSums(pos); nm <- sub(${rDQ('^'+pre.replace(/[.*+?^${}()|[\]\\]/g,'\\\\$&')+'[_.: -]*')}, "", colnames(v))`,`${rCol(nm)} <- ifelse(is.na(k), NA, ifelse(k == 0, "無", ifelse(k > 1, "多於一項", nm[max.col(pos, ties.method = "first")])))`)}}
+  if(!add.length)return;const at=cols.indexOf(src)+1;cols.splice(at>0?at:cols.length,0,...add);FCACHE.clear();RECLOG.push({desc,names:add.map(c=>c.name),r:R.join('\n'),key:recKey(o)});renderAll();status(`已新增 ${add.length} 個欄位：${add.map(c=>c.name).join('、')}`)}
+function recUndo(k){const L=RECLOG[k];if(!L)return;const rm=new Set(L.names);cols=cols.filter(c=>!rm.has(c.name));RECLOG.splice(k,1);FCACHE.clear();renderAll()}
+function renderRec(){const box=$('#recout');if(!box)return;const S=recDetect();window.__recS=S;const opt=(arr,cur)=>arr.map(([v,t])=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(t)}</option>`).join('');
+  const all=cols.filter(c=>c.nValid),cont=all.filter(c=>c.type==='cont'),cat=all.filter(c=>c.type==='cat'),txt=all.filter(c=>c.type!=='cont');
+  let h=S.length?`<div class=aibox><h3>自動偵測：可能需要整理的變數（${S.length}）</h3><ul class=facts><li>依欄位內容判斷，套用後會<b>新增</b>欄位，原始欄位保留不變；新欄位可在所有分析中使用，也可隨時移除。</li></ul>${S.map((s,k)=>`<div class=recsug><p><b>${esc(s.kind==='onehot'?s.cs.join('、'):s.c)}</b>：${s.title}</p><p class=mute>${s.why}</p>${s.kind==='rare'?`<p class=recrow><span>合併這些類別：</span>${s.lv.map(l=>`<label><input type=checkbox data-rsl="${k}" value="${esc(l)}" checked> ${esc(l)}</label>`).join('')}<label>成為 <input data-rsn="${k}" value="其他" style="width:7em"></label></p>`:''}<button type="button" class="mini3" data-rsa="${k}">${{pair:'分割成兩個數值欄位',unit:'擷取數字成新欄位',multi:'分割成每個選項一個 0／1 欄位',spell:'合併不同寫法',rare:'合併勾選的類別',onehot:'合併成一個類別變項'}[s.kind]}</button></div>`).join('')}</div>`:`<div class=aibox><h3>自動偵測</h3><p class=empty>沒有發現明顯需要分割或合併的變數。仍可用下方的手動工具。</p></div>`;
+  const O=REC.op,cOf=O==='cut'?cont:O==='merge'?cat:O==='combine'?all:txt;if(!cOf.some(c=>c.name===REC.c))REC.c=cOf[0]?cOf[0].name:'';const sc=cols.find(c=>c.name===REC.c);
+  h+=`<div class=aibox><h3>手動合併／分割</h3><div class="rgctl"><label>方式 <select id="rec-op">${opt([['multi','分割：複選題 → 每個選項一個 0／1 欄位'],['pair','分割：一格兩個數字（如 120/80）'],['unit','分割：擷取數字（去掉單位或符號）'],['cut','分割：連續變項依切點分組'],['merge','合併：把幾個類別併成一類'],['combine','合併：多個欄位合成一個']],O)}</select></label>`;
+  if(O!=='combine')h+=`<label>欄位 <select id="rec-c">${opt(cOf.map(c=>[c.name,c.name]),REC.c)}</select></label>`;
+  if(O==='multi')h+=`<label>分隔符號 <select id="rec-d">${opt([['auto','自動（, ， ; ； 、 | / +）'],...DELIMS],REC.d)}</select></label>`;
+  if(O==='cut'){const d=sc?desc(numIx(sc,ALL)):null;h+=`<label>切點 <input id="rec-cuts" value="${esc(REC.cuts)}" placeholder="${d?`例如 ${fmt(d.q1)}, ${fmt(d.med)}, ${fmt(d.q3)}`:'例如 18.5, 24, 27'}" style="width:12em"></label><label>或等分成 <select id="rec-k">${opt([['','—'],['2','2 組（中位數）'],['3','3 組（三分位）'],['4','4 組（四分位）'],['5','5 組（五分位）']],REC.k)}</select></label>`}
+  if(O==='merge'&&sc){const fr=freq(sc,ALL);REC.lv=REC.lv.filter(l=>fr.some(f=>f[0]===l));h+=`</div><p class=recrow><span>勾選要合併的類別：</span>${fr.map(([l,k])=>`<label><input type=checkbox class=rec-lv value="${esc(l)}"${REC.lv.includes(l)?' checked':''}> ${esc(l)} <small class=mute>${k}</small></label>`).join('')}<label>合併後的名稱 <input id="rec-lab" value="${esc(REC.lab)}" style="width:8em"></label></p><div class="rgctl">`}
+  if(O==='combine'){REC.cs=REC.cs.filter(n=>all.some(c=>c.name===n));h+=`<label>合併方式 <select id="rec-how">${opt([['any','任一為是（OR）→ 0／1'],['all','全部為是（AND）→ 0／1'],['cnt','為是的個數'],['sum','數值加總（如量表總分）'],['mean','數值平均'],['cat','0／1 欄位合成一個類別變項']],REC.how)}</select></label></div><div class="avpick" id="rec-cs">${all.map(c=>`<button type="button" class="avc ${c.type}" data-rcs="${esc(c.name)}" aria-pressed="${REC.cs.includes(c.name)}">${esc(c.name)}</button>`).join('')}</div><div class="rgctl">`}
+  h+=`<label>新欄位名稱 <input id="rec-nm" value="${esc(REC.nm)}" placeholder="自動命名" style="width:10em"></label><button type="button" class="mini3" id="rec-go" style="margin-top:0">套用</button></div><p class="note">${{multi:'把「A, B」這類複選答案拆開，每個選項新增一個欄位（有選 = 1，沒選 = 0，原本空白 = 缺失）。',pair:'把「120/80」拆成兩個數值欄位（第一個數字、第二個數字），也接受 x、×、* 分隔。',unit:'取出每格的第一個數字，例如「65 kg」→ 65、「&lt;0.5」→ 0.5、「3.2 mg/dL」→ 3.2。',cut:'依切點把連續變項分成幾組，每組包含下限、不包含上限（例如切點 18.5, 24 → &lt;18.5、18.5–&lt;24、≥24）。等分則依四分位數等切點，讓各組人數相近。切成組別會損失資訊，除非有臨床上公認的切點，分析時通常建議保留連續變項<sup><a href="#learn-ref-92">92</a></sup>。',merge:'把勾選的類別改成同一個名稱，其他類別不變。適合合併人數太少或意義相近的類別。',combine:'任一為是：任何一欄為是就記為 1（例如「任一共病」）；全部為是：每欄都為是才記為 1；個數：幾欄為是；加總／平均：量表各題相加或平均（任一題缺失則為缺失）；合成類別：把 one-hot 的 0／1 欄位還原成一個類別變項。'}[O]}</p></div>`;
+  if(RECLOG.length)h+=`<div class=aibox><h3>已套用的變更（${RECLOG.length}）</h3><ol class=reclog>${RECLOG.map((L,k)=>`<li>${esc(L.desc)} <button type="button" class="mini2" data-rcu="${k}">移除新增的欄位</button></li>`).join('')}</ol>${rBlock('rec','變數整理',`# d 為讀入的資料框（data frame），例如 d <- readxl::read_excel("檔名.xlsx")\n${RECLOG.map(L=>L.r).join('\n\n')}`)}<p class=note>新增的欄位只存在於目前的頁面；重新上傳或換工作表後會消失，可用上方的 R 程式碼在 R 中重現，或在 Excel 中照同樣規則建立。匯出 Excel 時，新欄位會一起出現在各分析結果中。</p></div>`;
+  box.innerHTML=h}
 /* ---------- rendering ---------- */
 const draws=new WeakMap;
 const ro=new ResizeObserver(es=>{for(const e of es)draws.get(e.target)?.()});
@@ -1806,7 +1889,7 @@ function renderAll(){
       return `<tr><td><b>${esc(c.name)}</b></td><td>${TL[c.type]}${c.type!==c.auto?' <small>（已改）</small>':''}</td><td>${c.show?'<span class=on1>✓</span>':'<small>—</small>'}</td><td class=n>${c.nValid}</td><td class=n>${c.nMiss} <small>${pct(c.nMiss,N)}</small></td><td class=n>${c.uniq}</td><td class=ex title="${esc(ex)}">${esc(ex)}</td><td class=ex title="${esc(c.why||'')}">${c.type==='skip'?esc(c.why||'手動排除'):''}</td></tr>`}).join('')+'</tbody>';
   $('#colsum').textContent=`欄位清單與類型（${cols.length} 欄：連續 ${cont.length}、類別 ${cat.length}、排除 ${cols.length-cont.length-cat.length}）`;
   const st=scopeText();$$('.scope').forEach(p=>{p.textContent=st});
-  renderVlist();applySec();scheduleAnalysis();
+  renderVlist();renderRec();applySec();scheduleAnalysis();
 }
 function renderT1(){
   const A=act(),g=gcol(),opts=groupable(A).filter(c=>!isG(c)),gv=!!g&&sel.size>=2;
@@ -1949,7 +2032,7 @@ function renderCards(){
   $$('#cont .card').forEach((el,k)=>{el.id='v'+cols.indexOf(cont[k])});$$('#cat .card').forEach((el,k)=>{el.id='v'+cols.indexOf(cat[k])});
 }
 let VIEW='tool';
-function setView(){const h=location.hash.slice(1),v=h==='learn'||h.startsWith('learn-')?'learn':'tool';
+function setView(){const h=location.hash.slice(1),he=h?document.getElementById(h):null,v=h==='learn'||h.startsWith('learn-')||(he&&he.closest('#learn'))?'learn':'tool';
   if(v!==VIEW){VIEW=v;document.body.dataset.view=v;TOCX.add('g:'+v);renderToc();if(h==='learn'||h==='top'||!h)scrollTo(0,0);else{const el=document.getElementById(h);if(el)el.scrollIntoView()}}
   $('#tab-tool').toggleAttribute('aria-current',v==='tool');$('#tab-learn').toggleAttribute('aria-current',v==='learn');
   if(v==='tool')$('#tab-tool').setAttribute('aria-current','page');else $('#tab-learn').setAttribute('aria-current','page')}
@@ -1959,7 +2042,7 @@ function tocRow(href,label,kids,key,cnt){const open=TOCX.has(key);
 function renderToc(){
   const LL=$$('#learn section').filter(x=>x.querySelector('h2')).map(sec=>{const ht=h=>[...h.childNodes].filter(n=>!(n.classList&&n.classList.contains('en'))).map(n=>n.textContent).join('').trim();const kids=[...sec.querySelectorAll(':scope > h3, [id^="learn-wf-"]')].map((h,k)=>{if(!h.id)h.id=`${sec.id}-h${k+1}`;const t=h.matches('h3')?ht(h):`${h.querySelector('.wfdot b')?.textContent||k+1}. ${ht(h.querySelector('h3'))}`;return [h.id,t]});return [sec.id,ht(sec.querySelector('h2')),kids]});
   const sub=q=>$$(q).filter(e=>e.id).map(e=>[e.id,e.querySelector('h3')?.textContent||'']);
-  const TL=[SH.sec.ov&&['ov','資料概覽'],SH.sec.ai&&['advise','統計方法建議'],SH.sec.t1&&['t1sec','描述統計總表'],SH.sec.cont&&['contsec','連續變項 Continuous',sub('#cont .card')],SH.sec.cat&&['catsec','類別變項 Categorical',sub('#cat .card')],SH.sec.pr&&['pairsec','配對與重複測量 Paired'],SH.sec.rg&&['regsec','迴歸分析 Regression'],SH.sec.sv&&['survsec','存活分析 Survival'],SH.sec.rc&&['rocsec','ROC 曲線 ROC curve'],SH.sec.adv&&['adv','進階圖表',sub('#advcards .card')]].filter(Boolean);
+  const TL=[SH.sec.ov&&['ov','資料概覽'],SH.sec.rec&&['recsec','變數整理 Recode'],SH.sec.ai&&['advise','統計方法建議'],SH.sec.t1&&['t1sec','描述統計總表'],SH.sec.cont&&['contsec','連續變項 Continuous',sub('#cont .card')],SH.sec.cat&&['catsec','類別變項 Categorical',sub('#cat .card')],SH.sec.pr&&['pairsec','配對與重複測量 Paired'],SH.sec.rg&&['regsec','迴歸分析 Regression'],SH.sec.sv&&['survsec','存活分析 Survival'],SH.sec.rc&&['rocsec','ROC 曲線 ROC curve'],SH.sec.adv&&['adv','進階圖表',sub('#advcards .card')]].filter(Boolean);
   if(VIEW==='learn')$('#learnnav').innerHTML=`<a href="#learn">↑ 頂部</a>`+LL.map(([id,t])=>`<a href="#${id}">${esc(t.replace(/\s+[A-Za-z][^]*$/,''))}</a>`).join('')+`<a href="#top">← 分析工具</a>`;
   else $('#secnav').innerHTML=[['top','↑ 頂部'],...TL].map(([id,t])=>`<a href="#${id}">${t}</a>`).join('')+`<a href="#learn">統計教學 →</a>`;
   const grp=(g,title,href,body)=>{const open=TOCX.has('g:'+g);return `<div class="tg${VIEW===g?' cur':''}"><div class="trow tgh"><a href="#${href}">${title}</a><button type=button class=tx data-k="g:${g}" aria-expanded="${open}" aria-label="展開${title}">▸</button></div><div class=tsub${open?'':' hidden'}>${body}</div></div>`};
@@ -2411,15 +2494,15 @@ function galInit(){GAL=cols.map(c=>({...c}));const n=GAL[0]?GAL[0].raw.length:0,
   const lv=['對照組','治療組'];GAL.all=all;GAL.G2=lv.map((l,k)=>({l,ix:all.filter(i=>gc.raw[i]===l),c:GC[k]}));GAL.G1=[{l:'全部',ix:all,c:GC[1]}];
   const sv=(id,f,cap)=>{const s=$('#'+id);if(!s)return;const fn=()=>{f(s);const o=document.getElementById(id.replace(/-svg$/,'-cap'));if(o&&cap)o.innerHTML=cap()};demoDraw[id]=fn;draws.set(s,fn);ro.observe(s);fn()};
   const v=(id,d)=>{const e=$('#'+id);return e?e.value:d},num=(c,ix)=>numIx(galC(c),ix||all);
-  sv('gl-hist-svg',s=>hist(s,desc(num(v('gl-hist','住院天數')))),()=>{const d=desc(num(v('gl-hist','住院天數')));return `${esc(v('gl-hist','住院天數'))}：n = ${d.n}，平均 ${fmt(d.m)}，中位數 ${fmt(d.med)}，偏態係數 ${d.sk.toFixed(2)}${Math.abs(d.sk)>1?'（明顯偏斜：平均被長尾拉向一側，與中位數差較多）':Math.abs(d.sk)>.5?'（輕度偏斜）':'（大致對稱：平均與中位數接近）'}；盒鬚圖外的點有 ${d.out} 個。`});
+  sv('gl-hist-svg',s=>hist(s,desc(num(v('gl-hist-v','住院天數')))),()=>{const d=desc(num(v('gl-hist-v','住院天數')));return `${esc(v('gl-hist-v','住院天數'))}：n = ${d.n}，平均 ${fmt(d.m)}，中位數 ${fmt(d.med)}，偏態係數 ${d.sk.toFixed(2)}${Math.abs(d.sk)>1?'（明顯偏斜：平均被長尾拉向一側，與中位數差較多）':Math.abs(d.sk)>.5?'（輕度偏斜）':'（大致對稱：平均與中位數接近）'}；盒鬚圖外的點有 ${d.out} 個。`});
   sv('gl-box-svg',s=>boxes(s,GAL.G2.map(g=>desc(num('收縮壓',g.ix))),GAL.G2.map(g=>g.l)),()=>GAL.G2.map(g=>{const d=desc(num('收縮壓',g.ix));return `${g.l}：中位數 ${fmt(d.med)}，IQR ${fmt(d.q1)}–${fmt(d.q3)}`}).join('；')+`。兩組的盒子有部分重疊，中位數相差 ${fmt(Math.abs(desc(num('收縮壓',GAL.G2[0].ix)).med-desc(num('收縮壓',GAL.G2[1].ix)).med))} mmHg。`);
   sv('gl-bar-svg',s=>galBars(s,galC('吸菸'),GAL.G2),()=>{const c=galC('吸菸');return GAL.G2.map(g=>{const t=g.ix.filter(i=>c.raw[i]!==null).length,n=g.ix.filter(i=>c.raw[i]==='目前').length;return `${g.l}目前吸菸 ${(n/t*100).toFixed(1)}%（${n}/${t}）`}).join('；')+'。比較的是「各組內」的百分比，不是人數。'});
   sv('gl-sc-svg',s=>drawScatter(s,GAL.G1,galC('收縮壓'),galC('收縮壓_6月')),()=>{const [x,y]=pairs(galC('收縮壓'),galC('收縮壓_6月'),all),R=corr(x,y);return `n = ${R.n}，Pearson r = ${R.r.toFixed(2)}；迴歸線斜率 ${fmt(R.b)}：基線每高 1 mmHg，6 個月時平均高 ${fmt(R.b)} mmHg。`});
   const hv=['年齡','BMI','收縮壓','收縮壓_3月','收縮壓_6月','住院天數'].map(galC).filter(Boolean),HM=hv.map((a,i)=>hv.map((b,j)=>{const [x,y]=pairs(a,b,all);return i===j?{r:1,p:0,n:x.length}:corr(x,y)}));
   sv('gl-hm-svg',s=>drawHeat(s,hv,HM),()=>{const r=HM[2][3].r,r2=HM[0][5].r;return `三次血壓彼此高度相關（基線與 3 個月 r = ${r.toFixed(2)}），顏色最深；年齡與住院天數 r = ${r2.toFixed(2)}，幾乎沒有相關，顏色很淡。`});
-  sv('gl-eb-svg',s=>drawEB(s,GAL.G2,galC('收縮壓'),v('gl-eb','ci')),()=>{const e=v('gl-eb','ci'),t={sd:'標準差（SD）',se:'標準誤（SE）',ci:'95% 信賴區間（CI）'}[e];return `目前的誤差線是 <b>${t}</b>。`+GAL.G2.map(g=>{const d=desc(num('收縮壓',g.ix)),se=d.sd/Math.sqrt(d.n);return `${g.l}：平均 ${fmt(d.m)}，SD ${fmt(d.sd)}，SE ${fmt(se)}，95% CI ±${fmt(tcrit(d.n-1)*se)}`}).join('；')+`。同一份資料，SD 的線是 SE 的 √n 倍長（每組約 ${Math.round(GAL.G2[0].ix.length)} 人，√n ≈ ${Math.sqrt(GAL.G2[0].ix.length).toFixed(1)}）。`});
+  sv('gl-eb-svg',s=>drawEB(s,GAL.G2,galC('收縮壓'),v('gl-eb-v','ci')),()=>{const e=v('gl-eb-v','ci'),t={sd:'標準差（SD）',se:'標準誤（SE）',ci:'95% 信賴區間（CI）'}[e];return `目前的誤差線是 <b>${t}</b>。`+GAL.G2.map(g=>{const d=desc(num('收縮壓',g.ix)),se=d.sd/Math.sqrt(d.n);return `${g.l}：平均 ${fmt(d.m)}，SD ${fmt(d.sd)}，SE ${fmt(se)}，95% CI ±${fmt(tcrit(d.n-1)*se)}`}).join('；')+`。同一份資料，SD 的線是 SE 的 √n 倍長（每組約 ${Math.round(GAL.G2[0].ix.length)} 人，√n ≈ ${Math.sqrt(GAL.G2[0].ix.length).toFixed(1)}）。`});
   sv('gl-vio-svg',s=>drawViolin(s,GAL.G2,galC('住院天數')),()=>GAL.G2.map(g=>{const d=desc(num('住院天數',g.ix));return `${g.l}：中位數 ${fmt(d.med)} 天，最長 ${fmt(d.max)} 天`}).join('；')+'。兩組都是下寬上窄（多數人住院短、少數人很長），是典型的右偏分布。');
-  sv('gl-qq-svg',s=>drawQQ(s,GAL.G1,galC(v('gl-qq','年齡'))),()=>{const x=num(v('gl-qq','年齡')),d=desc(x),w=shapiro(x);return `${esc(v('gl-qq','年齡'))}：偏態係數 ${d.sk.toFixed(2)}，Shapiro-Wilk p ${esc(pvs(w.p))}。${Math.abs(d.sk)>1?'兩端的點往上翹，形成弧形：右偏（右側尾巴長）。':'點大致沿著對角線，只有兩端少數點稍微偏離：接近常態。'}`});
+  sv('gl-qq-svg',s=>drawQQ(s,GAL.G1,galC(v('gl-qq-v','年齡'))),()=>{const x=num(v('gl-qq-v','年齡')),d=desc(x),w=shapiro(x);return `${esc(v('gl-qq-v','年齡'))}：偏態係數 ${d.sk.toFixed(2)}，Shapiro-Wilk p ${esc(pvs(w.p))}。${Math.abs(d.sk)>1?'兩端的點往上翹，形成弧形：右偏（右側尾巴長）。':'點大致沿著對角線，只有兩端少數點稍微偏離：接近常態。'}`});
   const sl=['1','2','3','4','5'];sv('gl-st-svg',s=>drawStack(s,GAL.G2,galC('滿意度'),sl.filter(l=>galC('滿意度').raw.some(v=>String(v)===l))),()=>{const c=galC('滿意度');return GAL.G2.map(g=>{const t=g.ix.filter(i=>c.raw[i]!==null).length,n=g.ix.filter(i=>+c.raw[i]>=4).length;return `${g.l} 4–5 分 ${(n/t*100).toFixed(0)}%`}).join('，')+'：比較兩條最右側（4、5 分）色塊的總寬度即可看出差異。'});
   sv('gl-pf-svg',s=>drawProfile(s,GAL.G2,['收縮壓','收縮壓_3月','收縮壓_6月'].map(galC)),()=>'每條線是一組在三個時間點的平均，誤差線為 95% CI。治療組下降得比對照組多，兩條線越來越分開，代表「時間 × 組別」的交互作用。');
   {const y=[],X=[],yc=galC('收縮壓_6月'),b=galC('收縮壓'),g=galC('組別');for(const i of all){const a=toNum(yc.raw[i]),c=toNum(b.raw[i]);if(Number.isFinite(a)&&Number.isFinite(c)){y.push(a);X.push([1,c,g.raw[i]==='治療組'?1:0])}}const f=olsFit(X,y);
@@ -2435,7 +2518,7 @@ function galBars(s,c,G){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
   G.forEach((g,k)=>{o+=`<rect x="${x}" y="6" width="11" height="11" rx="2" fill="${g.c}"/><text class=lbl x="${x+15}" y="16">${esc(g.l)}</text>`;x+=90});
   lv.forEach((l,j)=>{const y=T+rh*j;o+=`<text class=lbl x="${L-8}" y="${y+rh/2+4}" text-anchor="end">${esc(lbl(l,6))}</text>`;G.forEach((g,k)=>{const v=P[k][j],w=v.p/mx*(W-L-R),by=y+(rh-bh*G.length)/2+k*bh;o+=`<rect x="${L}" y="${by.toFixed(1)}" width="${Math.max(1,w).toFixed(1)}" height="${(bh-2).toFixed(1)}" rx="2" fill="${g.c}"><title>${esc(g.l)} · ${esc(l)}：${v.n}（${(v.p*100).toFixed(1)}%）</title></rect><text x="${(L+w+4).toFixed(1)}" y="${(by+bh-4).toFixed(1)}" style="font-size:11.5px">${(v.p*100).toFixed(0)}%</text>`})});
   s.innerHTML=o}
-function initDemos(){galInit();['gl-hist','gl-eb','gl-qq'].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener('change',()=>demoDraw[id+'-svg']&&demoDraw[id+'-svg']())});demoHook('dm-skew-svg',dSkew);demoHook('dm-corr-svg',dCorr);demoHook('dm-err-svg',dErr);demoHook('dm-qq-svg',dQQ);dMulti();dWiz();
+function initDemos(){galInit();['gl-hist','gl-eb','gl-qq'].forEach(id=>{const e=document.getElementById(id+'-v');if(e)e.addEventListener('change',()=>demoDraw[id+'-svg']&&demoDraw[id+'-svg']())});demoHook('dm-skew-svg',dSkew);demoHook('dm-corr-svg',dCorr);demoHook('dm-err-svg',dErr);demoHook('dm-qq-svg',dQQ);dMulti();dWiz();
   $('#learn').addEventListener('input',e=>{const id=e.target.id;
     if(id==='dm-skew')dSkew($('#dm-skew-svg'));else if(id==='dm-r'||id==='dm-out')dCorr($('#dm-corr-svg'));else if(id==='dm-n')dErr($('#dm-err-svg'));else if(id==='dm-k')dMulti();else if(id==='dm-qq')dQQ($('#dm-qq-svg'));else if(id.startsWith('wz-'))dWiz()});
   $('#dm-sim').addEventListener('click',dSim);
@@ -2664,6 +2747,22 @@ $('#advise').addEventListener('click',e=>{const b=e.target.closest('button');if(
   if(b.dataset.av!=null){const n=b.dataset.av;AVN=n===''?[]:AVN.includes(n)?AVN.filter(x=>x!==n):[...AVN,n];renderAdvise();(n?$$('#avpick .avc').find(x=>x.dataset.av===n):$('#avpick .avc'))?.focus();return}
   if(b.dataset.ch){const c=JSON.parse(b.dataset.ch);SH.adv[c[0]]=1;SH.sec.adv=1;saveSH();if(c[0]==='sc'){AP.scX=c[1];AP.scY=c[2]}else if(c[0]==='vi')AP.viV=c[1];else AP.stV=c[1];renderOpts();applySec();renderAdv();$('#adv-'+c[0])?.scrollIntoView({behavior:'smooth',block:'start'})}});
 $('#padj').addEventListener('change',e=>{SH.t1.adj=e.target.value;saveSH();renderT1()});
+$('#recsec').addEventListener('change',e=>{const t=e.target,id=t.id;
+  if(id==='rec-op'){REC.op=t.value;REC.nm='';renderRec();return}if(id==='rec-c'){REC.c=t.value;REC.lv=[];REC.nm='';renderRec();return}
+  if(id==='rec-d')REC.d=t.value;else if(id==='rec-cuts'){REC.cuts=t.value;if(t.value)REC.k=''}else if(id==='rec-k'){REC.k=t.value;if(t.value){REC.cuts='';const c=$('#rec-cuts');if(c)c.value=''}}else if(id==='rec-lab')REC.lab=t.value;else if(id==='rec-nm')REC.nm=t.value;else if(id==='rec-how')REC.how=t.value;
+  else if(t.classList.contains('rec-lv'))REC.lv=$$('#recsec .rec-lv').filter(x=>x.checked).map(x=>x.value)});
+$('#recsec').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.rsa!=null){const s=(window.__recS||[])[+t.dataset.rsa];if(!s)return;const o={...s};if(s.kind==='rare'){o.lv=$$(`#recsec input[data-rsl="${t.dataset.rsa}"]`).filter(x=>x.checked).map(x=>x.value);o.lab=($(`#recsec input[data-rsn="${t.dataset.rsa}"]`)||{}).value||'其他';if(!o.lv.length)return}recApply(o);$('#recsec')?.scrollIntoView({block:'start'});return}
+  if(t.dataset.rcu!=null){recUndo(+t.dataset.rcu);return}
+  if(t.dataset.rcs!=null){const n=t.dataset.rcs;REC.cs=REC.cs.includes(n)?REC.cs.filter(x=>x!==n):[...REC.cs,n];renderRec();$(`#rec-cs button[data-rcs="${CSS.escape(n)}"]`)?.focus();return}
+  if(t.id==='rec-go'){const nm=(REC.nm||'').trim(),O=REC.op;let o=null;const msg=m=>status(m);
+    if(O==='combine'){if(REC.cs.length<2)return msg('請至少點選 2 個要合併的欄位');o={kind:'combine',cs:REC.cs,how:REC.how,nm}}
+    else{if(!REC.c)return msg('請先選欄位');const c=cols.find(x=>x.name===REC.c);
+      if(O==='multi')o={kind:'multi',c:REC.c,d:REC.d||'auto',nm};else if(O==='pair')o={kind:'pair',c:REC.c};else if(O==='unit')o={kind:'unit',c:REC.c};
+      else if(O==='cut'){let cuts=[];if(REC.k){const d=desc(numIx(c,ALL)),k=+REC.k,s2=d.s,q=p=>{const h=(s2.length-1)*p,l=Math.floor(h);return s2[l]+(h-l)*(s2[Math.min(l+1,s2.length-1)]-s2[l])};cuts=[...new Set(Array.from({length:k-1},(_,j)=>+fmt(q((j+1)/k))))]}else cuts=(REC.cuts||'').split(/[,，\s]+/).map(Number).filter(Number.isFinite);
+        cuts=[...new Set(cuts)].sort((a,b)=>a-b);if(!cuts.length)return msg('請輸入切點（以逗號分隔），或選擇等分組數');o={kind:'cut',c:REC.c,cuts,nm}}
+      else if(O==='merge'){if(REC.lv.length<1)return msg('請勾選要合併的類別');o={kind:'merge',c:REC.c,lv:REC.lv,lab:(REC.lab||'其他').trim(),nm}}}
+    if(o){recApply(o);REC.nm='';REC.cs=[];REC.lv=[]}}});
 $('#pairsec').addEventListener('click',e=>{const g=e.target.closest('button[data-prg]');if(g){const G=PRG[+g.dataset.prg];if(G){PRN=[...G.names];renderPaired();$(`#prpick button[data-prg="${g.dataset.prg}"]`)?.focus()}return}const b=e.target.closest('button[data-pr]');if(!b)return;const n=b.dataset.pr;PRN=n===''?[]:PRN.includes(n)?PRN.filter(x=>x!==n):[...PRN,n];renderPaired();(n?$$('#prpick .avc').find(x=>x.dataset.pr===n):$('#prpick .avc'))?.focus()});
 $('#regsec').addEventListener('click',e=>{const b=e.target.closest('button[data-rg]');if(!b)return;const n=b.dataset.rg;RG.x=n===''?[]:RG.x.includes(n)?RG.x.filter(x=>x!==n):[...RG.x,n];renderReg();(n?$$('#rgpick .avc').find(x=>x.dataset.rg===n):$('#rgpick .avc'))?.focus()});
 $('#rgy').addEventListener('change',e=>{RG.y=e.target.value;RG.x=RG.x.filter(x=>x!==RG.y);RG.ev='';renderReg()});
