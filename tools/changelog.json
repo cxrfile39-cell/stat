@@ -12,10 +12,6 @@
   "text": "新增「配對與重複測量」與「迴歸分析」區塊（含 R／SAS／SPSS 與參考資料），教學頁新增兩個章節與互動練習；R 程式碼開頭列出需手動安裝的套件；修正總表 SAS 程式碼錯誤"
  },
  {
-  "date": "2026-12-06 08:33",
-  "text": "新增「配對與重複測量」（配對 t、Wilcoxon 符號等級、McNemar、重複量數 ANOVA＋Mauchly／Greenhouse-Geisser、Friedman、Cochran's Q）與「迴歸分析」（線性、邏輯斯）兩個區塊，附 R／SAS／SPSS；教學頁新增對應章節與互動練習；R 程式碼開頭列出需手動安裝的套件；修正總表 SAS 程式碼錯誤"
- },
- {
   "date": "2026-12-06 08:19",
   "text": "R 程式碼、SAS 程式碼與 SPSS 操作都附上軟體官方文件的參考資料（參考資料 38–47）；註明新版 SPSS 的 Compare Means 選單已改名"
  },
