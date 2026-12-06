@@ -36,9 +36,9 @@
 
 ## 與 R 的核對
 
-工具的統計計算已用 **R 4.6.2（Google Colab）逐項核對 182 項，全部一致**，差異多在小數第 7 位以後。之後新增的 ROC PPV／NPV 與多類別／序位邏輯斯迴歸已用 Python（scipy）獨立實作核對一致，R 的核對項目已加入腳本，待重跑。核對腳本 `tools/r_check/stat_check.R`（RStudio）或 `tools/r_check/stat_check.ipynb`（Google Colab，R 執行階段）內含範例資料與工具算出的數值，執行即可重新比對；結果見 `tools/r_check/r_check_result.txt`。
+工具的統計計算已用 **R 4.6.2（Google Colab）逐項核對 229 項，全部一致**，差異多在小數第 7 位以後（多類別邏輯斯迴歸因 nnet 的收斂精度差約 10⁻⁴；Brant 整體檢定差 0.04%，因 brant 套件的共變異數矩陣下三角區塊未轉置）。核對腳本 `tools/r_check/stat_check.R`（RStudio）或 `tools/r_check/stat_check.ipynb`（Google Colab，R 執行階段）內含範例資料與工具算出的數值，執行即可重新比對；結果見 `tools/r_check/r_check_result.txt`。
 
-- 涵蓋：Welch／Student t、Mann-Whitney、ANOVA、Kruskal-Wallis、Games-Howell、Dunn、Shapiro-Wilk、卡方、Fisher、Cramér's V、Wilson、Newcombe、Pearson、Spearman、Holm、κ、Fleiss κ、ICC、Bland-Altman、配對 t、Wilcoxon 符號等級、重複量數 ANOVA（Mauchly、Greenhouse-Geisser、generalized η²）、Friedman、McNemar、Cochran's Q、線性迴歸、邏輯斯迴歸（OR、Wald CI、概似比、Nagelkerke、AUC）、Kaplan-Meier（存活率與 95% CI、中位存活時間與 CI、反向 KM 中位追蹤）、log-rank、Cox 迴歸（Efron；係數、SE、HR CI、概似比／Wald／score、concordance）、ROC（AUC、DeLong CI、Youden 切點、DeLong 比較）。
+- 涵蓋：Welch／Student t、Mann-Whitney、ANOVA、Kruskal-Wallis、Games-Howell、Dunn、Shapiro-Wilk、卡方、Fisher、Cramér's V、Wilson、Newcombe、Pearson、Spearman、Holm、κ、Fleiss κ、ICC、Bland-Altman、配對 t、Wilcoxon 符號等級、重複量數 ANOVA（Mauchly、Greenhouse-Geisser、generalized η²）、Friedman、McNemar、Cochran's Q、線性迴歸、邏輯斯迴歸（OR、Wald CI、概似比、Nagelkerke、AUC）、Kaplan-Meier（存活率與 95% CI、中位存活時間與 CI、反向 KM 中位追蹤）、log-rank、Cox 迴歸（Efron；係數、SE、HR CI、概似比／Wald／score、concordance）、ROC（AUC、DeLong CI、Youden 切點、DeLong 比較、PPV／NPV 精確 CI、概似比）、多類別邏輯斯迴歸（nnet::multinom）、序位邏輯斯迴歸（MASS::polr、brant）。
 - Dunn 事後比較的 Holm 校正與 R 的 `p.adjust(..., "holm")` 相同；`dunn.test` 套件內建的 Holm 沒有做單調化，數值可能較小。
 - 卡方檢定在 2×2 表不做 Yates 連續性校正，對應 `chisq.test(tab, correct = FALSE)`。
 - Spearman 的 p 值用 t 近似，對應 `cor.test(..., method = "spearman", exact = FALSE)`。

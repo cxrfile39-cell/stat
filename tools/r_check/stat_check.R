@@ -635,7 +635,9 @@ of <- MASS::polr(sat ~ group + age, data = om, Hess = TRUE); oc <- coef(summary(
 add("ord_ll", as.numeric(logLik(of))); add("ord_LR", 2 * (as.numeric(logLik(of)) - as.numeric(logLik(MASS::polr(sat ~ 1, data = om)))))
 for (a in 0:1) { add(paste0("ord_b", a), oc[a + 1, "Value"]); add(paste0("ord_se", a), oc[a + 1, "Std. Error"], tol = 1e-3) }
 for (k in 0:3) add(paste0("ord_z", k), of$zeta[k + 1])
-safely("brant", { bt <- brant::brant(of); add("brant_X2", bt[1, "X2"]); add("brant_age", bt[3, "X2"]) })
+safely("brant", { bt <- brant::brant(of)
+  add("brant_X2", bt[1, "X2"], tol = 0.01, note = "brant 套件的共變異數矩陣下三角區塊未轉置，工具用對稱形式；允許 0.01")
+  add("brant_age", bt[3, "X2"], tol = 0.001, note = "glm() 預設收斂精度") })
 
 # ---- 結果 ---------------------------------------------------------------
 out <- do.call(rbind, res)
