@@ -755,8 +755,8 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
     <ul>
       <li>除了「配對與重複測量」區塊，其他檢定都假設各筆資料彼此獨立（independent observations）；同一人的重複測量請放在不同欄位（寬格式），用「配對與重複測量」分析，不要放在同一欄當作不同的人。</li>
       <li>配對與重複測量只納入每次都有資料的受試者（完整配對），不支援長格式資料；組別 × 時間的交互作用（混合設計 ANOVA）、線性混合模型（linear mixed model）與廣義估計方程式（GEE）沒有提供。</li>
-      <li>迴歸分析提供線性迴歸（linear regression）、二元、多類別與序位邏輯斯迴歸（binary／multinomial／ordinal logistic regression），依變項最多 10 個類別，只使用所有變項都有資料的受試者（complete-case analysis，不做缺失值插補）；沒有交互作用項、非線性項（如平方項、樣條）、變項篩選（stepwise）與 Poisson 迴歸（Poisson regression）；Cox 迴歸請用「存活分析」區塊。</li>
-      <li>邏輯斯迴歸（logistic regression）的 95% CI 為 Wald 區間（R 的 confint() 預設為輪廓概似區間，數值會略有不同），未提供 Hosmer-Lemeshow 等校準度檢定；VIF 以每個係數欄位計算，類別變項不是 GVIF。序位邏輯斯迴歸只提供比例勝算模型（logit 連結），比例勝算假設只用 Brant 檢定，不提供部分比例勝算模型與 probit／complementary log-log 連結；多類別與序位模型不提供 AUC 與預測機率。</li>
+      <li>迴歸分析提供線性迴歸（linear regression）、二元、多類別與序位邏輯斯迴歸（binary／multinomial／ordinal logistic regression），類別依變項最多 10 個類別，數值依變項要是 3–10 個整數值（例如 1–5 分）才能選序位模型，只使用所有變項都有資料的受試者（complete-case analysis，不做缺失值插補）；沒有交互作用項、非線性項（如平方項、樣條）、變項篩選（stepwise）與 Poisson 迴歸（Poisson regression）；Cox 迴歸請用「存活分析」區塊。</li>
+      <li>各種邏輯斯迴歸（logistic regression）的 95% CI 都是 Wald 區間（R 的 confint() 預設為輪廓概似區間，數值會略有不同），未提供 Hosmer-Lemeshow 等校準度檢定；VIF 以每個係數欄位計算，類別變項不是 GVIF。序位邏輯斯迴歸只提供比例勝算模型（logit 連結），不提供部分比例勝算模型與 probit／complementary log-log 連結；文字類別的順序需自行確認。比例勝算假設只用 Brant 檢定：整體檢定與 R 的 brant 套件約差 0.04%（該套件的共變異數矩陣未取對稱形式），也和 SPSS 的 Test of parallel lines、SAS 的 Score test 方法不同，數值不能直接比較。多類別與序位模型不提供 AUC 與預測機率。</li>
       <li>存活分析只處理右設限（right-censored）資料與單一事件；沒有競爭風險（competing risks）、時間相依共變項、分層 Cox 模型與比例風險假設的檢定（請用 R 的 cox.zph() 或 SAS 的 assess ph），Cox 迴歸的 ties 以 Efron 法處理。</li>
       <li>ROC 分析的切點以同一份資料選出，表現會被高估；PPV／NPV 的 95% CI 只在樣本盛行率下提供，換算到預期盛行率時只給點估計；沒有部分 AUC（partial AUC）與 bootstrap 信賴區間。</li>
       <li>一致性計算器的信賴區間以 bootstrap 估計；Fleiss' κ 假設每個對象由相同人數的評分者評分，且只使用所有評分者都有值的資料列。</li>
