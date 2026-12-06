@@ -736,12 +736,13 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
     <ul>
       <li>除了「配對與重複測量」區塊，其他檢定都假設各筆資料彼此獨立（independent observations）；同一人的重複測量請放在不同欄位（寬格式），用「配對與重複測量」分析，不要放在同一欄當作不同的人。</li>
       <li>配對與重複測量只納入每次都有資料的受試者（完整配對），不支援長格式資料；組別 × 時間的交互作用（混合設計 ANOVA）、線性混合模型（linear mixed model）與廣義估計方程式（GEE）沒有提供。</li>
-      <li>迴歸分析只提供線性迴歸（linear regression）與二元邏輯斯迴歸（logistic regression），只使用所有變項都有資料的受試者（complete-case analysis，不做缺失值插補）；沒有交互作用項、非線性項（如平方項、樣條）、變項篩選（stepwise）、多類別或序位邏輯斯迴歸（logistic regression）、Poisson 迴歸與存活分析（Cox regression）。</li>
+      <li>迴歸分析只提供線性迴歸（linear regression）與二元邏輯斯迴歸（logistic regression），只使用所有變項都有資料的受試者（complete-case analysis，不做缺失值插補）；沒有交互作用項、非線性項（如平方項、樣條）、變項篩選（stepwise）、多類別或序位邏輯斯迴歸（multinomial／ordinal logistic regression）與 Poisson 迴歸（Poisson regression）；Cox 迴歸請用「存活分析」區塊。</li>
       <li>邏輯斯迴歸（logistic regression）的 95% CI 為 Wald 區間（R 的 confint() 預設為輪廓概似區間，數值會略有不同），未提供 Hosmer-Lemeshow 等校準度檢定；VIF 以每個係數欄位計算，類別變項不是 GVIF。</li>
       <li>存活分析只處理右設限（right-censored）資料與單一事件；沒有競爭風險（competing risks）、時間相依共變項、分層 Cox 模型與比例風險假設的檢定（請用 R 的 cox.zph() 或 SAS 的 assess ph），Cox 迴歸的 ties 以 Efron 法處理。</li>
       <li>ROC 分析的切點以同一份資料選出，表現會被高估；沒有提供 PPV／NPV、部分 AUC 與 bootstrap 信賴區間。</li>
       <li>一致性計算器的信賴區間以 bootstrap 估計；Fleiss' κ 假設每個對象由相同人數的評分者評分，且只使用所有評分者都有值的資料列。</li>
       <li>Hodges–Lehmann 信賴區間使用常態近似，未做同分校正；大型表格的 Fisher 檢定以蒙地卡羅模擬估計，每次結果可能有極小差異。</li>
+      <li>R、SPSS、SAS 程式碼依各軟體官方文件撰寫；其中 R 已逐項核對（見<a href="#learn-verify">與 R 的核對結果</a>），SPSS 與 SAS 沒有實際執行，使用前請在自己的軟體版本中確認。</li>
       <li>欄位類型是自動判斷的，分析前請確認每個欄位的類型是否正確。</li>
       <li>結果適合作為探索與初步整理；正式發表前，建議用統計軟體複核或諮詢統計人員。</li>
     </ul>
@@ -862,7 +863,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
-const APPVER={"v": "202612061558", "date": "2026-12-06 15:58", "notes": [{"date": "2026-12-06 15:57", "text": "教學頁新增「與 R 的核對結果」：列出 29 類統計方法、182 個項目與 R 4.6.2 的比對結果"}, {"date": "2026-12-06 15:02", "text": "R 核對更新：加入存活分析與 ROC 後共 182 項，全部與 R 4.6.2 一致"}, {"date": "2026-12-06 13:05", "text": "新增「存活分析」（Kaplan-Meier、log-rank、Cox 比例風險迴歸）與「ROC 曲線」（AUC、DeLong 信賴區間與比較、Youden 最佳切點）兩個區塊，附 R／SAS／SPSS；教學頁新增兩個章節；範例資料加入追蹤月數與死亡"}, {"date": "2026-12-06 11:13", "text": "所有統計分析名稱都附上英文；統計方法建議在有二元變項時列出邏輯斯迴歸（logistic regression）與勝算比，並附 R／SAS／SPSS"}, {"date": "2026-12-06 11:12", "text": "所有統計分析名稱都附上英文；統計方法建議在可用時列出邏輯斯迴歸（logistic regression）"}, {"date": "2026-12-06 11:05", "text": "更新「本工具的限制」：配對、重複測量與迴歸已提供，改列出這些分析目前的限制；統計方法建議改為指向新的區塊"}, {"date": "2026-12-06 10:59", "text": "R 核對更新：R 4.6.2 逐項核對 138 項，全部一致"}, {"date": "2026-12-06 09:54", "text": "R 程式碼可下載成 Google Colab 筆記本（.ipynb，R 執行階段）"}, {"date": "2026-12-06 08:34", "text": "新增「配對與重複測量」與「迴歸分析」區塊（含 R／SAS／SPSS 與參考資料），教學頁新增兩個章節與互動練習；R 程式碼開頭列出需手動安裝的套件；修正總表 SAS 程式碼錯誤"}, {"date": "2026-12-06 08:19", "text": "R 程式碼、SAS 程式碼與 SPSS 操作都附上軟體官方文件的參考資料（參考資料 38–47）；註明新版 SPSS 的 Compare Means 選單已改名"}]};/*APPVER*/
+const APPVER={"v": "202612061559", "date": "2026-12-06 15:59", "notes": [{"date": "2026-12-06 15:57", "text": "教學頁新增「與 R 的核對結果」：列出 29 類統計方法、182 個項目與 R 4.6.2 的比對結果"}, {"date": "2026-12-06 15:02", "text": "R 核對更新：加入存活分析與 ROC 後共 182 項，全部與 R 4.6.2 一致"}, {"date": "2026-12-06 13:05", "text": "新增「存活分析」（Kaplan-Meier、log-rank、Cox 比例風險迴歸）與「ROC 曲線」（AUC、DeLong 信賴區間與比較、Youden 最佳切點）兩個區塊，附 R／SAS／SPSS；教學頁新增兩個章節；範例資料加入追蹤月數與死亡"}, {"date": "2026-12-06 11:13", "text": "所有統計分析名稱都附上英文；統計方法建議在有二元變項時列出邏輯斯迴歸（logistic regression）與勝算比，並附 R／SAS／SPSS"}, {"date": "2026-12-06 11:12", "text": "所有統計分析名稱都附上英文；統計方法建議在可用時列出邏輯斯迴歸（logistic regression）"}, {"date": "2026-12-06 11:05", "text": "更新「本工具的限制」：配對、重複測量與迴歸已提供，改列出這些分析目前的限制；統計方法建議改為指向新的區塊"}, {"date": "2026-12-06 10:59", "text": "R 核對更新：R 4.6.2 逐項核對 138 項，全部一致"}, {"date": "2026-12-06 09:54", "text": "R 程式碼可下載成 Google Colab 筆記本（.ipynb，R 執行階段）"}, {"date": "2026-12-06 08:34", "text": "新增「配對與重複測量」與「迴歸分析」區塊（含 R／SAS／SPSS 與參考資料），教學頁新增兩個章節與互動練習；R 程式碼開頭列出需手動安裝的套件；修正總表 SAS 程式碼錯誤"}, {"date": "2026-12-06 08:19", "text": "R 程式碼、SAS 程式碼與 SPSS 操作都附上軟體官方文件的參考資料（參考資料 38–47）；註明新版 SPSS 的 Compare Means 選單已改名"}]};/*APPVER*/
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MISS=new Set(['','na','n/a','nan','null','none','.','-','—','missing','缺失','無資料','#n/a']);
