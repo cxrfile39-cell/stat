@@ -12,7 +12,7 @@
 #  三分類、ex3 兩位測量者連續值）。tool 向量是工具算出的數值。
 # =====================================================================
 
-pkgs <- c("rstatix", "dunn.test", "irr", "effectsize")
+pkgs <- c("dunn.test", "irr")   # 兩個都是小套件，安裝很快；其他都用 R 內建功能
 miss <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
 if (length(miss)) install.packages(miss)
 
@@ -364,8 +364,10 @@ add("student_p", t.test(sT, sC, var.equal = TRUE)$p.value)
 tt <- t.test(sT, sC)
 add("meandiff",    unname(tt$estimate[1] - tt$estimate[2]))
 add("meandiff_lo", tt$conf.int[1]); add("meandiff_hi", tt$conf.int[2])
-safely("Hedges g", add("hedges_g", effectsize::hedges_g(sT, sC)$Hedges_g, tol = 1e-3,
-  note = "小樣本校正公式不同，允許 0.001"))
+n1 <- length(sT); n2 <- length(sC); dfh <- n1 + n2 - 2
+sp <- sqrt(((n1 - 1) * var(sT) + (n2 - 1) * var(sC)) / dfh)
+J <- exp(lgamma(dfh / 2) - log(sqrt(dfh / 2)) - lgamma((dfh - 1) / 2))   # 精確的小樣本校正（effectsize 套件的公式）
+add("hedges_g", (mean(sT) - mean(sC)) / sp * J, tol = 1e-3, note = "工具用近似校正 1 - 3/(4df - 1)，允許 0.001")
 hl <- wilcox.test(lT, lC, conf.int = TRUE, exact = FALSE, correct = FALSE)
 add("hl_est", hl$estimate, tol = 0.5, note = "整數資料有同分，HL 估計可能差一格")
 add("hl_lo",  hl$conf.int[1], tol = 1, note = "工具用常態近似取排序位置，R 用反推檢定；允許差 1")
@@ -382,12 +384,14 @@ add("kw3_eps2", kt$statistic / (sum(!is.na(dat$los)) - 1))
 
 key2 <- function(a, b) paste(sort(c(a, b)), collapse = "|")
 tkey <- function(k) { p <- strsplit(sub("^[a-z_]+_(p|z|padj)_", "", k), "-")[[1]]; key2(p[1], p[2]) }
-safely("Games-Howell", {
-  gh <- rstatix::games_howell_test(dat[!is.na(dat$sbp), ], sbp ~ smoke)
-  for (k in grep("^gh_p_", names(tool), value = TRUE)) {
-    i <- which(mapply(key2, gh$group1, gh$group2) == tkey(k)); add(k, gh$p.adj[i], tol = 1e-3,
-      note = "Tukey 分布數值積分，允許 0.001") }
-})
+# Games-Howell：用 R 內建的 ptukey()（studentized range 分布）計算
+gs <- split(na.omit(dat[, c("sbp", "smoke")])$sbp, na.omit(dat[, c("sbp", "smoke")])$smoke)
+for (k in grep("^gh_p_", names(tool), value = TRUE)) {
+  p <- strsplit(sub("^gh_p_", "", k), "-")[[1]]; a1 <- gs[[p[1]]]; a2 <- gs[[p[2]]]
+  v1 <- var(a1) / length(a1); v2 <- var(a2) / length(a2)
+  tt <- abs(mean(a1) - mean(a2)) / sqrt(v1 + v2)
+  dfw <- (v1 + v2)^2 / (v1^2 / (length(a1) - 1) + v2^2 / (length(a2) - 1))
+  add(k, ptukey(tt * sqrt(2), length(gs), dfw, lower.tail = FALSE), tol = 1e-4, note = "R 內建 ptukey()") }
 safely("Dunn", {
   dn <- dunn.test::dunn.test(dat$los, dat$smoke, method = "holm", altp = TRUE, kw = FALSE, table = FALSE)
   dn$altP.adjusted <- p.adjust(dn$altP, "holm")   # 用 p.adjust 的 Holm（含單調化），與工具相同
@@ -462,13 +466,13 @@ long <- reshape(w3, direction = "long", varying = c("t1", "t2", "t3"), v.names =
 long$time <- factor(long$time); long$id <- factor(long$id)
 av <- summary(aov(y ~ time + Error(id/time), data = long))[["Error: id:time"]][[1]]
 add("rm_F", av[["F value"]][1]); add("rm_p", av[["Pr(>F)"]][1])
-safely("rstatix anova_test", {
-  at <- rstatix::anova_test(data = long, dv = y, wid = id, within = time)
-  add("rm_ges", at$ANOVA$ges, tol = 1e-3, note = "rstatix 只輸出 3 位小數")
-  add("rm_mauW", at$`Mauchly's Test for Sphericity`$W, tol = 1e-3, note = "rstatix 只輸出 3 位小數")
-  add("rm_mauP", at$`Mauchly's Test for Sphericity`$p, tol = 1e-3)
-  add("rm_gg", at$`Sphericity Corrections`$GGe, tol = 1e-3, note = "rstatix 只輸出 3 位小數")
-  add("rm_pgg", at$`Sphericity Corrections`$`p[GG]`, tol = 1e-3) })
+ss <- summary(aov(y ~ time + Error(id/time), data = long))
+sst <- ss[["Error: id:time"]][[1]][["Sum Sq"]]; sss <- ss[["Error: id"]][[1]][["Sum Sq"]]
+add("rm_ges", sst[1] / (sst[1] + sst[2] + sum(sss)))   # generalized η²
+mf <- lm(cbind(t1, t2, t3) ~ 1, data = w3)
+mt3 <- mauchly.test(mf, X = ~1); add("rm_mauW", mt3$statistic); add("rm_mauP", mt3$p.value, tol = 1e-6)
+sph <- anova(mf, X = ~1, test = "Spherical"); gge <- as.numeric(sub(".*Greenhouse-Geisser epsilon: *([0-9.]+).*", "\\1", paste(attr(sph, "heading"), collapse = " ")))
+add("rm_gg", gge, tol = 1e-4, note = "anova.mlm 只印到小數第 4 位"); add("rm_pgg", sph[1, "G-G Pr"])
 fq <- friedman.test(as.matrix(w3[, c("t1", "t2", "t3")])); add("fr_X", fq$statistic); add("fr_p", fq$p.value)
 pt <- pairwise.t.test(long$y, long$time, paired = TRUE, p.adjust.method = "holm")$p.value
 add("rm_ph1", pt["2", "1"]); add("rm_ph2", pt["3", "1"]); add("rm_ph3", pt["3", "2"])
@@ -477,9 +481,8 @@ add("fr_ph1", pw["2", "1"]); add("fr_ph2", pw["3", "1"]); add("fr_ph3", pw["3", 
 bn <- na.omit(data.frame(c0 = as.integer(dat$ctl0 == "yes"), c6 = as.integer(dat$ctl6 == "yes"), c3 = as.integer(dat$sbp3 < 140)))
 mt <- mcnemar.test(table(factor(bn$c0, 0:1), factor(bn$c6, 0:1))); add("mc_x", mt$statistic); add("mc_p", mt$p.value)
 tb <- table(factor(bn$c0, 0:1), factor(bn$c6, 0:1)); add("mc_pex", binom.test(min(tb[1, 2], tb[2, 1]), tb[1, 2] + tb[2, 1])$p.value)
-safely("Cochran Q", {
-  bl <- reshape(data.frame(id = seq_len(nrow(bn)), a = bn$c0, b = bn$c3, c = bn$c6), direction = "long", varying = c("a", "b", "c"), v.names = "y", timevar = "time", idvar = "id")
-  cq <- rstatix::cochran_qtest(bl, y ~ time | id); add("cq_Q", cq$statistic); add("cq_p", cq$p) })
+cq <- friedman.test(as.matrix(bn[, c("c0", "c3", "c6")]))   # 二元資料的 Friedman（含同分校正）即 Cochran's Q
+add("cq_Q", cq$statistic, note = "以 friedman.test 計算"); add("cq_p", cq$p.value)
 
 # ---- 迴歸 ---------------------------------------------------------------
 dat$smoke2 <- factor(as.character(dat$smoke), levels = c("never", "current", "former"))
