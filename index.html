@@ -1041,7 +1041,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
-const APPVER={"v": "202612070642", "date": "2026-12-07 06:42", "notes": [{"date": "2026-12-07 06:42", "text": "統計方法建議：兩兩組合的標題與表格中，每個變數旁都標示性質（連續、類別・二元、類別・幾類）"}, {"date": "2026-12-07 06:39", "text": "文字很長的段落（各區塊說明、結果下方的註解、結論、教學頁段落、本工具的限制等）預設只顯示前幾行，按「顯示全部」展開、「收合」收回，畫面更精簡；匯出的 HTML 報告仍顯示全文"}, {"date": "2026-12-07 06:36", "text": "變數整理：套用後不再跳到區塊開頭，改為在原處顯示「已完成」訊息，列出新增的欄位與類型、說明可在哪裡使用；輸入不完整或套用失敗時也會在同一處說明原因"}, {"date": "2026-12-07 06:28", "text": "分析結果新增「結論」：進階圖表（散佈圖、相關熱圖、誤差線、小提琴、Q-Q、堆疊百分比）、各組比較卡片、配對與重複測量、線性／邏輯斯／多類別／序位迴歸、存活分析與 Cox、ROC 都附上白話結論與判讀提醒；「本工具的限制」每一項都附上參考文獻（新增 7 篇）"}, {"date": "2026-12-07 06:22", "text": "新增「變數整理：合併／分割」：自動偵測複選題、一格兩個數字（如 120/80）、數字帶單位、同一類別不同寫法、人數太少的類別、被拆成多個 0／1 的類別變項，說明原因並一鍵套用；也可手動分割（複選題、兩個數字、擷取數字、連續變項依切點或等分分組）或合併（類別合併、多欄合成任一／全部／個數／總和／平均／類別），附 R 程式碼並可移除；修正教學頁「各種圖怎麼看」快速連結會跳回分析工具的問題"}, {"date": "2026-12-07 06:11", "text": "二元變項的預設事件值更聰明：除了 1／是／陽性，也辨識惡性、死亡、case、abnormal 等；若另一個值是 0／否／陰性／良性／正常／存活／對照等，就以另一個值為事件（邏輯斯迴歸、存活分析、ROC 共用）"}, {"date": "2026-12-07 06:10", "text": "ROC 曲線：「實際狀態」選單依欄位名稱把可能的金標準欄位排在最前面並分組標示；檢驗數值也把名稱像分數、指數、濃度、marker 的欄位排前面並以虛線框標示"}, {"date": "2026-12-07 06:08", "text": "存活分析：追蹤時間與事件的下拉選單依欄位名稱把可能的欄位排在最前面並分組標示；名稱含 censor／設限的欄位自動以 0 為事件並提醒確認"}, {"date": "2026-12-07 06:06", "text": "存活分析：「存活率的時間點 t」旁附上填寫說明（單位、常見填法、預設值），t 超過最長追蹤時間或風險人數太少時會提醒；教學頁新增「特定時間點的存活率」小節"}, {"date": "2026-12-07 06:03", "text": "配對與重複測量：依欄位名稱（_3月、前測／後測、T1／T2、基線等）自動找出可能是同一指標的重複測量欄位，排在最前面並可一鍵依時間順序選入；迴歸分析：類別參考組與依變項類別改以完整資料為準，依變項某類在完整資料中沒有人時自動略過並說明，無法估計時列出各變項缺失人數、參數數目與建議做法"}]};/*APPVER*/
+const APPVER={"v": "202612070650", "date": "2026-12-07 06:50", "notes": [{"date": "2026-12-07 06:50", "text": "匯出 Excel 更完整：配對與重複測量、迴歸分析、存活分析、ROC 曲線工作表加入對應的圖（剖面圖、殘差圖、ROC、校準圖、Kaplan-Meier）；各工作表下方列出白話「結論」；新增「程式碼」工作表（R、SAS 程式碼與 SPSS 操作步驟）與「變數整理」工作表（合併／分割的變更紀錄）"}, {"date": "2026-12-07 06:42", "text": "統計方法建議：兩兩組合的標題與表格中，每個變數旁都標示性質（連續、類別・二元、類別・幾類）"}, {"date": "2026-12-07 06:39", "text": "文字很長的段落（各區塊說明、結果下方的註解、結論、教學頁段落、本工具的限制等）預設只顯示前幾行，按「顯示全部」展開、「收合」收回，畫面更精簡；匯出的 HTML 報告仍顯示全文"}, {"date": "2026-12-07 06:36", "text": "變數整理：套用後不再跳到區塊開頭，改為在原處顯示「已完成」訊息，列出新增的欄位與類型、說明可在哪裡使用；輸入不完整或套用失敗時也會在同一處說明原因"}, {"date": "2026-12-07 06:28", "text": "分析結果新增「結論」：進階圖表（散佈圖、相關熱圖、誤差線、小提琴、Q-Q、堆疊百分比）、各組比較卡片、配對與重複測量、線性／邏輯斯／多類別／序位迴歸、存活分析與 Cox、ROC 都附上白話結論與判讀提醒；「本工具的限制」每一項都附上參考文獻（新增 7 篇）"}, {"date": "2026-12-07 06:22", "text": "新增「變數整理：合併／分割」：自動偵測複選題、一格兩個數字（如 120/80）、數字帶單位、同一類別不同寫法、人數太少的類別、被拆成多個 0／1 的類別變項，說明原因並一鍵套用；也可手動分割（複選題、兩個數字、擷取數字、連續變項依切點或等分分組）或合併（類別合併、多欄合成任一／全部／個數／總和／平均／類別），附 R 程式碼並可移除；修正教學頁「各種圖怎麼看」快速連結會跳回分析工具的問題"}, {"date": "2026-12-07 06:11", "text": "二元變項的預設事件值更聰明：除了 1／是／陽性，也辨識惡性、死亡、case、abnormal 等；若另一個值是 0／否／陰性／良性／正常／存活／對照等，就以另一個值為事件（邏輯斯迴歸、存活分析、ROC 共用）"}, {"date": "2026-12-07 06:10", "text": "ROC 曲線：「實際狀態」選單依欄位名稱把可能的金標準欄位排在最前面並分組標示；檢驗數值也把名稱像分數、指數、濃度、marker 的欄位排前面並以虛線框標示"}, {"date": "2026-12-07 06:08", "text": "存活分析：追蹤時間與事件的下拉選單依欄位名稱把可能的欄位排在最前面並分組標示；名稱含 censor／設限的欄位自動以 0 為事件並提醒確認"}, {"date": "2026-12-07 06:06", "text": "存活分析：「存活率的時間點 t」旁附上填寫說明（單位、常見填法、預設值），t 超過最長追蹤時間或風險人數太少時會提醒；教學頁新增「特定時間點的存活率」小節"}]};/*APPVER*/
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MISS=new Set(['','na','n/a','nan','null','none','.','-','—','missing','缺失','無資料','#n/a']);
@@ -1200,8 +1200,9 @@ const RV=a=>`c(${a.map(RS).join(', ')})`;
 const rc=n=>`d$${RQ(n)}`;
 const rfac=(c,ix)=>`factor(as.character(${rc(c.name)}), levels = ${RV(freq(c,ix).map(x=>x[0]))})`;
 const RALL=new Map;
-const rClear=p=>{for(const M of [RALL,SALL])for(const k of [...M.keys()])if(k.startsWith(p))M.delete(k)};
-function rBlock(key,title,code,sp,sas){code=rPkLine(code)+'\n'+code;RALL.set(key,{t:title,code});return `<div class=codebar>${sp?spBlock(sp[0],sp[1]):''}${sas?sasBlock(key,title,sas):''}<details class=rcode><summary>R 程式碼</summary><div class=rbox><button type=button class=rcopy>複製</button><pre><code>${esc(code)}</code></pre>${SWREF('r',code)}</div></details></div>`}
+const rClear=p=>{for(const M of [RALL,SALL,typeof SPALL==='object'?SPALL:new Map])for(const k of [...M.keys()])if(k.startsWith(p))M.delete(k)};
+const SPALL=new Map;
+function rBlock(key,title,code,sp,sas){code=rPkLine(code)+'\n'+code;RALL.set(key,{t:title,code});if(sp&&sp[0]&&sp[0].length)SPALL.set(key,{t:title,steps:sp[0],notes:sp[1]||[]});else SPALL.delete(key);return `<div class=codebar>${sp?spBlock(sp[0],sp[1]):''}${sas?sasBlock(key,title,sas):''}<details class=rcode><summary>R 程式碼</summary><div class=rbox><button type=button class=rcopy>複製</button><pre><code>${esc(code)}</code></pre>${SWREF('r',code)}</div></details></div>`}
 const rCatTest=(r,tab='tab')=>!r?'':r.code==='e'?(/蒙地卡羅/.test(r.name)?`fisher.test(${tab}, simulate.p.value = TRUE, B = 5000)   # Fisher（蒙地卡羅）；工具用相同方法，p 值會有些微隨機差異`:`fisher.test(${tab}${r.c&&r.c.R*r.c.C>4?', workspace = 2e8':''})   # Fisher 精確檢定（Fisher’s exact test）（期望值 < 5 的格子超過 20%）`):`chisq.test(${tab}, correct = FALSE)   # 卡方檢定（chi-square test）；工具不做 Yates 連續性校正（R 的 2×2 預設會做）`;
 const rContTest=(tc,y='y',g='g')=>tc==='a'?`t.test(${y} ~ ${g})   # Welch t 檢定（R 的 t.test 預設即為 Welch）`:tc==='b'?`summary(aov(${y} ~ ${g}))   # 單因子 ANOVA（one-way ANOVA）`:`kruskal.test(${y} ~ ${g})   # Kruskal-Wallis 檢定（Kruskal-Wallis test）（偏態 |skew| > 1）`;
 function rPosthoc(sk){return sk?['# 事後比較：Dunn 檢定（Dunn’s test） + Holm 校正（Holm correction）（需安裝 dunn.test）','ok <- !is.na(y) & !is.na(g)','dn <- dunn.test::dunn.test(y[ok], droplevels(g[ok]), method = "none", altp = TRUE, kw = FALSE, table = FALSE)','data.frame(comparison = dn$comparisons, z = dn$Z, p = dn$altP, p.holm = p.adjust(dn$altP, "holm"))','# 註：用 p.adjust() 做 Holm 與工具相同；dunn.test(method = "holm") 沒有做單調化，數值可能較小']
@@ -2632,6 +2633,8 @@ async function chartPngs(){const W=640,out={cont:[],cat:[]},off=document.createE
   const sc=scopeText().replace(/^範圍：/,'');
   try{for(const c of EX.cc){off.style.height=c.h+'px';c.f(off);const [svg,h]=wrapSvg(off.innerHTML,W,c.h,c.t,`${sc}｜${c.s}`,c.n);out.cont.push({url:await toPng(svg,W,h),w:W,h})}
     for(const k of EX.kc){const [inner,ih]=catSvg(k,W),[svg,h]=wrapSvg(inner,W,ih,k.t,`${sc}｜${k.s}`,k.n);out.cat.push({url:await toPng(svg,W,h),w:W,h})}
+    out.sec={};for(const [sh,sel] of [['配對與重複測量','#prout svg[data-pr]'],['迴歸分析','#rgout svg[data-rg]'],['存活分析','#svout svg[data-sv]'],['ROC 曲線','#rcout svg[data-rc]']]){const L=out.sec[sh]=[];
+      for(const sv of $$(sel)){const fn=draws.get(sv);if(!fn||!sv.clientHeight)continue;const ow=sv.style.width,H=sv.clientHeight;sv.style.width=W+'px';try{fn();const inner=sv.innerHTML,[svg,h]=wrapSvg(inner,W,H,sv.getAttribute('aria-label')||sh,sc,'');L.push({url:await toPng(svg,W,h),w:W,h})}finally{sv.style.width=ow;fn()}}}
     out.adv=[];for(const c of EX.ac){off.style.height=c.h+'px';c.f(off);const [svg,h]=wrapSvg(off.innerHTML,W,c.h,c.t,`${sc}${c.s?'｜'+c.s:''}`,c.n);out.adv.push({url:await toPng(svg,W,h),w:W,h})}}
   finally{off.remove()}return out}
 let EJP=null;
@@ -2650,21 +2653,32 @@ async function exportXlsx(liteOnly){liteOnly=liteOnly===true;
     add('說明',[['使用提醒','此網頁僅供教學與快速瀏覽資料表格使用；如需進行學術研究分析或發表，請使用專業統計軟體（如 R、SAS、SPSS、Stata）進行統計分析。'],['資料來源',src],['分析範圍',scopeText()],['總表分組欄',t1g==='__g'?group:t1g||'不分組'],['匯出時間',new Date().toLocaleString('zh-TW')],[],
       ['方法','連續變項：平均 ± SD；偏態 |skew| > 1 者以中位數 [IQR] 描述並用 Kruskal–Wallis 檢定；常態者兩組用 Welch t 檢定（Welch’s t-test）、三組以上用 ANOVA。'],
       ['','類別變項：n (%)，百分比以有效值為分母；組間比較用卡方檢定（chi-square test）。'],['','只包含「顯示設定」中勾選的變數與統計項目；完整欄位清單見「欄位概覽」。'],
-      ['','「原始資料」為目前範圍內的資料列，只含勾選的變數（另加分組變項）；空白代表缺失。'],['','圖表放在「連續變項」「類別變項」工作表的表格右側；勾選的進階圖表放在「進階圖表」工作表。'],['','由 Excel 欄位分析器在瀏覽器中計算。製作者：JH CHIU｜Made with Claude Opus 5.5'],[],['參考資料',''],...$$('#learn-refs li').map((li,i)=>[`[${i+1}]`,li.textContent.trim()])],120);
+      ['','「原始資料」為目前範圍內的資料列，只含勾選的變數（另加分組變項）；空白代表缺失。'],['','圖表放在各工作表的表格右側（連續變項、類別變項、配對與重複測量、迴歸分析、存活分析、ROC 曲線）；勾選的進階圖表放在「進階圖表」工作表。各分析的白話結論列在該工作表表格下方的「結論」。'],['','「程式碼」工作表列出對應的 R、SAS 程式碼與 SPSS 操作步驟（每列一行，可整段複製）；「變數整理」工作表列出合併／分割的變更紀錄。'],['','由 Excel 欄位分析器在瀏覽器中計算。製作者：JH CHIU｜Made with Claude Opus 5.5'],[],['參考資料',''],...$$('#learn-refs li').map((li,i)=>[`[${i+1}]`,li.textContent.trim()])],120);
     add('欄位概覽',[['欄位','採用類型','自動判定','是否分析','有效 n','缺失','相異值','備註'],...cols.map(c=>[c.name,TL[c.type],TL[c.auto],c.show&&c.type!=='skip'?'是':'否',c.nValid,c.nMiss,c.uniq,c.type==='skip'?(c.why||'手動排除'):''])]);
     {const g=gcol(),g2=t1g&&t1g!=='__g'?cols.find(c=>c.name===t1g):null,rc=cols.filter(c=>(c.show&&c.type!=='skip')||isG(c)||c===g2);
       const [ws]=add('原始資料',[rc.map(c=>c.name),...act().map(i=>rc.map(c=>c.raw[i]??''))]);ws.views=[{state:'frozen',ySplit:1}]}
     if(SH.sec.t1)add('描述統計總表',[...t1AOA(),[],[$('#t1note').dataset.plain||$('#t1note').textContent]]);
     const cmp=isCmp(),CK=[0,0,'n','miss','mean','sd','med','iqr','iqr','range','range','sk','out','sw','P','P'],keep=CK.map(k=>!k||(k==='P'?cmp:!!SH.st[k])),kf=r=>r.filter((_,i)=>keep[i]);
-    if(SH.sec.cont){const [ws,n]=add('連續變項',[kf(['變項',cmp?'組別':'範圍','有效 n','缺失','平均','標準差','中位數','Q1','Q3','最小','最大','偏態','離群值','Shapiro-Wilk p','p 值','檢定']),...EX.cont.map(kf)]);place(ws,n+1,P.cont)}
-    if(SH.sec.cat){const [ws,n]=add('類別變項',[EX.catHead,...EX.cat]);place(ws,n+1,P.cat)}
+    const txt=e=>{const k=e.cloneNode(true);k.querySelectorAll('sup,button').forEach(x=>x.remove());return k.textContent.replace(/\s+/g,' ').replace(/^結論：/,'').trim()};
+    const concIn=sel=>$$(sel+' .aconc').filter(e=>e.offsetParent!==null||e.closest('details')).map(txt);
+    const cardConc=sel=>$$(sel+' article.card').map(a=>{const c=a.querySelector('.aconc');return c?[(a.querySelector('h3,header')?.textContent||'').replace(/\s+/g,' ').replace(/\s*(連續|類別)\s*(Continuous|Categorical)?\s*$/,'').trim(),txt(c)]:null}).filter(Boolean);
+    const withConc=(aoa,cs)=>cs.length?[...aoa,[],['結論'],...cs.map(c=>Array.isArray(c)?c:[c])]:aoa;
+    if(SH.sec.cont){const [ws,n]=add('連續變項',withConc([kf(['變項',cmp?'組別':'範圍','有效 n','缺失','平均','標準差','中位數','Q1','Q3','最小','最大','偏態','離群值','Shapiro-Wilk p','p 值','檢定']),...EX.cont.map(kf)],cardConc('#cont')));place(ws,n+1,P.cont)}
+    if(SH.sec.cat){const [ws,n]=add('類別變項',withConc([EX.catHead,...EX.cat],cardConc('#cat')));place(ws,n+1,P.cat)}
     if(SH.sec.ai&&EX.ai&&EX.ai.length)add('方法建議',[['分析','方法','判定','原因','結果'],...EX.ai]);
     if(SH.sec.cont&&EX.ph.length)add('事後比較',[['變項','方法','比較','差異','p（校正後）'],...EX.ph]);
-    if(SH.sec.pr&&EX.pr.length)add('配對與重複測量',[['變項','方法','判定','原因','結果'],...EX.pr]);
-    if(SH.sec.rg&&EX.rg.length)add('迴歸分析',EX.rg);
-    if(SH.sec.sv&&EX.sv.length)add('存活分析',EX.sv);
-    if(SH.sec.rc&&EX.rc.length)add('ROC 曲線',EX.rc);
+    const secSheet=(name,aoa,sel)=>{const [ws,n]=add(name,withConc(aoa,concIn(sel)));if(P.sec&&P.sec[name]&&P.sec[name].length)place(ws,n+1,P.sec[name])};
+    if(SH.sec.pr&&EX.pr.length)secSheet('配對與重複測量',[['變項','方法','判定','原因','結果'],...EX.pr],'#prout');
+    if(SH.sec.rg&&EX.rg.length)secSheet('迴歸分析',EX.rg,'#rgout');
+    if(SH.sec.sv&&EX.sv.length)secSheet('存活分析',EX.sv,'#svout');
+    if(SH.sec.rc&&EX.rc.length)secSheet('ROC 曲線',EX.rc,'#rcout');
     if(!lite&&SH.sec.adv&&P.adv.length){const ws=wb.addWorksheet('進階圖表');ws.getColumn(1).width=4;place(ws,1,P.adv)}
+    if(RECLOG.length)add('變數整理',[['#','變更內容','新增的欄位','對應的 R 程式碼'],...RECLOG.map((L,k)=>[k+1,L.desc,L.names.join('、'),L.r.split('\n').filter(x=>!x.startsWith('#')).join('\n')]),[],['說明','新增的欄位只存在於該次網頁操作；這些欄位已包含在「原始資料」工作表中。R 程式碼假設資料框名稱為 d。']],90);
+    {const strip=h=>String(h).replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim(),rows=[['區塊','軟體','程式碼／操作步驟（每列一行）']];
+      const pushCode=(blk,sw,code)=>{String(code).split('\n').forEach((l,i)=>rows.push([i?'':blk,i?'':sw,l]));rows.push([])};
+      pushCode('讀入資料與共用函式','R',rSetup());pushCode('讀入資料','SAS',sasSetup());{const d=document.createElement('div');d.innerHTML=spSetup();const ls=[...d.querySelectorAll('li')].map(x=>strip(x.innerHTML));if(ls.length){ls.forEach((l,i)=>rows.push([i?'':'開檔與篩選',i?'':'SPSS',`${i+1}. ${l}`]));rows.push([])}}
+      for(const [k,v] of RALL){pushCode(v.t,'R',v.code);const sa=SALL.get(k);if(sa)pushCode(sa.t,'SAS',sa.code);const sp=SPALL.get(k);if(sp){sp.steps.forEach((l,i)=>rows.push([i?'':sp.t,i?'':'SPSS',`${i+1}. ${strip(l)}`]));(sp.notes||[]).forEach(l=>rows.push(['','',`註：${strip(l)}`]));rows.push([])}}
+      if(rows.length>1){const [ws]=add('程式碼',rows,120);if(ws&&ws.getColumn){ws.getColumn(3).font={name:'Consolas'}}}}
     if(lite){await save(baseName()+'_分析結果.xlsx',LITE.writeXlsx(LS));if(window.OFFLINE)emsg('已下載（離線版的 Excel 不含圖表，圖表請匯出 HTML 報告）');return}
     const buf=await wb.xlsx.writeBuffer();
     await save(baseName()+'_分析結果.xlsx',new Uint8Array(buf));
