@@ -29,14 +29,14 @@
 - **迴歸分析**：連續依變項用線性迴歸（係數、95% CI、R²、VIF、殘差圖），二元依變項用邏輯斯迴歸（OR、Wald CI、概似比檢定、Nagelkerke R²、AUC 與 ROC、EPV 與分離警示）；類別自變項自動轉成虛擬變項
 - **對應的 SPSS 操作**：同樣位置有「SPSS 操作」，列出選單路徑（SPSS 27 以上、英文介面）與要放入的變項、要勾選的選項及該看哪一列輸出；教學頁的對照表也列出 SPSS 選單
 - **對應的 SAS 程式碼**：同樣位置有「SAS 程式碼」（SAS/STAT 9.4 或 Viya，PROC IMPORT／MEANS／UNIVARIATE／TTEST／GLM／NPAR1WAY／FREQ／CORR／MULTTEST），可複製或下載完整 .sas 檔；SAS 沒有內建的方法（Games-Howell、Dunn、Fleiss κ）會註明替代做法
-- **對應的 R 程式碼**：開頭會列出需要手動安裝的套件；總表、每張變數卡片、方法建議、進階圖表與一致性計算器下方都有「R 程式碼」，依目前的資料、篩選與分組產生，可複製或下載完整 R 腳本；教學頁另有 R 函式對照表
+- **對應的 R 程式碼**：開頭會列出需要手動安裝的套件；可下載 .R 腳本或 Google Colab 筆記本（.ipynb）；總表、每張變數卡片、方法建議、進階圖表與一致性計算器下方都有「R 程式碼」，依目前的資料、篩選與分組產生，可複製或下載完整 R 腳本；教學頁另有 R 函式對照表
 - R、SAS、SPSS 區塊都附上軟體官方文件的參考資料（教學頁參考資料 38–47：R 與 CRAN 套件、IBM SPSS Statistics、SAS/STAT User's Guide、SAS MAGREE 巨集）
 
 ## 與 R 的核對
 
 核對腳本已加入配對、重複測量與迴歸的項目（共 150 項以上），這部分尚待以 R 重新執行確認。
 
-工具的統計計算已用 R 4.1.0 逐項核對：`tools/r_check/stat_check.R` 內含範例資料與工具算出的數值，在 RStudio 執行即可重新比對；結果見 `tools/r_check/r_check_result.txt`。
+工具的統計計算已用 R 4.1.0 逐項核對：`tools/r_check/stat_check.R` 內含範例資料與工具算出的數值，在 RStudio 執行即可重新比對；也可用 `tools/r_check/stat_check.ipynb` 在 Google Colab（R 執行階段）執行；結果見 `tools/r_check/r_check_result.txt`。
 
 - 第一版 63 項中 62 項一致（差異小於 0.0001，多數在小數第 8 位以後）。
 - Dunn 事後比較的 Holm 校正與 R 的 `p.adjust(..., "holm")` 相同；`dunn.test` 套件內建的 Holm 沒有做單調化，數值可能較小。
