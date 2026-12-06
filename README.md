@@ -25,16 +25,20 @@
 - 「統計分析教學」分頁：拿到新資料的分析流程圖、觀察者間一致性（Cohen／加權／Fleiss κ、ICC、Bland–Altman）教學與計算器、變項類型、描述統計、常態性、檢定選擇、p 值、相關、圖表判讀、報告撰寫與工具限制，附參考文獻（DOI／PMID）與互動練習（檢定選擇小幫手、偏態、Q-Q 圖、相關係數、多重比較、SD／SE／CI）
 - 工具頁各表格與圖表說明附參考文獻編號；匯出的 Excel 與 HTML 報告附完整文獻清單
 - 常駐目錄（寬螢幕為左側欄，較窄時為區塊捷徑列），快速跳到各區塊與變數
+- **配對與重複測量**：依時間順序點選同一批人的重複測量欄位（寬格式），自動選擇配對 t 檢定／Wilcoxon 符號等級檢定（2 次）、重複量數 ANOVA（含 Mauchly 與 Greenhouse-Geisser）／Friedman（3 次以上），二元結果用 McNemar／Cochran's Q，附 Holm 校正的事後比較與平均變化圖
+- **迴歸分析**：連續依變項用線性迴歸（係數、95% CI、R²、VIF、殘差圖），二元依變項用邏輯斯迴歸（OR、Wald CI、概似比檢定、Nagelkerke R²、AUC 與 ROC、EPV 與分離警示）；類別自變項自動轉成虛擬變項
 - **對應的 SPSS 操作**：同樣位置有「SPSS 操作」，列出選單路徑（SPSS 27 以上、英文介面）與要放入的變項、要勾選的選項及該看哪一列輸出；教學頁的對照表也列出 SPSS 選單
 - **對應的 SAS 程式碼**：同樣位置有「SAS 程式碼」（SAS/STAT 9.4 或 Viya，PROC IMPORT／MEANS／UNIVARIATE／TTEST／GLM／NPAR1WAY／FREQ／CORR／MULTTEST），可複製或下載完整 .sas 檔；SAS 沒有內建的方法（Games-Howell、Dunn、Fleiss κ）會註明替代做法
-- **對應的 R 程式碼**：總表、每張變數卡片、方法建議、進階圖表與一致性計算器下方都有「R 程式碼」，依目前的資料、篩選與分組產生，可複製或下載完整 R 腳本；教學頁另有 R 函式對照表
+- **對應的 R 程式碼**：開頭會列出需要手動安裝的套件；總表、每張變數卡片、方法建議、進階圖表與一致性計算器下方都有「R 程式碼」，依目前的資料、篩選與分組產生，可複製或下載完整 R 腳本；教學頁另有 R 函式對照表
 - R、SAS、SPSS 區塊都附上軟體官方文件的參考資料（教學頁參考資料 38–47：R 與 CRAN 套件、IBM SPSS Statistics、SAS/STAT User's Guide、SAS MAGREE 巨集）
 
 ## 與 R 的核對
 
+核對腳本已加入配對、重複測量與迴歸的項目（共 150 項以上），這部分尚待以 R 重新執行確認。
+
 工具的統計計算已用 R 4.1.0 逐項核對：`tools/r_check/stat_check.R` 內含範例資料與工具算出的數值，在 RStudio 執行即可重新比對；結果見 `tools/r_check/r_check_result.txt`。
 
-- 63 項中 62 項一致（差異小於 0.0001，多數在小數第 8 位以後）。
+- 第一版 63 項中 62 項一致（差異小於 0.0001，多數在小數第 8 位以後）。
 - Dunn 事後比較的 Holm 校正與 R 的 `p.adjust(..., "holm")` 相同；`dunn.test` 套件內建的 Holm 沒有做單調化，數值可能較小。
 - 卡方檢定在 2×2 表不做 Yates 連續性校正，對應 `chisq.test(tab, correct = FALSE)`。
 - Spearman 的 p 值用 t 近似，對應 `cor.test(..., method = "spearman", exact = FALSE)`。
