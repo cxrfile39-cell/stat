@@ -388,7 +388,23 @@ tool <- c(
   "roc_thr2" = 24.85,
   "roc_se2" = 0.575,
   "roc_sp2" = 0.6212121212,
-  "roc_cmp_p" = 0.3337036377
+  "roc_cmp_p" = 0.3337036377,
+  "roc_ppv1" = 0.325,
+  "roc_ppvlo1" = 0.2244595852,
+  "roc_ppvhi1" = 0.4389370456,
+  "roc_npv1" = 0.86,
+  "roc_npvlo1" = 0.7762720186,
+  "roc_npvhi1" = 0.9212945951,
+  "roc_lrp1" = 1.685185185,
+  "roc_lrn1" = 0.5697674419,
+  "roc_ppv2" = 0.3150684932,
+  "roc_ppvlo2" = 0.2112956877,
+  "roc_ppvhi2" = 0.4343865966,
+  "roc_npv2" = 0.8282828283,
+  "roc_npvlo2" = 0.739361082,
+  "roc_npvhi2" = 0.8966666781,
+  "roc_lrp2" = 1.518,
+  "roc_lrn2" = 0.6841463415
 )
 
 res <- list()
@@ -567,7 +583,12 @@ safely("pROC", {
     r <- pROC::roc(dat$dm, x, ci = TRUE, quiet = TRUE); cc <- as.numeric(r$ci)
     add(paste0("roc_auc", j), as.numeric(pROC::auc(r))); add(paste0("roc_lo", j), cc[1]); add(paste0("roc_hi", j), cc[3])
     cb <- pROC::coords(r, "best", ret = c("threshold", "sensitivity", "specificity"), transpose = FALSE)
-    add(paste0("roc_thr", j), cb$threshold[1]); add(paste0("roc_se", j), cb$sensitivity[1]); add(paste0("roc_sp", j), cb$specificity[1]) }
+    add(paste0("roc_thr", j), cb$threshold[1]); add(paste0("roc_se", j), cb$sensitivity[1]); add(paste0("roc_sp", j), cb$specificity[1])
+    k <- pROC::coords(r, "best", ret = c("tp", "fp", "fn", "tn"), transpose = FALSE)[1, ]
+    bp <- binom.test(k$tp, k$tp + k$fp)$conf.int; bn <- binom.test(k$tn, k$tn + k$fn)$conf.int
+    add(paste0("roc_ppv", j), k$tp / (k$tp + k$fp)); add(paste0("roc_ppvlo", j), bp[1]); add(paste0("roc_ppvhi", j), bp[2])
+    add(paste0("roc_npv", j), k$tn / (k$tn + k$fn)); add(paste0("roc_npvlo", j), bn[1]); add(paste0("roc_npvhi", j), bn[2])
+    add(paste0("roc_lrp", j), (k$tp / (k$tp + k$fn)) / (k$fp / (k$fp + k$tn))); add(paste0("roc_lrn", j), (k$fn / (k$tp + k$fn)) / (k$tn / (k$fp + k$tn))) }
   okr <- !is.na(dat$age) & !is.na(dat$bmi)
   add("roc_cmp_p", pROC::roc.test(pROC::roc(dat$dm[okr], dat$age[okr], quiet = TRUE), pROC::roc(dat$dm[okr], dat$bmi[okr], quiet = TRUE), method = "delong")$p.value) })
 
