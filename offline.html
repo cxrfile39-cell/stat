@@ -47,7 +47,7 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
   <div class="nojs" id="nojs">⚠ <b>網頁程式目前沒有執行，所以無法上傳與分析。</b>常見原因是用手機的「檔案」App、檔案管理員或郵件附件預覽開啟了這個 HTML 檔，這些預覽不會執行網頁程式。請改用<b>電腦的瀏覽器</b>（Chrome、Edge、Safari、Firefox）開啟這個檔案；在手機上請使用網頁版：<a href="https://cxrfile39-cell.github.io/stat/">https://cxrfile39-cell.github.io/stat/</a></div>
   <h1>Excel 欄位分析器 <small class="offbadge">離線版</small></h1>
   <p class="warnbar" role="note"><b>⚠ 使用提醒</b>此網頁僅供教學與快速瀏覽資料表格使用；如需進行學術研究分析或發表，請使用專業統計軟體（如 R、SAS、SPSS、Stata）進行統計分析。</p>
-  <div class="offnote"><p>你正在使用<b>離線版</b>（版本 2026-12-06 11:03）：不連線到任何外部網站。可讀取 .xlsx 與 .csv（不支援舊版 .xls）；匯出的 Excel 不含圖表圖片，圖表請匯出 HTML 報告。</p><p><button type="button" id="chkbtn">檢查更新</button> <small class="mute">按下後才會連線到 GitHub 比對版本，不會傳送任何資料。</small></p><div id="chkmsg" role="status"></div></div>
+  <div class="offnote"><p>你正在使用<b>離線版</b>（版本 2026-12-06 11:05）：不連線到任何外部網站。可讀取 .xlsx 與 .csv（不支援舊版 .xls）；匯出的 Excel 不含圖表圖片，圖表請匯出 HTML 報告。</p><p><button type="button" id="chkbtn">檢查更新</button> <small class="mute">按下後才會連線到 GitHub 比對版本，不會傳送任何資料。</small></p><div id="chkmsg" role="status"></div></div>
   <nav class="vtabs" aria-label="頁面"><a href="#top" id="tab-tool">分析工具</a><a href="#learn" id="tab-learn">統計分析教學</a></nav>
   <p class="lead tool">上傳 Excel 或 CSV，自動判斷每個欄位是<b>連續變項（continuous variable）</b>或<b>類別變項（categorical variable）</b>並分別分析。可以選一個類別變項當<b>分組</b>，各組並排比較，或只看某個<b>子群</b>；結果可匯出成 Excel 或 HTML 報告。檔案只在你的瀏覽器裡處理，不會上傳。</p>
   <div class="drop tool" id="drop">
@@ -616,17 +616,19 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
       <li>描述研究對象的基本特性：連續變項寫平均（SD）或中位數（IQR），類別變項寫 n（%），並註明每個變項的缺失筆數<sup><a href="#learn-ref-13">13</a></sup>。</li>
       <li>在方法段寫清楚使用的檢定，以及何時改用無母數檢定。</li>
       <li>隨機分派試驗（randomised controlled trial, RCT）的基線表（baseline table）不建議做顯著性檢定（significance test），因為組間差異本來就是隨機造成的<sup><a href="#learn-ref-14">14</a></sup>；可在「顯示設定」關掉總表的 p 值欄。</li>
-      <li>觀察性研究（observational study）的組間差異可能來自干擾因子（confounder），單變項比較的結果不能直接解讀為因果<sup><a href="#learn-ref-13">13</a></sup>。需要調整干擾因子時，應使用迴歸等多變項方法（multivariable regression，本工具未提供）。</li>
+      <li>觀察性研究（observational study）的組間差異可能來自干擾因子（confounder），單變項比較的結果不能直接解讀為因果<sup><a href="#learn-ref-13">13</a></sup>。需要調整干擾因子時，應使用迴歸等多變項方法（multivariable regression，見<a href="#learn-reg">迴歸分析</a>）。</li>
     </ul>
   </section>
 
   <section id="learn-limits">
     <h2>本工具的限制 <small class=en>Limitations</small></h2>
     <ul>
+      <li>除了「配對與重複測量」區塊，其他檢定都假設各筆資料彼此獨立（independent observations）；同一人的重複測量請放在不同欄位（寬格式），用「配對與重複測量」分析，不要放在同一欄當作不同的人。</li>
+      <li>配對與重複測量只納入每次都有資料的受試者（完整配對），不支援長格式資料；組別 × 時間的交互作用（混合設計 ANOVA）、線性混合模型（linear mixed model）與廣義估計方程式（GEE）沒有提供。</li>
+      <li>迴歸分析只提供線性迴歸與二元邏輯斯迴歸，只使用所有變項都有資料的受試者（complete-case analysis，不做缺失值插補）；沒有交互作用項、非線性項（如平方項、樣條）、變項篩選（stepwise）、多類別或序位邏輯斯迴歸、Poisson 迴歸與存活分析（Cox regression）。</li>
+      <li>邏輯斯迴歸的 95% CI 為 Wald 區間（R 的 confint() 預設為輪廓概似區間，數值會略有不同），未提供 Hosmer-Lemeshow 等校準度檢定；VIF 以每個係數欄位計算，類別變項不是 GVIF。</li>
       <li>一致性計算器的信賴區間以 bootstrap 估計；Fleiss' κ 假設每個對象由相同人數的評分者評分，且只使用所有評分者都有值的資料列。</li>
-      <li>沒有提供配對資料檢定（paired test，例如配對 t 檢定、Wilcoxon 符號等級檢定）、重複測量分析與迴歸分析（regression）。</li>
       <li>Hodges–Lehmann 信賴區間使用常態近似，未做同分校正；大型表格的 Fisher 檢定以蒙地卡羅模擬估計，每次結果可能有極小差異。</li>
-      <li>所有檢定都假設各筆資料彼此獨立（independent observations）；同一人重複測量的資料不適用。</li>
       <li>欄位類型是自動判斷的，分析前請確認每個欄位的類型是否正確。</li>
       <li>結果適合作為探索與初步整理；正式發表前，建議用統計軟體複核或諮詢統計人員。</li>
     </ul>
@@ -735,7 +737,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 
 <script>
 {
-const APPVER={"v": "202612061103", "date": "2026-12-06 11:03", "notes": [{"date": "2026-12-06 10:59", "text": "R 核對更新：R 4.6.2 逐項核對 138 項，全部一致"}, {"date": "2026-12-06 09:54", "text": "R 程式碼可下載成 Google Colab 筆記本（.ipynb，R 執行階段）"}, {"date": "2026-12-06 08:34", "text": "新增「配對與重複測量」與「迴歸分析」區塊（含 R／SAS／SPSS 與參考資料），教學頁新增兩個章節與互動練習；R 程式碼開頭列出需手動安裝的套件；修正總表 SAS 程式碼錯誤"}, {"date": "2026-12-06 08:19", "text": "R 程式碼、SAS 程式碼與 SPSS 操作都附上軟體官方文件的參考資料（參考資料 38–47）；註明新版 SPSS 的 Compare Means 選單已改名"}, {"date": "2026-12-06 04:23", "text": "目錄同時列出「分析工具」與「統計分析教學」兩個分頁，各層細項點 ▸ 才展開；點另一分頁的項目會直接切換並跳到該處"}, {"date": "2026-12-06 04:11", "text": "每個統計分析加上對應的 SAS 程式碼（可複製、可下載完整 .sas）；教學頁對照表加入 SAS 欄"}, {"date": "2026-12-05 20:39", "text": "每個統計分析加上 SPSS 操作路徑（依目前變數與分組）；教學頁對照表加入 SPSS 選單"}, {"date": "2026-12-05 12:28", "text": "每個統計分析加上對應的 R 程式碼（可複製、可下載完整 R 腳本）；教學頁新增 R 函式對照表；註明卡方不做 Yates 校正、Dunn 的 Holm 與 p.adjust() 相同"}, {"date": "2026-12-05 09:57", "text": "移除 GoatCounter 瀏覽人次統計"}, {"date": "2026-12-05 09:29", "text": "網頁版加入 GoatCounter 匿名瀏覽人次統計，頁尾顯示今日瀏覽人次（離線版不含）"}]};/*APPVER*/
+const APPVER={"v": "202612061105", "date": "2026-12-06 11:05", "notes": [{"date": "2026-12-06 11:05", "text": "更新「本工具的限制」：配對、重複測量與迴歸已提供，改列出這些分析目前的限制；統計方法建議改為指向新的區塊"}, {"date": "2026-12-06 10:59", "text": "R 核對更新：R 4.6.2 逐項核對 138 項，全部一致"}, {"date": "2026-12-06 09:54", "text": "R 程式碼可下載成 Google Colab 筆記本（.ipynb，R 執行階段）"}, {"date": "2026-12-06 08:34", "text": "新增「配對與重複測量」與「迴歸分析」區塊（含 R／SAS／SPSS 與參考資料），教學頁新增兩個章節與互動練習；R 程式碼開頭列出需手動安裝的套件；修正總表 SAS 程式碼錯誤"}, {"date": "2026-12-06 08:19", "text": "R 程式碼、SAS 程式碼與 SPSS 操作都附上軟體官方文件的參考資料（參考資料 38–47）；註明新版 SPSS 的 Compare Means 選單已改名"}, {"date": "2026-12-06 04:23", "text": "目錄同時列出「分析工具」與「統計分析教學」兩個分頁，各層細項點 ▸ 才展開；點另一分頁的項目會直接切換並跳到該處"}, {"date": "2026-12-06 04:11", "text": "每個統計分析加上對應的 SAS 程式碼（可複製、可下載完整 .sas）；教學頁對照表加入 SAS 欄"}, {"date": "2026-12-05 20:39", "text": "每個統計分析加上 SPSS 操作路徑（依目前變數與分組）；教學頁對照表加入 SPSS 選單"}, {"date": "2026-12-05 12:28", "text": "每個統計分析加上對應的 R 程式碼（可複製、可下載完整 R 腳本）；教學頁新增 R 函式對照表；註明卡方不做 Yates 校正、Dunn 的 Holm 與 p.adjust() 相同"}, {"date": "2026-12-05 09:57", "text": "移除 GoatCounter 瀏覽人次統計"}]};/*APPVER*/
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MISS=new Set(['','na','n/a','nan','null','none','.','-','—','missing','缺失','無資料','#n/a']);
@@ -1615,7 +1617,7 @@ function adviseCC(a,b,A){const [x,y]=pairs(a,b,A),rows=[],facts=[];if(x.length<4
   rows.push(advRow('Pearson 相關係數（Pearson correlation）',bothN&&!out?'ok':bothN?'warn':'no',[bothN?'兩變項都接近常態':'至少一個變項明顯偏離常態',out?`有 ${out} 個極端值（超出 3×IQR），可能大幅影響 r`:mild?`有 ${mild} 個輕度離群值（1.5–3×IQR），影響有限`:'沒有離群值','只衡量直線關係，請先看散佈圖確認'],P?`r = ${P.r.toFixed(3)}${ci}，${fp(P.p)}`:'',[11]));
   rows.push(advRow('Spearman 等級相關（Spearman rank correlation）',bothN&&!out?'warn':'ok',bothN&&!out?['也適用，衡量單調關係；資料接近常態時 Pearson 較常用']:['以等級計算，不受偏態與離群值影響','適合單調但非直線的關係'],S?`ρ = ${S.r.toFixed(3)}，${fp(S.p)}`:'',[11]));
   if(P&&S&&Math.abs(P.r-S.r)>.15)facts.push(`Pearson 與 Spearman 差距 ${Math.abs(P.r-S.r).toFixed(2)}，可能受離群值或非線性影響。`);
-  rows.push(advRow('線性迴歸（linear regression）','no',['本工具未提供；若要預測或調整其他變項，請使用統計軟體'],'',[]));
+  rows.push(advRow('線性迴歸（linear regression）','warn',['想用一個變項預測另一個，或同時調整其他變項時使用','請到下方「迴歸分析」區塊，依變項選要預測的結果'],'',[56]));
   return {rows,facts,chart:['sc',a.name,b.name]}}
 function adviseTwo(a,b,A){if(a.type==='cont'&&b.type==='cont')return adviseCC(a,b,A);if(a.type==='cat'&&b.type==='cat')return adviseKK(a,b,A);const y=a.type==='cont'?a:b,g=a.type==='cont'?b:a;return adviseCK(y,g,A)}
 
@@ -1693,7 +1695,7 @@ function renderAdvise(){const A=act(),pool=cols.filter(c=>c.type!=='skip');AVN=A
   else{const prs=[];for(let i=0;i<vs.length;i++)for(let j=i+1;j<vs.length;j++){const r=adviseTwo(vs[i],vs[j],A),ok=r.rows.filter(x=>x.status==='ok'),best=ok.find(x=>/p (=|&lt;) /.test(x.res||''))||ok[0];const mm=best&&(best.res||'').match(/p (=|&lt;) ([0-9.]+)/);prs.push({a:vs[i].name,b:vs[j].name,best,p:mm?(mm[1]==='&lt;'?.0005:+mm[2]):null,why:best?'':((r.facts||[])[0]||'目前沒有適用的方法')})}
     const adj=holm(prs.map(x=>x.p));
     const RP=['# 兩兩組合：每對用建議方法，最後做 Holm 校正','p <- c()'];prs.forEach(x=>{const m=x.best&&rmFind(x.best);if(!m||!m[2])return;const a=cols.find(c=>c.name===x.a),b=cols.find(c=>c.name===x.b);RP.push('',`# ${x.a} × ${x.b}：${x.best.name.replace(/<[^>]+>/g,'')}`,...rVars(a,b,A).map(l=>l.replace(/; tab$/,'')),`p[[${RS(x.a+' × '+x.b)}]] <- ${rv(m[2],x.best)}`)});RP.push('','round(cbind(p, holm = p.adjust(p, "holm")), 4)');prs.forEach((x,i)=>EX.ai.push(['兩兩組合',`${x.a} × ${x.b}`,x.best?x.best.name.replace(/<[^>]+>/g,''):'— '+x.why.replace(/<[^>]+>/g,''),'',x.p==null?'':`p ${x.p<.001?'< 0.001':'= '+x.p.toFixed(3)}，Holm 校正 ${adj[i]==null?'—':adj[i].toFixed(3)}`]));
-    h=`<div class=aibox><h3>${vs.length} 個變項的兩兩組合</h3><ul class=facts><li>同時分析 3 個以上變項（例如多元迴歸、ANCOVA、邏輯斯迴歸）本工具未提供，以下列出每一對變項的建議方法。</li><li>一次做很多檢定會增加偽陽性，表格附 Holm 校正後的 p 值${rf(21)}。點選其中 2 個變項可看完整說明。</li></ul>
+    h=`<div class=aibox><h3>${vs.length} 個變項的兩兩組合</h3><ul class=facts><li>以下列出每一對變項的建議方法。若要用多個因子同時解釋一個結果（多元迴歸、ANCOVA、邏輯斯迴歸），請到下方「迴歸分析」區塊；同一批人的重複測量請用「配對與重複測量」區塊。</li><li>一次做很多檢定會增加偽陽性，表格附 Holm 校正後的 p 值${rf(21)}。點選其中 2 個變項可看完整說明。</li></ul>
       <div class=scroll><table class=aitab><thead><tr><th>變項組合</th><th>建議方法</th><th>p</th><th>Holm 校正後 p</th></tr></thead><tbody>${prs.map((x,i)=>`<tr><td class=aipair>${esc(x.a)} × ${esc(x.b)}</td><td data-l="建議方法">${x.best?x.best.name:`— <small class=aiwhy>${x.why}</small>`}</td><td data-l="p">${x.p==null?'—':(x.p<.001?'&lt; 0.001':x.p.toFixed(3))}</td><td data-l="Holm 校正後 p">${adj[i]==null?'—':`<span${adj[i]<.05?' class=sig':''}>${adj[i]<.001?'&lt; 0.001':adj[i].toFixed(3)}</span>`}</td></tr>`).join('')}</tbody></table></div>${rBlock('v:pairs','方法建議：兩兩組合',RP.join('\n'),[[`每一對依「建議方法」欄執行對應的 SPSS 程序（點選其中 2 個變項可看完整步驟）。`,'把各對的 p 值依 Holm 法校正：由小到大排序，第 i 個乘以 (m − i + 1)，再依序取累積最大值（上限 1）。'],['SPSS 沒有針對多個不同檢定一起做 Holm 校正的選項。']],['/* 兩兩組合：每對依「建議方法」執行（點選其中 2 個變項可看完整程式碼），再用 proc multtest 做 Holm 校正 */','/* raw_p 為工具算出的 p 值，也可換成 SAS 的輸出 */','data pv;','  length pair $ 200;',...prs.filter(x=>x.p!=null).map(x=>`  pair = ${SQ(x.a+' × '+x.b)}; raw_p = ${+x.p.toPrecision(6)}; output;`),'run;','proc multtest inpvalues=pv holm; run;'].join('\n'))}</div>`}
   $('#avout').innerHTML=h}
 
