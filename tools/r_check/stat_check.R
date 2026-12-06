@@ -12,7 +12,7 @@
 #  三分類、ex3 兩位測量者連續值）。tool 向量是工具算出的數值。
 # =====================================================================
 
-pkgs <- c("dunn.test", "irr", "pROC")   # 都是小套件，安裝很快；其他都用 R 內建功能（survival 為 R 隨附）
+pkgs <- c("dunn.test", "irr", "pROC", "brant")   # 都是小套件，安裝很快；其他都用 R 內建功能（survival、MASS、nnet 為 R 隨附）
 miss <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
 if (length(miss)) install.packages(miss)
 
@@ -404,7 +404,38 @@ tool <- c(
   "roc_npvlo2" = 0.739361082,
   "roc_npvhi2" = 0.8966666781,
   "roc_lrp2" = 1.518,
-  "roc_lrn2" = 0.6841463415
+  "roc_lrn2" = 0.6841463415,
+  "mn_LR" = 1.884260538,
+  "mn_ll" = -177.2717739,
+  "mn_b_former_0" = 0.3922054293,
+  "mn_se_former_0" = 1.762848044,
+  "mn_b_former_1" = -0.009004209874,
+  "mn_se_former_1" = 0.01785611329,
+  "mn_b_former_2" = 0.158290344,
+  "mn_se_former_2" = 0.4127540575,
+  "mn_b_former_3" = -0.03428140974,
+  "mn_se_former_3" = 0.05234681385,
+  "mn_b_current_0" = 1.278280253,
+  "mn_se_current_0" = 1.566553898,
+  "mn_b_current_1" = -0.01254988151,
+  "mn_se_current_1" = 0.0158437441,
+  "mn_b_current_2" = -0.1382083017,
+  "mn_se_current_2" = 0.3608312537,
+  "mn_b_current_3" = -0.04084480728,
+  "mn_se_current_3" = 0.04711518263,
+  "mn_lr_sex" = 0.4441948765,
+  "ord_LR" = 5.468002369,
+  "ord_ll" = -282.3709895,
+  "ord_b0" = 0.4258948296,
+  "ord_se0" = 0.2693495291,
+  "ord_b1" = -0.01744899186,
+  "ord_se1" = 0.01188502984,
+  "ord_z0" = -2.598945534,
+  "ord_z1" = -1.319513696,
+  "ord_z2" = -0.248835559,
+  "ord_z3" = 0.9831250816,
+  "brant_X2" = 11.57673915,
+  "brant_age" = 9.283944246
 )
 
 res <- list()
@@ -591,6 +622,20 @@ safely("pROC", {
     add(paste0("roc_lrp", j), (k$tp / (k$tp + k$fn)) / (k$fp / (k$fp + k$tn))); add(paste0("roc_lrn", j), (k$fn / (k$tp + k$fn)) / (k$tn / (k$fp + k$tn))) }
   okr <- !is.na(dat$age) & !is.na(dat$bmi)
   add("roc_cmp_p", pROC::roc.test(pROC::roc(dat$dm[okr], dat$age[okr], quiet = TRUE), pROC::roc(dat$dm[okr], dat$bmi[okr], quiet = TRUE), method = "delong")$p.value) })
+
+# ---- 多類別與序位邏輯斯迴歸 -------------------------------------------------
+mm <- na.omit(data.frame(smoke = relevel(factor(dat$smoke), ref = "never"), age = dat$age, sex = factor(dat$sex, levels = c("F", "M")), bmi = dat$bmi))
+mf <- nnet::multinom(smoke ~ age + sex + bmi, data = mm, trace = FALSE); ms <- summary(mf)
+mf0 <- nnet::multinom(smoke ~ 1, data = mm, trace = FALSE)
+add("mn_ll", as.numeric(logLik(mf)), tol = 1e-4); add("mn_LR", 2 * (as.numeric(logLik(mf)) - as.numeric(logLik(mf0))), tol = 1e-4)
+for (cat in c("former", "current")) for (a in 0:3) { add(paste0("mn_b_", cat, "_", a), ms$coefficients[cat, a + 1], tol = 1e-3); add(paste0("mn_se_", cat, "_", a), ms$standard.errors[cat, a + 1], tol = 1e-3) }
+add("mn_lr_sex", 2 * (as.numeric(logLik(mf)) - as.numeric(logLik(nnet::multinom(smoke ~ age + bmi, data = mm, trace = FALSE)))), tol = 1e-3)
+om <- data.frame(sat = factor(dat$sat, levels = 1:5, ordered = TRUE), group = factor(dat$group, levels = c("ctl", "tx")), age = dat$age)
+of <- MASS::polr(sat ~ group + age, data = om, Hess = TRUE); oc <- coef(summary(of))
+add("ord_ll", as.numeric(logLik(of))); add("ord_LR", 2 * (as.numeric(logLik(of)) - as.numeric(logLik(MASS::polr(sat ~ 1, data = om)))))
+for (a in 0:1) { add(paste0("ord_b", a), oc[a + 1, "Value"]); add(paste0("ord_se", a), oc[a + 1, "Std. Error"], tol = 1e-3) }
+for (k in 0:3) add(paste0("ord_z", k), of$zeta[k + 1])
+safely("brant", { bt <- brant::brant(of); add("brant_X2", bt[1, "X2"]); add("brant_age", bt[3, "X2"]) })
 
 # ---- 結果 ---------------------------------------------------------------
 out <- do.call(rbind, res)
