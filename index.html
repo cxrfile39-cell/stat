@@ -323,6 +323,23 @@ table.mini{font-size:14px;background:transparent}table.mini th,table.mini td{pad
   <div id="rgout"></div>
 </div></section>
 
+<section class="band tool" id="survsec" style="padding-top:0"><div class="wrap">
+  <h2>存活分析 <small class=en>Survival analysis</small></h2>
+  <p class="scope"></p>
+  <p class="refline">分析「從起點到事件發生」的時間，例如從確診到死亡、從手術到復發。需要兩個欄位：追蹤時間（到事件發生或最後一次追蹤）與事件（是否發生；沒發生的視為設限 censored）。提供 Kaplan-Meier 存活曲線、log-rank 檢定與 Cox 比例風險迴歸。</p>
+  <div class="rgctl"><label>追蹤時間 <select id="svt"></select></label><label>事件 <select id="sve"></select></label><label id="svevw" hidden>事件值 <select id="svev"></select></label><label>比較組別 <select id="svg"></select></label></div>
+  <div class="avpick" id="svpick" role="group" aria-label="Cox 迴歸的共變項"></div>
+  <div id="svout"></div>
+</div></section>
+<section class="band tool" id="rocsec" style="padding-top:0"><div class="wrap">
+  <h2>ROC 曲線 <small class=en>ROC curve · diagnostic accuracy</small></h2>
+  <p class="scope"></p>
+  <p class="refline">評估一個連續的檢驗數值（例如生物標記、風險分數）區分有無事件的能力：計算 AUC 與 95% CI、找出最佳切點與對應的敏感度和特異度，並可比較最多四個檢驗的 AUC。</p>
+  <div class="rgctl"><label>實際狀態（金標準） <select id="rcy"></select></label><label id="rcevw" hidden>事件 <select id="rcev"></select></label></div>
+  <div class="avpick" id="rcpick" role="group" aria-label="選擇檢驗數值"></div>
+  <div id="rcout"></div>
+</div></section>
+
 <section class="band tool" id="adv" style="padding-top:0"><div class="wrap">
   <h2>進階圖表</h2>
   <p class="scope"></p>
@@ -339,7 +356,7 @@ table.mini{font-size:14px;background:transparent}table.mini th,table.mini td{pad
 .offver{font-weight:400;color:var(--mute);margin-left:8px;font-size:13.5px}.newb{display:inline-block;background:var(--hot);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:1px 8px;margin-left:6px;vertical-align:middle}
 .updbar{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:light-dark(#e7f6ee,#0f3a2a);border:1.5px solid #23a26d;font-size:14.5px;max-width:90ch}.updbar button{min-height:36px;font-size:14px;margin-left:8px}
 .chlog{margin:4px 0 10px;padding-left:20px;font-size:14px}.chlog li{margin:2px 0}.chlog b{white-space:nowrap}
-.offdl{margin:10px 0 0;max-width:90ch}.rcode{margin:4px 0 0;font-size:14px}.rcode>summary{cursor:pointer;font-weight:600;color:var(--mute);list-style:none;display:inline-flex;gap:6px;align-items:center;padding:4px 12px;border:1.5px solid var(--line);border-radius:99px;background:var(--card)}.rcode>summary::before{content:'R';font:700 12px/1 ui-monospace,monospace;background:#2265b8;color:#fff;border-radius:4px;padding:2px 4px}.rcode[open]>summary{color:var(--ink)}.rcode>summary::-webkit-details-marker{display:none}.rbox{position:relative;margin-top:8px}.rbox pre{margin:0;background:#1d2530;color:#e6edf3;border-radius:12px;padding:40px 14px 14px;overflow:auto;max-height:420px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;tab-size:2}.rcopy{position:absolute;top:8px;right:8px;font-size:12.5px;padding:3px 10px;border-radius:99px;border:0;background:#ffffff26;color:#fff;cursor:pointer}.rcopy:hover{background:#ffffff40}.rmain{margin:6px 0 12px}.avc .ord{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:99px;background:var(--hot);color:#fff;font-size:12px;margin-right:6px}.avc[disabled]{opacity:.4;cursor:not-allowed}.prtab{margin:10px 0}.prtab td,.prtab th{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.prtab td:first-child,.prtab th:first-child{text-align:left;white-space:normal;min-width:9em}@media(max-width:600px){.prtab{font-size:13.5px}.prtab td,.prtab th{padding:6px 8px}}.rgfig{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}@media(max-width:700px){.rgfig{grid-template-columns:1fr}}.rgctl{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.rgctl label{display:flex;gap:8px;align-items:center;font-weight:600}.rgctl select{max-width:min(90vw,420px)}.warnt{color:var(--hot);font-weight:600}.rgsum{margin:8px 0;font-size:15px}.aibox details.ph{margin:10px 0}.aibox details.ph>summary{cursor:pointer;font-weight:600}.swref{font-size:12.5px;color:var(--mute);margin:6px 2px 0}.sbox .swref{padding-left:20px}.codebar{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:6px 0 0}.codebar>details{margin:0}.codebar>details[open]{flex-basis:100%}.codebar>div:empty{display:none}.spss>summary::before{content:'S';background:#c2185b}.sas>summary::before{content:'SAS';background:#0b7a5a}.sbox{margin-top:8px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px 10px 6px;font-size:14px;line-height:1.7}.sbox ol{margin:0;padding-left:26px}.sbox li{margin:4px 0}.sbox .spn{margin:8px 0 0;padding-left:26px;color:var(--mute);font-size:13px}.sbox .spv{margin:4px 0;padding-left:20px}.mp{font-weight:600;color:var(--ink);background:#c2185b14;border-radius:6px;padding:0 5px;white-space:normal}.sbox code{font:12.5px ui-monospace,Menlo,Consolas,monospace;background:#0000000d;border-radius:4px;padding:0 4px;overflow-wrap:anywhere}.sbox .rtip{padding-left:20px}.rtab code{font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}table.rtab td[data-l=SPSS]{font-size:13.5px;min-width:16em}@media(max-width:600px){table.rtab thead{display:none}table.rtab tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}table.rtab td{display:block;border:0;padding:2px 0}table.rtab td:first-child{font-weight:700}table.rtab td[data-l=SPSS]::before,table.rtab td[data-l=SAS]::before,table.rtab td[data-l=備註]::before{content:attr(data-l)'：';color:var(--mute);font-size:12.5px}table.rtab code{white-space:normal;overflow-wrap:anywhere}}.rtip{font-size:13.5px;color:var(--mute);margin:8px 0 0}.offact{margin:12px 0}#offbtn.hl{outline:3px solid var(--hot);outline-offset:3px}@media(max-width:600px){table.offtab thead{display:none}table.offtab tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}table.offtab td{display:block;border:0;padding:2px 0}table.offtab td:first-child{font-weight:700}table.offtab td[data-l]{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px}table.offtab td[data-l]::before{content:attr(data-l);font-size:13px;color:var(--mute)}}.offdl summary{cursor:pointer;font-weight:700;font-size:15px;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;background:var(--card);border:1.5px solid var(--line)}
+.offdl{margin:10px 0 0;max-width:90ch}.rcode{margin:4px 0 0;font-size:14px}.rcode>summary{cursor:pointer;font-weight:600;color:var(--mute);list-style:none;display:inline-flex;gap:6px;align-items:center;padding:4px 12px;border:1.5px solid var(--line);border-radius:99px;background:var(--card)}.rcode>summary::before{content:'R';font:700 12px/1 ui-monospace,monospace;background:#2265b8;color:#fff;border-radius:4px;padding:2px 4px}.rcode[open]>summary{color:var(--ink)}.rcode>summary::-webkit-details-marker{display:none}.rbox{position:relative;margin-top:8px}.rbox pre{margin:0;background:#1d2530;color:#e6edf3;border-radius:12px;padding:40px 14px 14px;overflow:auto;max-height:420px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;tab-size:2}.rcopy{position:absolute;top:8px;right:8px;font-size:12.5px;padding:3px 10px;border-radius:99px;border:0;background:#ffffff26;color:#fff;cursor:pointer}.rcopy:hover{background:#ffffff40}.rmain{margin:6px 0 12px}.avc .ord{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:99px;background:var(--hot);color:#fff;font-size:12px;margin-right:6px}.avc[disabled]{opacity:.4;cursor:not-allowed}.prtab{margin:10px 0}.prtab td,.prtab th{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.prtab td:first-child,.prtab th:first-child{text-align:left;white-space:normal;min-width:9em}@media(max-width:600px){.prtab{font-size:13.5px}.prtab td,.prtab th{padding:6px 8px}}.rgfig{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}@media(max-width:700px){.rgfig{grid-template-columns:1fr}}.rgctl{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.rgctl label{display:flex;gap:8px;align-items:center;font-weight:600}.rgctl select{max-width:min(90vw,420px)}.warnt{color:var(--hot);font-weight:600}.svlab{font-weight:600;font-size:14px;align-self:center;margin-right:4px}.svh{margin:18px 0 6px;font-size:17px}.svat{margin:6px 0}.svat input{padding:4px 8px;border:1.5px solid var(--line);border-radius:8px;font:inherit}.rgsum{margin:8px 0;font-size:15px}.aibox details.ph{margin:10px 0}.aibox details.ph>summary{cursor:pointer;font-weight:600}.swref{font-size:12.5px;color:var(--mute);margin:6px 2px 0}.sbox .swref{padding-left:20px}.codebar{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:6px 0 0}.codebar>details{margin:0}.codebar>details[open]{flex-basis:100%}.codebar>div:empty{display:none}.spss>summary::before{content:'S';background:#c2185b}.sas>summary::before{content:'SAS';background:#0b7a5a}.sbox{margin-top:8px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px 10px 6px;font-size:14px;line-height:1.7}.sbox ol{margin:0;padding-left:26px}.sbox li{margin:4px 0}.sbox .spn{margin:8px 0 0;padding-left:26px;color:var(--mute);font-size:13px}.sbox .spv{margin:4px 0;padding-left:20px}.mp{font-weight:600;color:var(--ink);background:#c2185b14;border-radius:6px;padding:0 5px;white-space:normal}.sbox code{font:12.5px ui-monospace,Menlo,Consolas,monospace;background:#0000000d;border-radius:4px;padding:0 4px;overflow-wrap:anywhere}.sbox .rtip{padding-left:20px}.rtab code{font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}table.rtab td[data-l=SPSS]{font-size:13.5px;min-width:16em}@media(max-width:600px){table.rtab thead{display:none}table.rtab tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}table.rtab td{display:block;border:0;padding:2px 0}table.rtab td:first-child{font-weight:700}table.rtab td[data-l=SPSS]::before,table.rtab td[data-l=SAS]::before,table.rtab td[data-l=備註]::before{content:attr(data-l)'：';color:var(--mute);font-size:12.5px}table.rtab code{white-space:normal;overflow-wrap:anywhere}}.rtip{font-size:13.5px;color:var(--mute);margin:8px 0 0}.offact{margin:12px 0}#offbtn.hl{outline:3px solid var(--hot);outline-offset:3px}@media(max-width:600px){table.offtab thead{display:none}table.offtab tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}table.offtab td{display:block;border:0;padding:2px 0}table.offtab td:first-child{font-weight:700}table.offtab td[data-l]{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px}table.offtab td[data-l]::before{content:attr(data-l);font-size:13px;color:var(--mute)}}.offdl summary{cursor:pointer;font-weight:700;font-size:15px;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;background:var(--card);border:1.5px solid var(--line)}
 .offin{background:var(--card);border-radius:12px;padding:14px 16px;margin-top:8px;font-size:15px}.offin p{margin:0 0 10px}
 .offtab{font-size:14px}.offtab td:first-child{font-weight:600;white-space:nowrap}
 .pri2{background:var(--hot);color:#fff;border-color:var(--hot)}#offmsg{font-size:14px;font-weight:600}
@@ -416,11 +433,13 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
         <tr><td data-l="情境 Situation">類別變項，比較各組比例</td><td data-l="描述方式 Summary">個數（百分比）n (%)</td><td data-l="建議檢定 Test">卡方檢定（chi-square test）；期望值小於 5 的格子超過 20% 時改用 Fisher 精確檢定（Fisher's exact test）<sup><a href="#learn-ref-8">8</a>,<a href="#learn-ref-26">26</a></sup></td></tr>
         <tr><td data-l="情境 Situation">同一批人重複測量（配對）</td><td data-l="描述方式 Summary">各時間點的平均 ± SD 或中位數 [IQR]；二元為 n（%）</td><td data-l="建議檢定 Test">2 次：配對 t 檢定（paired t-test）、Wilcoxon 符號等級檢定（Wilcoxon signed-rank test）或 McNemar 檢定（McNemar test）；3 次以上：重複量數 ANOVA（repeated-measures ANOVA）、Friedman 或 Cochran's Q（見<a href="#learn-paired">配對資料與重複測量</a>）<sup><a href="#learn-ref-48">48</a>,<a href="#learn-ref-49">49</a>,<a href="#learn-ref-51">51</a></sup></td></tr>
         <tr><td data-l="情境 Situation">同時調整多個因子</td><td data-l="描述方式 Summary">係數與 95% CI</td><td data-l="建議檢定 Test">結果為連續：線性迴歸（linear regression）；結果為二元：邏輯斯迴歸（logistic regression）（見<a href="#learn-reg">迴歸分析</a>）<sup><a href="#learn-ref-56">56</a>,<a href="#learn-ref-57">57</a></sup></td></tr>
+        <tr><td data-l="情境 Situation">到事件發生的時間（有設限）</td><td data-l="描述方式 Summary">Kaplan-Meier 曲線、中位存活時間 [95% CI]</td><td data-l="建議檢定 Test">比較組別：log-rank 檢定（log-rank test）；調整多個因子：Cox 比例風險迴歸（Cox proportional hazards regression）（見<a href="#learn-surv">存活分析</a>）<sup><a href="#learn-ref-63">63</a>,<a href="#learn-ref-64">64</a>,<a href="#learn-ref-65">65</a></sup></td></tr>
+        <tr><td data-l="情境 Situation">檢驗數值區分有無事件</td><td data-l="描述方式 Summary">敏感度、特異度</td><td data-l="建議檢定 Test">ROC 曲線與 AUC（ROC curve），比較 AUC 用 DeLong 檢定（DeLong test）（見<a href="#learn-roc">ROC 曲線</a>）<sup><a href="#learn-ref-60">60</a>,<a href="#learn-ref-72">72</a></sup></td></tr>
         <tr><td data-l="情境 Situation">兩個連續變項的關係</td><td data-l="描述方式 Summary">散佈圖（scatter plot）</td><td data-l="建議檢定 Test">Pearson 相關係數 r（Pearson correlation，線性、近似常態）或 Spearman 等級相關（Spearman rank correlation） ρ（Spearman rank correlation，單調關係、偏態或序位資料）<sup><a href="#learn-ref-11">11</a></sup></td></tr>
       </tbody></table></div>
 <div class="demo"><div class="dtag">互動練習 Try it</div><h3 style="margin-top:0">檢定選擇小幫手 <small class=en>Test chooser</small></h3>
       <div class="dctl"><label>變項類型 <select id="wz-type"><option value="cont">連續 Continuous</option><option value="cat">類別 Categorical</option></select></label>
-      <label>比較什麼 <select id="wz-g"><option value="2">2 組</option><option value="3">3 組以上</option><option value="rel">兩個連續變項的關係</option><option value="p2">同一批人前後 2 次（配對）</option><option value="pk">同一批人 3 次以上</option><option value="reg">同時調整多個因子</option></select></label>
+      <label>比較什麼 <select id="wz-g"><option value="2">2 組</option><option value="3">3 組以上</option><option value="rel">兩個連續變項的關係</option><option value="p2">同一批人前後 2 次（配對）</option><option value="pk">同一批人 3 次以上</option><option value="reg">同時調整多個因子</option><option value="surv">到事件發生的時間（存活）</option><option value="roc">檢驗數值區分有無事件</option></select></label>
       <label>接近常態？ <select id="wz-n"><option value="yes">是（偏態不大）</option><option value="no">否（明顯偏態／離群值多）</option></select></label></div>
       <p class="dout" id="wz-out"></p></div>
     <div class="tipbox"><p>本工具以「偏態（skewness）絕對值大於 1」作為改用中位數與無母數檢定（nonparametric test）的經驗門檻。兩組時用的 Kruskal-Wallis 檢定（Kruskal-Wallis test），結果等同 Mann-Whitney U 檢定（Mann-Whitney U test）（常態近似）。</p></div>
@@ -508,6 +527,11 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
       <tr><td>Cochran's Q</td><td data-l="R"><code>rstatix::cochran_qtest(long, y ~ time | id)</code></td><td data-l="SPSS">K Related Samples（Cochran's Q）</td><td data-l="SAS"><code>proc freq; tables x1*x2*x3 / agree;</code></td><td data-l="備註"></td></tr>
       <tr><td>線性迴歸（linear regression）</td><td data-l="R"><code>lm(y ~ x1 + x2)；car::vif(fit)</code></td><td data-l="SPSS">Analyze → Regression → Linear</td><td data-l="SAS"><code>proc reg / proc glm（class）</code></td><td data-l="備註">類別自變項 SPSS 需先建虛擬變項（dummy variable）</td></tr>
       <tr><td>邏輯斯迴歸（logistic regression）</td><td data-l="R"><code>glm(y ~ x1 + x2, family = binomial)；exp(confint.default(fit))</code></td><td data-l="SPSS">Analyze → Regression → Binary Logistic</td><td data-l="SAS"><code>proc logistic; model y(event="1") = …;</code></td><td data-l="備註">SPSS 類別參考組預設為最後一類</td></tr>
+          <tr><td>Kaplan-Meier 存活曲線（Kaplan-Meier estimator）</td><td data-l="R"><code>survfit(Surv(time, event) ~ g)</code></td><td data-l="SPSS">Analyze → Survival → Kaplan-Meier</td><td data-l="SAS"><code>proc lifetest; time t*event(0); strata g;</code></td><td data-l="備註">CI 轉換：R 用 log，SAS 用 log-log</td></tr>
+      <tr><td>Log-rank 檢定（log-rank test）</td><td data-l="R"><code>survdiff(Surv(time, event) ~ g)</code></td><td data-l="SPSS">Kaplan-Meier → Compare Factor → Log rank</td><td data-l="SAS"><code>proc lifetest（Test of Equality over Strata）</code></td><td data-l="備註"></td></tr>
+      <tr><td>Cox 比例風險迴歸（Cox regression）</td><td data-l="R"><code>coxph(Surv(time, event) ~ x1 + x2)；cox.zph(fit)</code></td><td data-l="SPSS">Analyze → Survival → Cox Regression</td><td data-l="SAS"><code>proc phreg; model t*event(0) = x1 x2 / ties=efron rl;</code></td><td data-l="備註">ties：R 為 Efron，SPSS 與 SAS 預設 Breslow</td></tr>
+      <tr><td>ROC 曲線與 AUC（ROC curve）</td><td data-l="R"><code>pROC::roc(y, x, ci = TRUE)；coords(r, "best")</code></td><td data-l="SPSS">Analyze → Classify → ROC Curve</td><td data-l="SAS"><code>proc logistic; model y(event="1") = x / nofit; roc pred=x;</code></td><td data-l="備註">CI 與比較用 DeLong 法</td></tr>
+      <tr><td>AUC 比較（DeLong test）</td><td data-l="R"><code>pROC::roc.test(r1, r2, method = "delong")</code></td><td data-l="SPSS">Analyze → Classify → ROC Analysis（SPSS 26+）</td><td data-l="SAS"><code>roccontrast;</code></td><td data-l="備註"></td></tr>
     </tbody></table></div>
   </section>
 
@@ -546,6 +570,39 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
     <h3>類別自變項與參考組 <small class=en>Dummy coding</small></h3>
     <p>有 k 個類別的自變項會轉成 k − 1 個虛擬變項（dummy variable），每個係數都是與「參考組」相比。本工具以第一個類別為參考組；SPSS 的 Binary Logistic 預設最後一類為參考組，比對結果時要先統一，否則係數正負號與 OR 會顛倒（變成倒數）。</p>
     <div class="tipbox"><p>報告範例：「調整年齡與性別後，治療組 6 個月收縮壓較對照組低 5.0 mmHg（B = −5.0，95% CI −9.5 至 −0.5，p = 0.029）。」邏輯斯迴歸（logistic regression）則報告 OR 與 95% CI，並註明 EPV、AUC 與參考組<sup><a href="#learn-ref-57">57</a>,<a href="#learn-ref-58">58</a></sup>。觀察性研究的迴歸結果代表關聯，不代表因果<sup><a href="#learn-ref-13">13</a></sup>。</p></div>
+  </section>
+
+  <section id="learn-surv">
+    <h2>存活分析 <small class=en>Survival analysis</small></h2>
+    <p>存活分析處理「到事件發生的時間」（time-to-event），例如從確診到死亡、從手術到復發。它的特點是有<b>設限資料</b>（censoring）：研究結束時還沒發生事件、中途失聯或因其他原因退出的人，我們只知道他「至少」存活到最後一次追蹤，不知道真正的事件時間。若把這些人刪掉，或把追蹤時間當成事件時間，都會造成偏誤；存活分析的方法能正確使用這些部分資訊。</p>
+    <h3>資料格式 <small class=en>Data format</small></h3>
+    <p>每人一列，需要兩個欄位：<b>追蹤時間</b>（從起點到事件發生，或到最後一次追蹤的時間，單位要一致，例如月）與<b>事件</b>（1／是 = 發生事件，0／否 = 設限）。若只有日期，請先算出間隔。</p>
+    <h3>Kaplan-Meier 存活曲線 <small class=en>Kaplan-Meier estimator</small></h3>
+    <p>在每個事件發生的時間點，用「當時仍在追蹤中的人」（number at risk）計算存活機率，再逐段相乘得到階梯狀的存活曲線<sup><a href="#learn-ref-63">63</a></sup>。<b>中位存活時間</b>是曲線第一次降到 50% 以下的時間；如果追蹤期間存活率始終高於 50%，就是「未達到」。95% CI 用 Greenwood 變異數計算，不同軟體預設的轉換方式不同（R 用 log，SAS 用 log-log），區間會略有差異。<b>中位追蹤時間</b>應用反向 Kaplan-Meier 法（把設限當作事件）計算，而不是直接取所有人追蹤時間的中位數<sup><a href="#learn-ref-68">68</a></sup>。</p>
+    <h3>Log-rank 檢定 <small class=en>Log-rank test</small></h3>
+    <p>比較兩組或多組的整條存活曲線是否相同：在每個事件時間點比較各組「實際事件數」與「若各組風險相同時的期望事件數」，再加總<sup><a href="#learn-ref-64">64</a></sup>。它對「一組始終比另一組好」的差異最敏感；若兩條曲線交叉，檢定力會變差。</p>
+    <h3>Cox 比例風險迴歸 <small class=en>Cox proportional hazards regression</small></h3>
+    <p>想同時調整多個因子（例如年齡、分期）時使用。結果是<b>風險比</b>（hazard ratio，HR）：其他變項固定時，該變項每增加 1 單位（或相對參考組），事件發生的瞬間速率變為幾倍；HR = 0.6 表示風險降低約 40%<sup><a href="#learn-ref-65">65</a></sup>。同一時間有多人發生事件（ties）時，R 與本工具用 Efron 法，SAS 與 SPSS 預設用 Breslow 法，同分多時係數會略有不同<sup><a href="#learn-ref-66">66</a></sup>。</p>
+    <ul>
+      <li><b>比例風險假設</b>（proportional hazards）：HR 不隨時間改變。可用 Schoenfeld 殘差檢定（R 的 <code>cox.zph()</code>）<sup><a href="#learn-ref-67">67</a></sup>，或看各組的 log(−log S(t)) 曲線是否大致平行；違反時可考慮分層（strata）或時間相依共變項。</li>
+      <li><b>事件數</b>：每個參數約需 10 個事件以上，否則係數可能偏誤<sup><a href="#learn-ref-70">70</a></sup>。看的是事件數，不是總人數。</li>
+      <li><b>區辨能力</b>：concordance（C 統計量，Harrell's C）表示模型把先發生事件的人排在高風險的比例，0.5 為隨機，越接近 1 越好<sup><a href="#learn-ref-69">69</a></sup>。</li>
+    </ul>
+    <div class="tipbox"><p>報告範例：「中位追蹤 24.0 個月（反向 Kaplan-Meier）。治療組與對照組的中位存活時間分別為未達到與 30.5 個月（log-rank p = 0.012）；調整年齡與糖尿病後，治療組死亡風險較低（HR 0.55，95% CI 0.34–0.89，p = 0.015）。」並附上含 number at risk 的 Kaplan-Meier 圖<sup><a href="#learn-ref-71">71</a></sup>。</p></div>
+  </section>
+
+  <section id="learn-roc">
+    <h2>ROC 曲線與診斷準確度 <small class=en>ROC curve &amp; diagnostic accuracy</small></h2>
+    <p>當一個檢驗結果是連續數值（例如生物標記濃度、風險分數），要判斷「多少以上算陽性」時，每個切點都會得到一組敏感度（sensitivity，真陽性率）與特異度（specificity，真陰性率）。把所有切點的「敏感度」對「1 − 特異度」畫出來，就是 ROC 曲線（receiver operating characteristic curve）。</p>
+    <h3>AUC <small class=en>Area under the curve</small></h3>
+    <p>ROC 曲線下面積（AUC）等於「隨機挑一位有事件的人和一位沒有事件的人，有事件者的檢驗數值較高」的機率<sup><a href="#learn-ref-60">60</a></sup>。0.5 表示和隨機猜測一樣，0.7–0.8 可接受，0.8–0.9 良好，0.9 以上優秀。AUC 的 95% CI 與兩個檢驗 AUC 的比較常用 DeLong 法；比較同一批人的兩個檢驗時，要用考慮配對相關的 DeLong 檢定，而不是把兩個 CI 是否重疊當作判斷<sup><a href="#learn-ref-72">72</a></sup>。</p>
+    <h3>最佳切點 <small class=en>Optimal cut-off</small></h3>
+    <p>最常用 Youden 指數（敏感度 + 特異度 − 1）最大的切點<sup><a href="#learn-ref-73">73</a></sup>，它假設偽陽性與偽陰性一樣重要。臨床上若漏診代價高（例如篩檢），應選敏感度較高的切點。用同一份資料選出的切點，表現會被高估，需要在另一組資料驗證。工具與 R 的 pROC 套件一樣，把切點設在相鄰兩個觀察值的中間<sup><a href="#learn-ref-74">74</a></sup>。</p>
+    <ul>
+      <li><b>方向</b>：工具會自動判斷數值越高還是越低越可能為事件（以兩組中位數比較，同 pROC），AUC 會落在 0.5 以上。</li>
+      <li><b>盛行率</b>：敏感度與特異度不受盛行率影響，但陽性預測值（PPV）與陰性預測值（NPV）會隨盛行率改變。</li>
+      <li><b>與邏輯斯迴歸的關係</b>：多個因子組合成的預測模型，可以先用邏輯斯迴歸得到預測機率，再用 ROC 曲線評估（迴歸分析區塊會直接顯示 AUC）。</li>
+    </ul>
   </section>
 
   <section id="learn-p">
@@ -644,6 +701,8 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
       <li>配對與重複測量只納入每次都有資料的受試者（完整配對），不支援長格式資料；組別 × 時間的交互作用（混合設計 ANOVA）、線性混合模型（linear mixed model）與廣義估計方程式（GEE）沒有提供。</li>
       <li>迴歸分析只提供線性迴歸（linear regression）與二元邏輯斯迴歸（logistic regression），只使用所有變項都有資料的受試者（complete-case analysis，不做缺失值插補）；沒有交互作用項、非線性項（如平方項、樣條）、變項篩選（stepwise）、多類別或序位邏輯斯迴歸（logistic regression）、Poisson 迴歸與存活分析（Cox regression）。</li>
       <li>邏輯斯迴歸（logistic regression）的 95% CI 為 Wald 區間（R 的 confint() 預設為輪廓概似區間，數值會略有不同），未提供 Hosmer-Lemeshow 等校準度檢定；VIF 以每個係數欄位計算，類別變項不是 GVIF。</li>
+      <li>存活分析只處理右設限（right-censored）資料與單一事件；沒有競爭風險（competing risks）、時間相依共變項、分層 Cox 模型與比例風險假設的檢定（請用 R 的 cox.zph() 或 SAS 的 assess ph），Cox 迴歸的 ties 以 Efron 法處理。</li>
+      <li>ROC 分析的切點以同一份資料選出，表現會被高估；沒有提供 PPV／NPV、部分 AUC 與 bootstrap 信賴區間。</li>
       <li>一致性計算器的信賴區間以 bootstrap 估計；Fleiss' κ 假設每個對象由相同人數的評分者評分，且只使用所有評分者都有值的資料列。</li>
       <li>Hodges–Lehmann 信賴區間使用常態近似，未做同分校正；大型表格的 Fisher 檢定以蒙地卡羅模擬估計，每次結果可能有極小差異。</li>
       <li>欄位類型是自動判斷的，分析前請確認每個欄位的類型是否正確。</li>
@@ -716,8 +775,20 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
       <li id="learn-ref-60">Hanley JA, McNeil BJ. The meaning and use of the area under a receiver operating characteristic (ROC) curve. <i>Radiology</i>. 1982;143(1):29–36. <a href="https://pubmed.ncbi.nlm.nih.gov/7063747/">PMID: 7063747</a></li>
       <li id="learn-ref-61">Fox J, Weisberg S. <i>An R Companion to Applied Regression</i>. 3rd ed. Thousand Oaks, CA: Sage; 2019（R 套件 car）. <a href="https://CRAN.R-project.org/package=car">CRAN: car</a></li>
       <li id="learn-ref-62">Vickers AJ, Altman DG. Analysing controlled trials with baseline and follow up measurements. <i>BMJ</i>. 2001;323(7321):1123–1124. <a href="https://pubmed.ncbi.nlm.nih.gov/11701584/">PMID: 11701584</a></li>
+          <li id="learn-ref-63">Kaplan EL, Meier P. Nonparametric estimation from incomplete observations. <i>J Am Stat Assoc</i>. 1958;53(282):457–481. <a href="https://doi.org/10.1080/01621459.1958.10501452">doi:10.1080/01621459.1958.10501452</a></li>
+      <li id="learn-ref-64">Mantel N. Evaluation of survival data and two new rank order statistics arising in its consideration. <i>Cancer Chemother Rep</i>. 1966;50(3):163–170. <a href="https://pubmed.ncbi.nlm.nih.gov/5910392/">PMID: 5910392</a></li>
+      <li id="learn-ref-65">Cox DR. Regression models and life-tables. <i>J R Stat Soc Series B Stat Methodol</i>. 1972;34(2):187–220. <a href="https://doi.org/10.1111/j.2517-6161.1972.tb00899.x">doi:10.1111/j.2517-6161.1972.tb00899.x</a></li>
+      <li id="learn-ref-66">Efron B. The efficiency of Cox's likelihood function for censored data. <i>J Am Stat Assoc</i>. 1977;72(359):557–565. <a href="https://doi.org/10.1080/01621459.1977.10480613">doi:10.1080/01621459.1977.10480613</a></li>
+      <li id="learn-ref-67">Grambsch PM, Therneau TM. Proportional hazards tests and diagnostics based on weighted residuals. <i>Biometrika</i>. 1994;81(3):515–526. <a href="https://doi.org/10.1093/biomet/81.3.515">doi:10.1093/biomet/81.3.515</a></li>
+      <li id="learn-ref-68">Schemper M, Smith TL. A note on quantifying follow-up in studies of failure time. <i>Control Clin Trials</i>. 1996;17(4):343–346. <a href="https://pubmed.ncbi.nlm.nih.gov/8889347/">PMID: 8889347</a></li>
+      <li id="learn-ref-69">Harrell FE Jr, Califf RM, Pryor DB, Lee KL, Rosati RA. Evaluating the yield of medical tests. <i>JAMA</i>. 1982;247(18):2543–2546. <a href="https://pubmed.ncbi.nlm.nih.gov/7069920/">PMID: 7069920</a></li>
+      <li id="learn-ref-70">Peduzzi P, Concato J, Feinstein AR, Holford TR. Importance of events per independent variable in proportional hazards regression analysis. II. Accuracy and precision of regression estimates. <i>J Clin Epidemiol</i>. 1995;48(12):1503–1510. <a href="https://pubmed.ncbi.nlm.nih.gov/8543964/">PMID: 8543964</a></li>
+      <li id="learn-ref-71">Therneau TM, Grambsch PM. <i>Modeling Survival Data: Extending the Cox Model</i>. New York: Springer; 2000（R 套件 survival）. <a href="https://doi.org/10.1007/978-1-4757-3294-8">doi:10.1007/978-1-4757-3294-8</a></li>
+      <li id="learn-ref-72">DeLong ER, DeLong DM, Clarke-Pearson DL. Comparing the areas under two or more correlated receiver operating characteristic curves: a nonparametric approach. <i>Biometrics</i>. 1988;44(3):837–845. <a href="https://pubmed.ncbi.nlm.nih.gov/3203132/">PMID: 3203132</a></li>
+      <li id="learn-ref-73">Youden WJ. Index for rating diagnostic tests. <i>Cancer</i>. 1950;3(1):32–35. <a href="https://pubmed.ncbi.nlm.nih.gov/15405679/">PMID: 15405679</a></li>
+      <li id="learn-ref-74">Robin X, Turck N, Hainard A, et al. pROC: an open-source package for R and S+ to analyze and compare ROC curves. <i>BMC Bioinformatics</i>. 2011;12:77. <a href="https://pubmed.ncbi.nlm.nih.gov/21414208/">PMID: 21414208</a></li>
     </ol>
-    <p class="mute" style="font-size:14px">期刊文獻書目資料經 PubMed 與出版者頁面核對；軟體文件（38–47、61）連結至 CRAN、IBM 與 SAS 官方頁面。本頁為教學整理，不能取代統計專業諮詢。</p>
+    <p class="mute" style="font-size:14px">期刊文獻書目資料經 PubMed 與出版者頁面核對；軟體文件（38–47、61、71、74）連結至 CRAN、IBM 與 SAS 官方頁面。本頁為教學整理，不能取代統計專業諮詢。</p>
   </section>
 </div></main>
 
@@ -754,24 +825,24 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
-const APPVER={"v": "202612061113", "date": "2026-12-06 11:13", "notes": [{"date": "2026-12-06 11:13", "text": "所有統計分析名稱都附上英文；統計方法建議在有二元變項時列出邏輯斯迴歸（logistic regression）與勝算比，並附 R／SAS／SPSS"}, {"date": "2026-12-06 11:12", "text": "所有統計分析名稱都附上英文；統計方法建議在可用時列出邏輯斯迴歸（logistic regression）"}, {"date": "2026-12-06 11:05", "text": "更新「本工具的限制」：配對、重複測量與迴歸已提供，改列出這些分析目前的限制；統計方法建議改為指向新的區塊"}, {"date": "2026-12-06 10:59", "text": "R 核對更新：R 4.6.2 逐項核對 138 項，全部一致"}, {"date": "2026-12-06 09:54", "text": "R 程式碼可下載成 Google Colab 筆記本（.ipynb，R 執行階段）"}, {"date": "2026-12-06 08:34", "text": "新增「配對與重複測量」與「迴歸分析」區塊（含 R／SAS／SPSS 與參考資料），教學頁新增兩個章節與互動練習；R 程式碼開頭列出需手動安裝的套件；修正總表 SAS 程式碼錯誤"}, {"date": "2026-12-06 08:19", "text": "R 程式碼、SAS 程式碼與 SPSS 操作都附上軟體官方文件的參考資料（參考資料 38–47）；註明新版 SPSS 的 Compare Means 選單已改名"}, {"date": "2026-12-06 04:23", "text": "目錄同時列出「分析工具」與「統計分析教學」兩個分頁，各層細項點 ▸ 才展開；點另一分頁的項目會直接切換並跳到該處"}, {"date": "2026-12-06 04:11", "text": "每個統計分析加上對應的 SAS 程式碼（可複製、可下載完整 .sas）；教學頁對照表加入 SAS 欄"}, {"date": "2026-12-05 20:39", "text": "每個統計分析加上 SPSS 操作路徑（依目前變數與分組）；教學頁對照表加入 SPSS 選單"}]};/*APPVER*/
+const APPVER={"v": "202612061305", "date": "2026-12-06 13:05", "notes": [{"date": "2026-12-06 13:05", "text": "新增「存活分析」（Kaplan-Meier、log-rank、Cox 比例風險迴歸）與「ROC 曲線」（AUC、DeLong 信賴區間與比較、Youden 最佳切點）兩個區塊，附 R／SAS／SPSS；教學頁新增兩個章節；範例資料加入追蹤月數與死亡"}, {"date": "2026-12-06 11:13", "text": "所有統計分析名稱都附上英文；統計方法建議在有二元變項時列出邏輯斯迴歸（logistic regression）與勝算比，並附 R／SAS／SPSS"}, {"date": "2026-12-06 11:12", "text": "所有統計分析名稱都附上英文；統計方法建議在可用時列出邏輯斯迴歸（logistic regression）"}, {"date": "2026-12-06 11:05", "text": "更新「本工具的限制」：配對、重複測量與迴歸已提供，改列出這些分析目前的限制；統計方法建議改為指向新的區塊"}, {"date": "2026-12-06 10:59", "text": "R 核對更新：R 4.6.2 逐項核對 138 項，全部一致"}, {"date": "2026-12-06 09:54", "text": "R 程式碼可下載成 Google Colab 筆記本（.ipynb，R 執行階段）"}, {"date": "2026-12-06 08:34", "text": "新增「配對與重複測量」與「迴歸分析」區塊（含 R／SAS／SPSS 與參考資料），教學頁新增兩個章節與互動練習；R 程式碼開頭列出需手動安裝的套件；修正總表 SAS 程式碼錯誤"}, {"date": "2026-12-06 08:19", "text": "R 程式碼、SAS 程式碼與 SPSS 操作都附上軟體官方文件的參考資料（參考資料 38–47）；註明新版 SPSS 的 Compare Means 選單已改名"}, {"date": "2026-12-06 04:23", "text": "目錄同時列出「分析工具」與「統計分析教學」兩個分頁，各層細項點 ▸ 才展開；點另一分頁的項目會直接切換並跳到該處"}, {"date": "2026-12-06 04:11", "text": "每個統計分析加上對應的 SAS 程式碼（可複製、可下載完整 .sas）；教學頁對照表加入 SAS 欄"}]};/*APPVER*/
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MISS=new Set(['','na','n/a','nan','null','none','.','-','—','missing','缺失','無資料','#n/a']);
 const TL={cont:'連續 Continuous',cat:'類別 Categorical',skip:'排除 Excluded'};
 const GC=['#ff2e7e','#1f8fbf','#e8a317','#23a26d','#7d5cf5','#e0642c','#3fb8c9','#b04f8a'];
 let wb=null,fname='',cols=[],N=0,ALL=[],src='',group='',sub='',t1g='',sel=new Set,mode='cmp',gvars=[],GV=null,gsel=new Map;
-const EX={cont:[],cat:[],catHead:[],ac:[],cc:[],kc:[],pr:[],rg:[]};
-const DEF={adv:{sc:0,hm:0,eb:0,vi:0,qq:0,st:0},sec:{ov:1,ai:1,t1:1,cont:1,cat:1,pr:1,rg:1,adv:1},t1:{p:1,es:1,adj:'none'},st:{n:1,miss:1,mean:1,sd:1,med:1,iqr:1,range:1,sk:0,out:0,sw:1,ph:1},fig:{cf:1,kf:1,ksum:1,note:0}};
+const EX={cont:[],cat:[],catHead:[],ac:[],cc:[],kc:[],pr:[],rg:[],sv:[],rc:[]};
+const DEF={adv:{sc:0,hm:0,eb:0,vi:0,qq:0,st:0},sec:{ov:1,ai:1,t1:1,cont:1,cat:1,pr:1,rg:1,sv:1,rc:1,adv:1},t1:{p:1,es:1,adj:'none'},st:{n:1,miss:1,mean:1,sd:1,med:1,iqr:1,range:1,sk:0,out:0,sw:1,ph:1},fig:{cf:1,kf:1,ksum:1,note:0}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let SH=clone(DEF);
 try{const s=JSON.parse(localStorage.getItem('xa-show-v1')||'null');if(s)for(const g in DEF)Object.assign(SH[g],s[g]||{})}catch{}
 const saveSH=()=>{try{localStorage.setItem('xa-show-v1',JSON.stringify(SH))}catch{}};
-const OPTS=[['opt2',[['顯示區塊',[['sec.ov','資料概覽'],['sec.ai','統計方法建議'],['sec.t1','描述統計總表'],['sec.cont','連續變項 Continuous'],['sec.cat','類別變項 Categorical'],['sec.pr','配對與重複測量'],['sec.rg','迴歸分析'],['sec.adv','進階圖表']]],['總表',[['t1.p','p 值欄（有分組時）'],['t1.es','效果量欄（有分組時）']]]]],
+const OPTS=[['opt2',[['顯示區塊',[['sec.ov','資料概覽'],['sec.ai','統計方法建議'],['sec.t1','描述統計總表'],['sec.cont','連續變項 Continuous'],['sec.cat','類別變項 Categorical'],['sec.pr','配對與重複測量'],['sec.rg','迴歸分析'],['sec.sv','存活分析'],['sec.rc','ROC 曲線'],['sec.adv','進階圖表']]],['總表',[['t1.p','p 值欄（有分組時）'],['t1.es','效果量欄（有分組時）']]]]],
   ['opt3',[['連續變項卡片',[['fig.cf','圖（直方圖／盒鬚圖）'],['st.n','有效 n'],['st.miss','缺失'],['st.mean','平均'],['st.sd','標準差'],['st.med','中位數'],['st.iqr','IQR'],['st.range','最小 – 最大'],['st.sk','偏態'],['st.out','離群值'],['st.sw','Shapiro-Wilk 常態檢定'],['st.ph','事後比較（3 組以上）']]],
     ['類別變項卡片',[['fig.kf','長條圖'],['fig.ksum','摘要數字（n、缺失、類別數、眾數）']]],['其他',[['fig.note','卡片下方的說明文字']]]]]];
 function renderOpts(){for(const [id,gs] of OPTS)$('#'+id).innerHTML=gs.map(([t,it])=>`<fieldset><legend>${t}</legend>${it.map(([k,l])=>{const [a,b]=k.split('.');return `<label class=ck><input type=checkbox data-s="${k}"${SH[a][b]?' checked':''}>${l}</label>`}).join('')}</fieldset>`).join('')}
-const SEC={ov:'#ov',ai:'#advise',t1:'#t1sec',cont:'#contsec',cat:'#catsec',pr:'#pairsec',rg:'#regsec',adv:'#adv'};
+const SEC={ov:'#ov',ai:'#advise',t1:'#t1sec',cont:'#contsec',cat:'#catsec',pr:'#pairsec',rg:'#regsec',sv:'#survsec',rc:'#rocsec',adv:'#adv'};
 const applySec=()=>{for(const k in SEC)$(SEC[k]).hidden=!SH.sec[k]};
 function renderVlist(){
   $('#vlist').innerHTML=cols.map((c,i)=>`<div class=vr data-n="${esc(c.name.toLowerCase())}"><label class=ck><input type=checkbox data-v="${i}"${c.show?' checked':''}><span>${esc(c.name)}${c.type==='skip'?`<small class=why>${c.why&&c.auto==='skip'?'自動排除：'+esc(c.why)+'。':'已設為排除。'}勾選即可改為${c.numShare>=.95?'連續':'類別'}並分析。</small>`:''}</span></label><select class="ty ${c.type}" data-i="${i}" aria-label="${esc(c.name)} 的類型">${Object.entries(TL).map(([k,l])=>`<option value="${k}"${k===c.type?' selected':''}>${l}${k===c.auto?'（自動）':''}</option>`).join('')}</select></div>`).join('');
@@ -781,7 +852,7 @@ const vcount=()=>{const n=cols.filter(c=>c.show).length,off=cols.filter(c=>!c.sh
 const showErr=(where,e)=>{console.error(e);const m=`<p class=empty style="color:var(--hot)">${where}產生時發生錯誤：${esc(e&&e.message||e)}。請把這段訊息回報給開發者。</p>`;if(where==='總表')$('#t1').innerHTML=`<tbody><tr><td>${m}</td></tr></tbody>`;else{$('#cont').innerHTML=m;$('#cat').innerHTML=''}};
 let ANT=0;
 function scheduleAnalysis(){clearTimeout(ANT);clearTimeout(scheduleAnalysis.t);scheduleAnalysis.t=setTimeout(()=>{$('#busy').hidden=false},300);ANT=setTimeout(()=>{try{renderAnalysis()}finally{clearTimeout(scheduleAnalysis.t);$('#busy').hidden=true}},0)}
-const renderAnalysis=()=>{try{renderRSetup();renderSpSetup();renderSasSetup()}catch(e){showErr('R 程式碼',e)}try{renderT1()}catch(e){showErr('總表',e)}try{renderCards()}catch(e){showErr('變項卡片',e)}try{renderAdvise()}catch(e){console.error(e);$('#avout').innerHTML=`<p class=empty style="color:var(--hot)">方法建議產生時發生錯誤：${esc(e&&e.message||e)}</p>`}try{renderPaired()}catch(e){console.error(e);$('#prout').innerHTML=`<p class=empty style="color:var(--hot)">配對分析產生時發生錯誤：${esc(e&&e.message||e)}</p>`}try{renderReg()}catch(e){console.error(e);$('#rgout').innerHTML=`<p class=empty style="color:var(--hot)">迴歸分析產生時發生錯誤：${esc(e&&e.message||e)}</p>`}try{renderAdv()}catch(e){console.error(e);$('#advcards').innerHTML=`<p class=empty style="color:var(--hot)">進階圖表產生時發生錯誤：${esc(e&&e.message||e)}</p>`}};
+const renderAnalysis=()=>{try{renderRSetup();renderSpSetup();renderSasSetup()}catch(e){showErr('R 程式碼',e)}try{renderT1()}catch(e){showErr('總表',e)}try{renderCards()}catch(e){showErr('變項卡片',e)}try{renderAdvise()}catch(e){console.error(e);$('#avout').innerHTML=`<p class=empty style="color:var(--hot)">方法建議產生時發生錯誤：${esc(e&&e.message||e)}</p>`}try{renderPaired()}catch(e){console.error(e);$('#prout').innerHTML=`<p class=empty style="color:var(--hot)">配對分析產生時發生錯誤：${esc(e&&e.message||e)}</p>`}try{renderReg()}catch(e){console.error(e);$('#rgout').innerHTML=`<p class=empty style="color:var(--hot)">迴歸分析產生時發生錯誤：${esc(e&&e.message||e)}</p>`}try{renderSurv()}catch(e){console.error(e);$('#svout').innerHTML=`<p class=empty style="color:var(--hot)">存活分析產生時發生錯誤：${esc(e&&e.message||e)}</p>`}try{renderRoc()}catch(e){console.error(e);$('#rcout').innerHTML=`<p class=empty style="color:var(--hot)">ROC 分析產生時發生錯誤：${esc(e&&e.message||e)}</p>`}try{renderAdv()}catch(e){console.error(e);$('#advcards').innerHTML=`<p class=empty style="color:var(--hot)">進階圖表產生時發生錯誤：${esc(e&&e.message||e)}</p>`}};
 const status=t=>{$('#status').textContent=t};
 const pad=n=>String(n).padStart(2,'0');
 const clean=v=>{
@@ -898,10 +969,10 @@ const unref=t=>t.replace(/<sup class=rf>.*?<\/sup>/g,'');
 function cmpCont(gs,sk){const ne=gs.filter(x=>x.length);if(sk)return [kw(gs),'Kruskal–Wallis 檢定（Kruskal-Wallis H test）','c'];return ne.length===2?[welch(...ne),'Welch t 檢定（Welch\'s t-test）','a']:[anova(gs),'單因子變異數分析（one-way ANOVA）','b']}
 
 /* ---------- R code ---------- */
-const SWREF=(kind,t)=>{const n=[];if(kind==='r'){n.push(38);if(/rstatix/.test(t))n.push(39);if(/dunn\.test/.test(t))n.push(40);if(/irr::|library\(irr\)/.test(t))n.push(41);if(/effectsize/.test(t))n.push(42);if(/readxl|ggplot2/.test(t))n.push(43);if(/car::/.test(t))n.push(61)}
+const SWREF=(kind,t)=>{const n=[];if(kind==='r'){n.push(38);if(/rstatix/.test(t))n.push(39);if(/dunn\.test/.test(t))n.push(40);if(/irr::|library\(irr\)/.test(t))n.push(41);if(/effectsize/.test(t))n.push(42);if(/readxl|ggplot2/.test(t))n.push(43);if(/car::/.test(t))n.push(61);if(/survival|coxph|survfit/.test(t))n.push(71);if(/pROC|roc\(/.test(t))n.push(74)}
   else if(kind==='sp'){n.push(44);if(/Weighted Kappa|Reliability Analysis|Fleiss/.test(t))n.push(45)}else{n.push(46);if(/MAGREE/.test(t))n.push(47)}
   return `<p class=swref>參考：${kind==='r'?'R 與套件文件':kind==='sp'?'IBM SPSS Statistics 文件':'SAS/STAT 文件'}${rf(...n)}</p>`};
-const RBASE=new Set(['base','stats','utils','graphics','grDevices','methods']);
+const RBASE=new Set(['base','stats','utils','graphics','grDevices','methods','survival']);
 const rPkgs=code=>[...new Set([...code.matchAll(/(?:^|[^\w.])([A-Za-z][\w.]*)::/g),...code.matchAll(/library\(([\w.]+)\)/g)].map(m=>m[1]))].filter(p=>!RBASE.has(p));
 const rPkLine=code=>{const p=rPkgs(code);return p.length?`# 需手動安裝的套件（只需安裝一次）：\n# install.packages(c(${p.map(x=>`"${x}"`).join(', ')}))`:'# 只使用 R 內建功能，不需要另外安裝套件'};
 const RKW=new Set(['if','else','repeat','while','function','for','next','break','TRUE','FALSE','NULL','Inf','NaN','NA','in']);
@@ -1200,6 +1271,144 @@ function renderReg(){const sec=$('#regsec');if(!sec)return;for(const v of rgSv)r
   const [rcd,spc,sas]=rgCodes(yc,xs,D);h+=rBlock('g:reg','迴歸分析',rcd,spc,sas)+'</div>';$('#rgout').innerHTML=h;const s=$('svg[data-rg=c]'),fn=()=>drawROC(s,f.pr,D.y);draws.set(s,fn);ro.observe(s);rgSv.push(s);fn();renderToc()}
 const fmt4=v=>{if(!Number.isFinite(v))return '—';const a=Math.abs(v);return a>=1e4?v.toExponential(2):a>=100?v.toFixed(1):a>=1?v.toFixed(3):v.toPrecision(3)};
 
+/* ---------- survival statistics ---------- */
+function kmFit(t,e){const n=t.length,o=t.map((v,i)=>i).sort((a,b)=>t[a]-t[b]);const T=[],S=[],LO=[],HI=[],NR=[],D=[],C=[];let s=1,gw=0,ar=n;const z=qnorm(.975);
+  for(let i=0;i<n;){const tt=t[o[i]];let d=0,c=0,j=i;while(j<n&&t[o[j]]===tt){if(e[o[j]])d++;else c++;j++}
+    if(d){s*=1-d/ar;if(ar>d)gw+=d/(ar*(ar-d));else gw=Infinity}
+    if(d||c){T.push(tt);S.push(s);NR.push(ar);D.push(d);C.push(c);const se=Math.sqrt(gw);LO.push(s>0&&Number.isFinite(se)?Math.exp(Math.log(s)-z*se):0);HI.push(s>0&&Number.isFinite(se)?Math.min(1,Math.exp(Math.log(s)+z*se)):s>0?1:0)}
+    ar-=d+c;i=j}
+  const qq=curve=>{for(let i=0;i<T.length;i++){const v=curve[i];if(v<=.5+1e-10){if(Math.abs(v-.5)<1e-10){let k=i+1;while(k<T.length&&Math.abs(curve[k]-v)<1e-12)k++;return k<T.length?(T[i]+T[k])/2:T[i]}return T[i]}}return null};
+  return {T,S,LO,HI,NR,D,C,n,ev:e.reduce((a,b)=>a+b,0),med:qq(S),medLo:qq(LO),medHi:qq(HI),at:x=>{let k=-1;for(let i=0;i<T.length&&T[i]<=x;i++)k=i;return k<0?{s:1,lo:1,hi:1,nr:n}:{s:S[k],lo:LO[k],hi:HI[k],nr:(()=>{let r=0;for(let i=0;i<t.length;i++)if(t[i]>=x)r++;return r})()}}}}
+function logRank(t,e,g,k){const ut=[...new Set(t.filter((_,i)=>e[i]))].sort((a,b)=>a-b),O=Array(k).fill(0),E=Array(k).fill(0),V=Array.from({length:k},()=>Array(k).fill(0));
+  const nAt=tt=>{const r=Array(k).fill(0);t.forEach((v,i)=>{if(v>=tt)r[g[i]]++});return r};
+  for(const tt of ut){const nj=nAt(tt),n=nj.reduce((a,b)=>a+b,0),dj=Array(k).fill(0);t.forEach((v,i)=>{if(v===tt&&e[i])dj[g[i]]++});const d=dj.reduce((a,b)=>a+b,0);
+    for(let j=0;j<k;j++){O[j]+=dj[j];E[j]+=d*nj[j]/n;if(n>1)for(let l=0;l<k;l++)V[j][l]+=d*(n-d)/(n-1)*nj[j]/n*((j===l?1:0)-nj[l]/n)}}
+  const m=k-1,Vi=inv(V.slice(0,m).map(r=>r.slice(0,m)));if(!Vi)return {O,E,chi:null,df:m,p:null};const u=O.slice(0,m).map((v,j)=>v-E[j]);const chi=u.reduce((a,uj,j)=>a+uj*Vi[j].reduce((b,x,l)=>b+x*u[l],0),0);return {O,E,chi,df:m,p:pChi(chi,m)}}
+function coxFit(t,e,X){const n=t.length,p=X[0].length,o=t.map((v,i)=>i).sort((a,b)=>t[b]-t[a]);
+  const evalAt=b=>{const eta=X.map(r=>r.reduce((a,v,j)=>a+v*b[j],0)),w=eta.map(Math.exp);let ll=0;const g=Array(p).fill(0),I=Array.from({length:p},()=>Array(p).fill(0));let S0=0;const S1=Array(p).fill(0),S2=Array.from({length:p},()=>Array(p).fill(0));
+    for(let i=0;i<n;){const tt=t[o[i]];let j=i;const dI=[];while(j<n&&t[o[j]]===tt){const q=o[j];S0+=w[q];for(let a=0;a<p;a++){S1[a]+=X[q][a]*w[q];for(let c=0;c<p;c++)S2[a][c]+=X[q][a]*X[q][c]*w[q]}if(e[q])dI.push(q);j++}
+      const d=dI.length;if(d){let A0=0;const A1=Array(p).fill(0),A2=Array.from({length:p},()=>Array(p).fill(0));for(const q of dI){ll+=eta[q];A0+=w[q];for(let a=0;a<p;a++){g[a]+=X[q][a];A1[a]+=X[q][a]*w[q];for(let c=0;c<p;c++)A2[a][c]+=X[q][a]*X[q][c]*w[q]}}
+        for(let l=0;l<d;l++){const f=l/d,s0=S0-f*A0,s1=S1.map((v,a)=>v-f*A1[a]);ll-=Math.log(s0);for(let a=0;a<p;a++){g[a]-=s1[a]/s0;for(let c=0;c<p;c++)I[a][c]+=(S2[a][c]-f*A2[a][c])/s0-s1[a]*s1[c]/(s0*s0)}}}
+      i=j}
+    return {ll,g,I,eta}};
+  let b=Array(p).fill(0),cur=evalAt(b);const ll0=cur.ll,I0i=inv(cur.I),score=I0i?cur.g.reduce((a,gj,j)=>a+gj*I0i[j].reduce((s,x,l)=>s+x*cur.g[l],0),0):null;let conv=false,it=0;
+  for(;it<50;it++){const Ii=inv(cur.I);if(!Ii)return null;const step=mv(Ii,cur.g);let h=1,nb,nx;for(let k=0;k<30;k++){nb=b.map((v,j)=>v+h*step[j]);nx=evalAt(nb);if(nx.ll>=cur.ll-1e-12)break;h/=2}
+    const dl=Math.abs(nx.ll-cur.ll);b=nb;cur=nx;if(dl<1e-9*Math.max(1,Math.abs(cur.ll))){conv=true;break}}
+  const Ii=inv(cur.I);if(!Ii)return null;const z=qnorm(.975),co=b.map((v,j)=>{const se=Math.sqrt(Ii[j][j]),zz=v/se;return {b:v,se,z:zz,p:p2norm(zz),hr:Math.exp(v),lo:Math.exp(v-z*se),hi:Math.exp(v+z*se)}});
+  const W=b.reduce((a,bj,j)=>a+bj*cur.I[j].reduce((s,x,l)=>s+x*b[l],0),0),LR=2*(cur.ll-ll0);
+  let con=0,dis=0,tie=0;const eta=cur.eta;for(let i=0;i<n;i++){if(!e[i])continue;for(let j=0;j<n;j++){if(i===j)continue;if(t[j]>t[i]||(t[j]===t[i]&&!e[j])){if(eta[i]>eta[j]+1e-12)con++;else if(eta[i]<eta[j]-1e-12)dis++;else tie++}}}
+  return {n,p,co,ll:cur.ll,ll0,LR,pLR:pChi(LR,p),W,pW:pChi(W,p),score,pS:score!=null?pChi(score,p):null,C:(con+tie/2)/(con+dis+tie),conv,it,ev:e.reduce((a,b)=>a+b,0),sep:!conv||co.some(c=>!Number.isFinite(c.se)||c.se>50||Math.abs(c.b)>20)}}
+
+function rocCalc(x,y){const P=x.filter((_,i)=>y[i]),N=x.filter((_,i)=>!y[i]);if(!P.length||!N.length)return null;
+  const med=a=>{const s=[...a].sort((p,q)=>p-q),m=s.length;return m%2?s[(m-1)/2]:(s[m/2-1]+s[m/2])/2},dir=med(N)<=med(P)?1:-1,ps=P.map(v=>v*dir),ns=N.map(v=>v*dir);
+  const psi=(a,b)=>a>b?1:a===b?.5:0,m=ps.length,n=ns.length;const V10=ps.map(a=>ns.reduce((s,b)=>s+psi(a,b),0)/n),V01=ns.map(b=>ps.reduce((s,a)=>s+psi(a,b),0)/m);
+  const auc=V10.reduce((a,b)=>a+b,0)/m,vr=a=>{const mu=a.reduce((p,q)=>p+q,0)/a.length;return a.reduce((p,q)=>p+(q-mu)**2,0)/(a.length-1)},se=Math.sqrt((m>1?vr(V10):0)/m+(n>1?vr(V01):0)/n),z=qnorm(.975);
+  const u=[...new Set([...ps,...ns])].sort((p,q)=>p-q),th=[-Infinity,...u.slice(0,-1).map((v,i)=>(v+u[i+1])/2),Infinity];
+  const pts=th.map(c=>({c,se:ps.filter(v=>v>c).length/m,sp:ns.filter(v=>v<c).length/n}));let best=null;for(const q of pts){if(!Number.isFinite(q.c))continue;const J=q.se+q.sp-1;if(!best||J>best.J+1e-12)best={...q,J}}
+  return {auc,se,lo:Math.max(0,auc-z*se),hi:Math.min(1,auc+z*se),dir,m,n,pts,best:best&&{...best,c:best.c*dir},V10,V01,p:p2norm((auc-.5)/(se||NaN))}}
+function rocCompare(r1,r2){const m=r1.V10.length,n=r1.V01.length,cov=(a,b)=>{const ma=a.reduce((p,q)=>p+q,0)/a.length,mb=b.reduce((p,q)=>p+q,0)/b.length;return a.reduce((s,v,i)=>s+(v-ma)*(b[i]-mb),0)/(a.length-1)};
+  const v=(cov(r1.V10,r1.V10)+cov(r2.V10,r2.V10)-2*cov(r1.V10,r2.V10))/m+(cov(r1.V01,r1.V01)+cov(r2.V01,r2.V01)-2*cov(r1.V01,r2.V01))/n;const z=(r1.auc-r2.auc)/Math.sqrt(v);return {d:r1.auc-r2.auc,z,p:p2norm(z)}}
+/* ---------- survival (UI) ---------- */
+const SV2={t:'',e:'',ev:'',g:'',x:[],at:''};let svSv=[];
+const svBinLv=c=>{const f=freq(c,act()).map(x=>x[0]);return f.length===2?binLv(c):null};
+function svData(ix){const tc=cols.find(c=>c.name===SV2.t),ec=cols.find(c=>c.name===SV2.e);if(!tc||!ec)return null;const gc=SV2.g?cols.find(c=>c.name===SV2.g):null,gl=gc?freq(gc,ix).map(f=>f[0]):null;
+  const T=[],E=[],G=[],I=[];let neg=0;for(const i of ix){const t=toNum(tc.raw[i]);if(!Number.isFinite(t)||ec.raw[i]===null)continue;if(t<0){neg++;continue}if(gc&&gc.raw[i]===null)continue;T.push(t);E.push(String(ec.raw[i])===SV2.ev?1:0);G.push(gc?gl.indexOf(String(gc.raw[i])):0);I.push(i)}
+  return {T,E,G,I,gl:gl||['全部'],gc,tc,ec,neg}}
+function drawKM(s,fits,labs,cols2){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const tmax=Math.max(...fits.map(f=>f.T.length?f.T[f.T.length-1]:0))||1;const rows=fits.length,rt=22+rows*16;
+  const F=frame(W,H,{l:56,r:16,t:20,b:46+rt},[0,tmax],[0,1],{yl:'存活機率 S(t)'});let o=F.o+`<text class=lbl x="${(56+W-16)/2}" y="${H-rt-8}" text-anchor="middle">時間（${esc(SV2.t)}）</text>`;
+  fits.forEach((f,k)=>{const c=cols2[k];let pts=`${F.X(0)},${F.Y(1)}`,band='';let prev=1,pl=1,ph=1,px=0;const up=[],dn=[];
+    f.T.forEach((t,i)=>{pts+=` ${F.X(t).toFixed(1)},${F.Y(prev).toFixed(1)} ${F.X(t).toFixed(1)},${F.Y(f.S[i]).toFixed(1)}`;up.push([px,ph],[t,ph]);dn.push([px,pl],[t,pl]);prev=f.S[i];pl=f.LO[i];ph=f.HI[i];px=t});
+    up.push([tmax,ph]);dn.push([tmax,pl]);if(fits.length<=3)o+=`<polygon fill="${c}" fill-opacity=".10" points="${[...up,...dn.reverse()].map(([a,b])=>`${F.X(a).toFixed(1)},${F.Y(b).toFixed(1)}`).join(' ')}"/>`;
+    pts+=` ${F.X(tmax).toFixed(1)},${F.Y(prev).toFixed(1)}`;o+=`<polyline fill="none" stroke="${c}" stroke-width="2.4" points="${pts}"/>`;
+    f.T.forEach((t,i)=>{if(f.C[i])o+=`<line x1="${F.X(t)}" x2="${F.X(t)}" y1="${F.Y(f.S[i])-5}" y2="${F.Y(f.S[i])+5}" stroke="${c}" stroke-width="1.6"/>`})});
+  const st0=tmax/6,mg=10**Math.floor(Math.log10(st0)),step=[1,2,2.5,5,10].map(m=>m*mg).find(v=>v>=st0)||st0,ticks=[];for(let v=0;v<=tmax+1e-9;v+=step)ticks.push(v);const y0=H-rt+10;o+=`<text class=lbl x="6" y="${y0}" fill="var(--mute)">at risk</text>`+ticks.map(t=>`<text class=lbl x="${F.X(t)}" y="${y0}" text-anchor="middle" fill="var(--mute)">${fmt(t)}</text>`).join('');
+  fits.forEach((f,k)=>{const y=y0+14+k*16;o+=`<text class=lbl x="6" y="${y}" fill="${cols2[k]}">${esc(lbl(labs[k],7))}</text>`;ticks.forEach(t=>{o+=`<text class=lbl x="${F.X(t)}" y="${y}" text-anchor="middle">${f.at(t).nr}</text>`})});
+  if(fits.length>1){let x=64;labs.forEach((l,k)=>{o+=`<rect x="${x}" y="4" width="10" height="10" rx="2" fill="${cols2[k]}"/><text class=lbl x="${x+14}" y="13">${esc(lbl(l,10))}</text>`;x+=Math.min(150,30+[...l].length*12)})}
+  s.innerHTML=o}
+function svCodes(D,xs,fu){const tN=D.tc.name,eN=D.ec.name,gN=D.gc?D.gc.name:null,ev=SV2.ev,A=act();
+  const r=['library(survival)   # survival 為 R 隨附的推薦套件，不需另外安裝',`s <- data.frame(time = num(${rc(tN)}), event = as.integer(as.character(${rc(eN)}) == ${RS(ev)})${gN?`,\n                g = ${rfac(D.gc,A)}`:''}${xs.map((c,j)=>`,\n                x${j+1} = ${c.type==='cont'?`num(${rc(c.name)})`:rfac(c,A)}`).join('')})   # event = 1 表示 ${ev}${xs.length?'；'+xs.map((c,j)=>`x${j+1} = ${c.name}`).join('，'):''}`,'s <- s[complete.cases(s) & s$time >= 0, ]; nrow(s); sum(s$event)   # 筆數與事件數'];
+  const f=gN?'Surv(time, event) ~ g':'Surv(time, event) ~ 1';
+  r.push(`km <- survfit(${f}, data = s); km   # 中位存活時間與 95% CI（log 轉換，R 預設）`,`summary(km, times = ${SV2.at||fu||1})   # 指定時間點的存活率`,'quantile(survfit(Surv(time, 1 - event) ~ 1, data = s), 0.5)   # 中位追蹤時間（反向 Kaplan-Meier）',
+    `plot(km, ${gN?'col = seq_along(levels(s$g)), ':''}conf.int = ${gN?'FALSE':'TRUE'}, mark.time = TRUE, xlab = "時間", ylab = "存活機率")${gN?'\nlegend("topright", levels(s$g), col = seq_along(levels(s$g)), lty = 1)':''}`);
+  if(gN)r.push('survdiff(Surv(time, event) ~ g, data = s)   # log-rank 檢定');
+  const cv=[...(gN?['g']:[]),...xs.map((_,j)=>`x${j+1}`)];if(cv.length)r.push(`cox <- coxph(Surv(time, event) ~ ${cv.join(' + ')}, data = s)   # Cox 迴歸（ties = Efron，R 預設）`,'summary(cox)   # HR、95% CI、Wald／概似比／score 檢定、concordance','cox.zph(cox)   # 比例風險假設（p < 0.05 表示可能違反）');
+  const sv=x=>SN(x),gS=gN?sv(gN):null,evq=SQ(ev);const sa=['data sv;','  set d;',`  time = ${sv(tN)};`,`  event = (strip(put(${sv(eN)}, best32.)) = ${evq} or strip(${isNumCol(D.ec)?`put(${sv(eN)}, best32.)`:sv(eN)}) = ${evq});`,`  if not missing(time) and not missing(${sv(eN)}) and time >= 0;`,'run;',
+    `proc lifetest data=sv plots=survival(atrisk${gN?'':' cl'}) outsurv=km_est;`,`  time time*event(0);${gN?`\n  strata ${gS};   /* Test of Equality over Strata 的 Log-Rank 即 log-rank 檢定 */`:''}`,'run;   /* Quartile Estimates 的 50 為中位存活時間；SAS 預設 CI 以 log-log 轉換，與 R 的 log 不同 */'];
+  if(cv.length){const cl=[D.gc,...xs].filter(c=>c&&c.type==='cat');sa.push(`proc phreg data=sv;${cl.length?` class ${cl.map(c=>`${sv(c.name)} (ref=${SQ(freq(c,act())[0][0])})`).join(' ')};`:''}`,`  model time*event(0) = ${[gS,...xs.map(c=>sv(c.name))].filter(Boolean).join(' ')} / ties=efron rl;`,'  assess ph / resample;   /* 比例風險假設 */','run;   /* Hazard Ratio 與 95% CI；SAS 預設 ties=breslow，此處指定 efron 以與 R、工具相同 */')}
+  sa[3]=isNumCol(D.ec)?`  event = (${sv(eN)} = ${ev});`:`  event = (${sv(eN)} = ${evq});`;
+  const sp=[`${MP('Analyze','Survival','Kaplan-Meier')}：${SV(tN)} 放入 Time，${SV(eN)} 放入 Status 並按 ${MP('Define Event…')} 填入 ${SV(ev)}${gN?`；${SV(gN)} 放入 Factor，${MP('Compare Factor…')} 勾 Log rank`:''}；${MP('Options…')} 勾 Survival table(s)、Mean and median survival 與 Survival 圖。`];
+  if(cv.length)sp.push(`${MP('Analyze','Survival','Cox Regression')}：${SV(tN)} 放入 Time，${SV(eN)} 放入 Status（Define Event 填 ${SV(ev)}），${[gN,...xs.map(c=>c.name)].filter(Boolean).map(SV).join('、')} 放入 Covariates；${[D.gc,...xs].some(c=>c&&c.type==='cat')?`${MP('Categorical…')} 設定類別變項並把 Reference Category 改成 First；`:''}${MP('Options…')} 勾 CI for exp(B)。`);
+  const spn=['SPSS 的中位存活時間 95% CI 用不同的算法，數值可能與工具（同 R 預設）不同。',...(cv.length?['SPSS 的 Cox 迴歸以 Breslow 法處理同時發生的事件（ties），工具與 R 用 Efron 法；同分多時係數會略有不同。']:[])];
+  return [r.join('\n'),[sp,spn],sa.join('\n')]}
+function renderSurv(){const sec=$('#survsec');if(!sec)return;for(const v of svSv)ro.unobserve(v);svSv=[];EX.sv=[];rClear('g:sv');const A=act();
+  const conts=cols.filter(c=>c.type==='cont'),bins=cols.filter(c=>isBin(c)),cats=cols.filter(c=>c.type==='cat'&&freq(c,A).length>=2&&freq(c,A).length<=8);
+  if(!conts.some(c=>c.name===SV2.t))SV2.t='';if(!bins.some(c=>c.name===SV2.e))SV2.e='';
+  $('#svt').innerHTML='<option value="">— 選擇追蹤時間 —</option>'+conts.map(c=>`<option${c.name===SV2.t?' selected':''}>${esc(c.name)}</option>`).join('');
+  $('#sve').innerHTML='<option value="">— 選擇事件 —</option>'+bins.map(c=>`<option${c.name===SV2.e?' selected':''}>${esc(c.name)}</option>`).join('');
+  const ec=cols.find(c=>c.name===SV2.e);$('#svevw').hidden=!ec;if(ec){const f=freq(ec,A).map(x=>x[0]);if(!f.includes(SV2.ev))SV2.ev=binLv(ec)[1];$('#svev').innerHTML=f.map(l=>`<option${l===SV2.ev?' selected':''}>${esc(l)}</option>`).join('')}
+  if(SV2.g&&!cats.some(c=>c.name===SV2.g&&c.name!==SV2.e))SV2.g='';$('#svg').innerHTML='<option value="">（不分組）</option>'+cats.filter(c=>c.name!==SV2.e).map(c=>`<option${c.name===SV2.g?' selected':''}>${esc(c.name)}</option>`).join('');
+  const pool=cols.filter(c=>![SV2.t,SV2.e,SV2.g].includes(c.name)&&(c.type==='cont'||(c.type==='cat'&&freq(c,A).length>=2&&freq(c,A).length<=10)));SV2.x=SV2.x.filter(n=>pool.some(c=>c.name===n));
+  $('#svpick').innerHTML=SV2.t&&SV2.e?`<span class=svlab>Cox 迴歸的其他共變項（可不選）：</span>`+pool.map(c=>`<button type="button" class="avc ${c.type}" data-sv="${esc(c.name)}" aria-pressed="${SV2.x.includes(c.name)}">${esc(c.name)} <small>${c.type==='cont'?'連續':'類別'}</small></button>`).join('')+(SV2.x.length?'<button type="button" class="mini2 avclr" data-sv="">清除</button>':''):'';
+  if(!SV2.t||!SV2.e){$('#svout').innerHTML='<p class=empty>選擇「追蹤時間」（從起點到事件或最後一次追蹤的時間，連續變項）與「事件」（是否發生事件的二元變項；沒發生的視為設限 censored）。可再選擇比較組別，以及 Cox 迴歸要調整的共變項。</p>';renderToc();return}
+  const D=svData(A);if(!D||D.T.length<3){$('#svout').innerHTML='<p class=empty>可用的資料不足 3 筆。</p>';renderToc();return}
+  const k=D.gl.length,ev=D.E.reduce((a,b)=>a+b,0),rv=kmFit(D.T,D.E.map(v=>1-v)),fu=rv.med,at=Number.isFinite(+SV2.at)&&SV2.at!==''?+SV2.at:(fu!=null?+fmt(fu):+fmt(Math.max(...D.T)/2));
+  const fits=D.gl.map((_,j)=>{const ix=D.T.map((_,i)=>i).filter(i=>D.G[i]===j);return kmFit(ix.map(i=>D.T[i]),ix.map(i=>D.E[i]))}),all=kmFit(D.T,D.E);
+  const facts=[`使用 <b>${D.T.length}</b> 筆（${A.length-D.T.length} 筆時間或事件缺失${D.neg?`、${D.neg} 筆時間為負值`:''}已排除）`,`事件「${esc(SV2.ev)}」<b>${ev}</b> 筆，設限（censored）${D.T.length-ev} 筆`,`中位追蹤時間（反向 Kaplan-Meier）= ${fu!=null?fmt(fu):'未達到'}${rf(68)}`,'時間單位與資料相同'];
+  const md=f=>f.med!=null?`${fmt(f.med)} [${f.medLo!=null?fmt(f.medLo):'—'}, ${f.medHi!=null?fmt(f.medHi):'未達到'}]`:'未達到';
+  const rowsT=(k>1?[...fits.map((f,j)=>[D.gl[j],f]),['全部',all]]:[['全部',all]]).map(([l,f])=>{const a=f.at(at);return `<tr><td>${esc(l)}</td><td>${f.n}</td><td>${f.ev}</td><td>${md(f)}</td><td>${(a.s*100).toFixed(1)}% [${(a.lo*100).toFixed(1)}, ${(a.hi*100).toFixed(1)}]</td></tr>`}).join('');
+  let h=`<div class=aibox><h3>${esc(SV2.t)} × ${esc(SV2.e)}${D.gc?` 依 ${esc(D.gc.name)}`:''}</h3><ul class=facts>${facts.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  h+=`<div class=svat><label>存活率的時間點 t = <input type=number id=svat value="${at}" step="any" style="width:7em"></label></div>`;
+  h+=`<div class=scroll><table class=prtab><thead><tr><th>組別</th><th>n</th><th>事件</th><th>中位存活時間 [95% CI]</th><th>S(${fmt(at)}) [95% CI]</th></tr></thead><tbody>${rowsT}</tbody></table></div><p class=note>Kaplan-Meier 法（Kaplan-Meier estimator）估計${rf(63)}；95% CI 以 Greenwood 變異數與 log 轉換計算（同 R 預設）。「未達到」表示存活率始終高於 50%。</p>`;
+  let lr=null;if(k>1){lr=logRank(D.T,D.E,D.G,k);h+=`<p class=rgsum>Log-rank 檢定（log-rank test）：χ²(${lr.df}) = ${lr.chi!=null?lr.chi.toFixed(3):'—'}，${lr.p!=null?fp(lr.p):'—'}${rf(64)}</p>`}
+  h+=`<div class=fig style="height:${330+fits.length*16}px"><svg data-sv=km role="img" aria-label="Kaplan-Meier 存活曲線"></svg></div><p class=note>階梯線為 Kaplan-Meier 存活曲線，直的短線為設限（censored）的時間點${fits.length<=3?'，淡色帶為 95% CI':''}；下方為各時間點仍在追蹤中的人數（number at risk）。</p>`;
+  EX.sv=[['追蹤時間',SV2.t],['事件',`${SV2.e} = ${SV2.ev}`],['n',D.T.length],['事件數',ev],['中位追蹤時間',fu!=null?fmt(fu):'未達到'],[],['組別','n','事件','中位存活時間','95% CI 下限','95% CI 上限',`S(${at})`],...(k>1?[...fits.map((f,j)=>[D.gl[j],f]),['全部',all]]:[['全部',all]]).map(([l,f])=>[l,f.n,f.ev,f.med??'未達到',f.medLo??'',f.medHi??'未達到',r4(f.at(at).s)])];
+  if(lr)EX.sv.push([],['Log-rank 檢定',`χ²(${lr.df}) = ${lr.chi!=null?lr.chi.toFixed(3):'—'}`,pv(lr.p)]);
+  const xs=SV2.x.map(n=>cols.find(c=>c.name===n)),cv=[...(D.gc?[D.gc]:[]),...xs];
+  if(cv.length){const X=[],T2=[],E2=[],names=[];const lvs=cv.map(c=>c.type==='cat'?freq(c,A).map(f=>f[0]):null);cv.forEach((c,j)=>{if(c.type==='cont')names.push(c.name);else lvs[j].slice(1).forEach(l=>names.push(`${c.name}：${l}（vs ${lvs[j][0]}）`))});
+    D.I.forEach((i,q)=>{const r=[];let ok=true;cv.forEach((c,j)=>{if(c.type==='cont'){const v=toNum(c.raw[i]);if(!Number.isFinite(v))ok=false;r.push(v)}else{if(c.raw[i]===null){ok=false;return}lvs[j].slice(1).forEach(l=>r.push(String(c.raw[i])===l?1:0))}});if(ok){X.push(r);T2.push(D.T[q]);E2.push(D.E[q])}});
+    const keep=X.length?X[0].map((_,j)=>X.some(r=>r[j]!==X[0][j])):[],Xk=X.map(r=>r.filter((_,j)=>keep[j])),nk=names.filter((_,j)=>keep[j]);const ev2=E2.reduce((a,b)=>a+b,0);
+    const cx=Xk.length>nk.length+1&&ev2>nk.length&&nk.length?coxFit(T2,E2,Xk):null;
+    h+=`<h4 class=svh>Cox 比例風險迴歸（Cox proportional hazards regression）${rf(65,66)}</h4>`;
+    if(!cx)h+=`<p class=empty>資料或事件數不足，或共變項完全共線，無法估計 Cox 模型。</p>`;
+    else{const epv=ev2/nk.length;const ff=[`使用 ${Xk.length} 筆完整資料、${ev2} 個事件；每個參數的事件數 = ${epv.toFixed(1)}${epv<10?'<span class=warnt>（少於 10，估計可能不穩定，建議減少共變項）</span>':''}${rf(70)}`,'同時發生的事件（ties）以 Efron 法處理（同 R 預設）'];if(cx.sep)ff.push('<span class=warnt>模型沒有收斂或係數發散（某一組可能完全沒有事件），HR 不可信</span>');
+      h+=`<ul class=facts>${ff.map(x=>`<li>${x}</li>`).join('')}</ul><p class=rgsum>概似比檢定（likelihood ratio test）χ²(${cx.p}) = ${cx.LR.toFixed(3)}，${fp(cx.pLR)}；Wald χ² = ${cx.W.toFixed(3)}，${fp(cx.pW)}；concordance（C 統計量）= <b>${cx.C.toFixed(3)}</b>${rf(69)}</p>`;
+      h+=`<div class=scroll><table class=prtab><thead><tr><th>變項</th><th>B</th><th>SE</th><th>z</th><th>p</th><th>HR</th><th>95% CI</th></tr></thead><tbody>${cx.co.map((c,j)=>`<tr><td>${esc(nk[j])}</td><td>${fmt4(c.b)}</td><td>${fmt4(c.se)}</td><td>${c.z.toFixed(3)}</td><td${c.p<.05?' class=sig':''}>${pv(c.p)}</td><td>${fmt4(c.hr)}</td><td>${fmt4(c.lo)} – ${fmt4(c.hi)}</td></tr>`).join('')}</tbody></table></div>`;
+      h+=`<p class=note>HR（風險比，hazard ratio）為其他共變項固定時，該變項每增加 1 單位（或相對參考組）事件發生速率的倍數；HR &gt; 1 表示風險較高。Cox 迴歸假設各組的 HR 不隨時間改變（比例風險假設），請用下方 R 的 cox.zph() 或 SAS 的 assess ph 檢查${rf(67)}。</p>`;
+      EX.sv.push([],['Cox 迴歸',`n = ${Xk.length}，事件 ${ev2}`,`LR χ²(${cx.p}) = ${cx.LR.toFixed(3)}`,pv(cx.pLR),`C = ${r4(cx.C)}`],['變項','B','SE','z','p','HR','95% CI 下限','95% CI 上限'],...cx.co.map((c,j)=>[nk[j],r4(c.b),r4(c.se),r4(c.z),pv(c.p),r4(c.hr),r4(c.lo),r4(c.hi)]))}}
+  else h+=`<p class=mute style="font-size:14px">選擇比較組別或上方的共變項後，會加做 Cox 比例風險迴歸（Cox proportional hazards regression）。</p>`;
+  const [rcd,spc,sas]=svCodes(D,xs,fu);h+=rBlock('g:sv','存活分析',rcd,spc,sas)+'</div>';$('#svout').innerHTML=h;
+  const s=$('svg[data-sv=km]'),cs=D.gl.map((_,j)=>k>1?GC[j%GC.length]:GC[0]),fn=()=>drawKM(s,fits,D.gl,cs);draws.set(s,fn);ro.observe(s);svSv.push(s);fn();renderToc()}
+/* ---------- ROC (UI) ---------- */
+const RC={y:'',ev:'',x:[]};let rcSv=[];
+function rcCodes(yc,xs,R){const ev=RC.ev,A=act();const r=['library(pROC)',`y <- as.integer(as.character(${rc(yc.name)}) == ${RS(ev)})   # 1 = ${ev}`];
+  xs.forEach((c,j)=>r.push('',`# ${c.name}`,`x${j+1} <- num(${rc(c.name)}); ok <- !is.na(y) & !is.na(x${j+1})`,`r${j+1} <- roc(y[ok], x${j+1}[ok], ci = TRUE)   # direction 自動判斷；ci 為 DeLong 法`,`r${j+1}; ci.auc(r${j+1})`,`coords(r${j+1}, "best", ret = c("threshold", "sensitivity", "specificity"))   # Youden 指數最大的切點`));
+  if(xs.length>1){r.push('','# 比較 AUC（DeLong 檢定）：需用兩者都有值的同一批人',`ok <- !is.na(y) & ${xs.map((_,j)=>`!is.na(x${j+1})`).join(' & ')}`);for(let i=0;i<xs.length;i++)for(let j=i+1;j<xs.length;j++)r.push(`roc.test(roc(y[ok], x${i+1}[ok]), roc(y[ok], x${j+1}[ok]), method = "delong")`)}
+  r.push('',`plot(r1${xs.length>1?`); ${xs.slice(1).map((_,j)=>`plot(r${j+2}, add = TRUE, col = ${j+2})`).join('; ')}`:')'}`);
+  const s=['proc logistic data=d;',`  model ${SN(yc.name)}(event=${isNumCol(yc)?SQ(ev):SQ(ev)}) = ${xs.map(c=>SN(c.name)).join(' ')} / nofit;`,...xs.map(c=>`  roc ${SQ(c.name)} pred=${SN(c.name)};`),...(xs.length>1?[`  roccontrast reference(${SQ(xs[0].name)}) / estimate e;   /* AUC 比較 */`]:[]),'run;   /* ROC Association Statistics 的 Area 為 AUC，CI 以 DeLong 標準誤計算；只使用所有檢驗都有值的人 */'];
+  const sp=[`${MP('Analyze','Classify','ROC Curve')}（舊版在 Analyze → ROC Curve）：${xs.map(c=>SV(c.name)).join('、')} 放入 Test Variable，${SV(yc.name)} 放入 State Variable，Value of State Variable 填 ${SV(ev)}；勾 ROC Curve、With diagonal reference line、Standard error and confidence interval、Coordinate points of the ROC Curve。`,...(xs.length>1?[`比較兩個 AUC：SPSS 26 以上用 ${MP('Analyze','Classify','ROC Analysis')}，勾 Pairwise comparison of ROC curves。`]:[]),'最佳切點：在 Coordinate Points 表格中找「敏感度 + 特異度 − 1」最大的一列。'];
+  return [r.join('\n'),[sp,['Test Variable 若是「數值越小越可能為事件」，SPSS 需在 Options 把 Test Direction 改為 Smaller test result indicates more positive test。']],s.join('\n')]}
+function renderRoc(){const sec=$('#rocsec');if(!sec)return;for(const v of rcSv)ro.unobserve(v);rcSv=[];EX.rc=[];rClear('g:rc');const A=act(),bins=cols.filter(c=>isBin(c));if(!bins.some(c=>c.name===RC.y))RC.y='';
+  $('#rcy').innerHTML='<option value="">— 選擇實際狀態 —</option>'+bins.map(c=>`<option${c.name===RC.y?' selected':''}>${esc(c.name)}</option>`).join('');const yc=cols.find(c=>c.name===RC.y);$('#rcevw').hidden=!yc;
+  if(yc){const f=freq(yc,A).map(x=>x[0]);if(!f.includes(RC.ev))RC.ev=binLv(yc)[1];$('#rcev').innerHTML=f.map(l=>`<option${l===RC.ev?' selected':''}>${esc(l)}</option>`).join('')}
+  const pool=cols.filter(c=>c.type==='cont'&&c.name!==RC.y);RC.x=RC.x.filter(n=>pool.some(c=>c.name===n)).slice(0,4);
+  $('#rcpick').innerHTML=yc?pool.map(c=>`<button type="button" class="avc cont" data-rc="${esc(c.name)}" aria-pressed="${RC.x.includes(c.name)}"${!RC.x.includes(c.name)&&RC.x.length>=4?' disabled':''}>${esc(c.name)}</button>`).join('')+(RC.x.length?'<button type="button" class="mini2 avclr" data-rc="">清除</button>':''):'';
+  if(!yc||!RC.x.length){$('#rcout').innerHTML=`<p class=empty>${yc?'點選一到四個連續的檢驗數值（例如生物標記、分數）。':'先選「實際狀態」：用來判斷真假的二元變項（金標準，例如是否確診）。'}</p>`;renderToc();return}
+  const xs=RC.x.map(n=>cols.find(c=>c.name===n)),y=A.map(i=>yc.raw[i]===null?null:String(yc.raw[i])===RC.ev?1:0);
+  const R=xs.map(c=>{const ix=A.map((i,q)=>q).filter(q=>y[q]!==null&&Number.isFinite(toNum(c.raw[A[q]])));return rocCalc(ix.map(q=>toNum(c.raw[A[q]])),ix.map(q=>y[q]))});
+  let h=`<div class=aibox><h3>${xs.map(c=>esc(c.name)).join('、')} 區分「${esc(yc.name)} = ${esc(RC.ev)}」</h3>`;
+  h+=`<div class=scroll><table class=prtab><thead><tr><th>檢驗</th><th>事件／非事件</th><th>AUC [95% CI]</th><th>p（vs 0.5）</th><th>最佳切點（Youden）</th><th>敏感度</th><th>特異度</th></tr></thead><tbody>${R.map((r,j)=>r?`<tr><td>${esc(xs[j].name)}${r.dir<0?'<br><small class=mute>數值越低越可能為事件</small>':''}</td><td>${r.m} / ${r.n}</td><td><b>${r.auc.toFixed(3)}</b> [${r.lo.toFixed(3)}, ${r.hi.toFixed(3)}]</td><td>${pv(r.p)}</td><td>${r.best?`${r.dir>0?'&gt;':'&lt;'} ${fmt(r.best.c)}`:'—'}</td><td>${r.best?(r.best.se*100).toFixed(1)+'%':'—'}</td><td>${r.best?(r.best.sp*100).toFixed(1)+'%':'—'}</td></tr>`:`<tr><td>${esc(xs[j].name)}</td><td colspan=6>事件或非事件沒有資料</td></tr>`).join('')}</tbody></table></div>`;
+  h+=`<p class=note>AUC（ROC 曲線下面積，area under the curve）為隨機挑一位事件者與一位非事件者時，事件者數值較高的機率${rf(60)}；95% CI 以 DeLong 法計算${rf(72)}。最佳切點為敏感度 + 特異度 − 1（Youden 指數，Youden index）最大的位置${rf(73)}，切點取相鄰兩個觀察值的中點（同 R 的 pROC）${rf(74)}；用同一份資料選出的切點會高估表現，需在其他資料驗證。</p>`;
+  EX.rc=[['實際狀態',`${yc.name} = ${RC.ev}`],[],['檢驗','事件','非事件','AUC','95% CI 下限','95% CI 上限','p（vs 0.5）','方向','最佳切點','敏感度','特異度'],...R.map((r,j)=>r?[xs[j].name,r.m,r.n,r4(r.auc),r4(r.lo),r4(r.hi),pv(r.p),r.dir>0?'越高越可能為事件':'越低越可能為事件',r.best?r4(r.best.c):'',r.best?r4(r.best.se):'',r.best?r4(r.best.sp):'']:[xs[j].name])];
+  if(xs.length>1){const ok=A.map((i,q)=>q).filter(q=>y[q]!==null&&xs.every(c=>Number.isFinite(toNum(c.raw[A[q]]))));const RR=xs.map(c=>rocCalc(ok.map(q=>toNum(c.raw[A[q]])),ok.map(q=>y[q])));const prs=[];
+    for(let i=0;i<xs.length;i++)for(let j=i+1;j<xs.length;j++)if(RR[i]&&RR[j]){const c=rocCompare(RR[i],RR[j]);prs.push([`${xs[i].name} vs ${xs[j].name}`,c.d,c.p])}
+    const hp=holm(prs.map(x=>x[2]));h+=`<details class=ph open><summary>AUC 比較：DeLong 檢定（DeLong test）${rf(72)}，${ok.length} 位所有檢驗都有值的受試者</summary><div class=scroll><table class=prtab><thead><tr><th>比較</th><th>AUC 差</th><th>p</th><th>p（Holm）</th></tr></thead><tbody>${prs.map((x,q)=>`<tr><td>${esc(x[0])}</td><td>${x[1].toFixed(3)}</td><td>${pv(x[2])}</td><td${hp[q]<.05?' class=sig':''}>${pv(hp[q])}</td></tr>`).join('')}</tbody></table></div></details>`;
+    EX.rc.push([],['AUC 比較（DeLong）','AUC 差','p','p（Holm）'],...prs.map((x,q)=>[x[0],r4(x[1]),pv(x[2]),pv(hp[q])]))}
+  h+=`<div class=fig style="height:340px"><svg data-rc=1 role="img" aria-label="ROC 曲線"></svg></div><p class=note>對角虛線為 AUC = 0.5（等於隨機猜測）；圓點為各檢驗的最佳切點。</p>`;
+  const [rcd,spc,sas]=rcCodes(yc,xs,R);h+=rBlock('g:rc','ROC 曲線',rcd,spc,sas)+'</div>';$('#rcout').innerHTML=h;
+  const s=$('svg[data-rc]'),fn=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const F=frame(W,H,{l:50,r:14,t:10,b:42},[0,1],[0,1],{xl:'1 − 特異度（1 − specificity）',yl:'敏感度（sensitivity）'});let o=F.o+`<line class=ink stroke-dasharray="6 4" x1="${F.X(0)}" y1="${F.Y(0)}" x2="${F.X(1)}" y2="${F.Y(1)}"/>`;
+    R.forEach((r,j)=>{if(!r)return;const c=GC[j%GC.length],pts=[...r.pts].sort((a,b)=>(1-a.sp)-(1-b.sp)||a.se-b.se);o+=`<polyline fill="none" stroke="${c}" stroke-width="2.4" points="${pts.map(q=>`${F.X(1-q.sp).toFixed(1)},${F.Y(q.se).toFixed(1)}`).join(' ')}"/>`;if(r.best)o+=`<circle cx="${F.X(1-r.best.sp)}" cy="${F.Y(r.best.se)}" r="5" fill="${c}"><title>${esc(xs[j].name)}：切點 ${fmt(r.best.c)}，敏感度 ${(r.best.se*100).toFixed(1)}%，特異度 ${(r.best.sp*100).toFixed(1)}%</title></circle>`});
+    if(R.length>1){let x=F.X(.45);R.forEach((r,j)=>{if(!r)return;const y=F.Y(.25)+j*16;o+=`<rect x="${x}" y="${y-9}" width="10" height="10" rx="2" fill="${GC[j%GC.length]}"/><text class=lbl x="${x+14}" y="${y}">${esc(lbl(xs[j].name,10))}（AUC ${r.auc.toFixed(3)}）</text>`})}s.innerHTML=o};draws.set(s,fn);ro.observe(s);rcSv.push(s);fn();renderToc()}
+
 /* ---------- profiling & subsets ---------- */
 function freq(c,ix=ALL){const m=new Map;for(const i of ix){const v=c.raw[i];if(v!==null){const k=String(v);m.set(k,(m.get(k)||0)+1)}}
   const a=[...m];if(c.order)return a.sort((x,y)=>c.order.get(x[0])-c.order.get(y[0]));const allNum=a.every(([k])=>Number.isFinite(toNum(k)));
@@ -1426,7 +1635,7 @@ function tocRow(href,label,kids,key,cnt){const open=TOCX.has(key);
 function renderToc(){
   const LL=$$('#learn section').filter(x=>x.querySelector('h2')).map(sec=>{const ht=h=>[...h.childNodes].filter(n=>!(n.classList&&n.classList.contains('en'))).map(n=>n.textContent).join('').trim();const kids=[...sec.querySelectorAll(':scope > h3, [id^="learn-wf-"]')].map((h,k)=>{if(!h.id)h.id=`${sec.id}-h${k+1}`;const t=h.matches('h3')?ht(h):`${h.querySelector('.wfdot b')?.textContent||k+1}. ${ht(h.querySelector('h3'))}`;return [h.id,t]});return [sec.id,ht(sec.querySelector('h2')),kids]});
   const sub=q=>$$(q).filter(e=>e.id).map(e=>[e.id,e.querySelector('h3')?.textContent||'']);
-  const TL=[SH.sec.ov&&['ov','資料概覽'],SH.sec.ai&&['advise','統計方法建議'],SH.sec.t1&&['t1sec','描述統計總表'],SH.sec.cont&&['contsec','連續變項 Continuous',sub('#cont .card')],SH.sec.cat&&['catsec','類別變項 Categorical',sub('#cat .card')],SH.sec.pr&&['pairsec','配對與重複測量 Paired'],SH.sec.rg&&['regsec','迴歸分析 Regression'],SH.sec.adv&&['adv','進階圖表',sub('#advcards .card')]].filter(Boolean);
+  const TL=[SH.sec.ov&&['ov','資料概覽'],SH.sec.ai&&['advise','統計方法建議'],SH.sec.t1&&['t1sec','描述統計總表'],SH.sec.cont&&['contsec','連續變項 Continuous',sub('#cont .card')],SH.sec.cat&&['catsec','類別變項 Categorical',sub('#cat .card')],SH.sec.pr&&['pairsec','配對與重複測量 Paired'],SH.sec.rg&&['regsec','迴歸分析 Regression'],SH.sec.sv&&['survsec','存活分析 Survival'],SH.sec.rc&&['rocsec','ROC 曲線 ROC curve'],SH.sec.adv&&['adv','進階圖表',sub('#advcards .card')]].filter(Boolean);
   if(VIEW==='learn')$('#learnnav').innerHTML=`<a href="#learn">↑ 頂部</a>`+LL.map(([id,t])=>`<a href="#${id}">${esc(t.replace(/\s+[A-Za-z][^]*$/,''))}</a>`).join('')+`<a href="#top">← 分析工具</a>`;
   else $('#secnav').innerHTML=[['top','↑ 頂部'],...TL].map(([id,t])=>`<a href="#${id}">${t}</a>`).join('')+`<a href="#learn">統計教學 →</a>`;
   const grp=(g,title,href,body)=>{const open=TOCX.has('g:'+g);return `<div class="tg${VIEW===g?' cur':''}"><div class="trow tgh"><a href="#${href}">${title}</a><button type=button class=tx data-k="g:${g}" aria-expanded="${open}" aria-label="展開${title}">▸</button></div><div class=tsub${open?'':' hidden'}>${body}</div></div>`};
@@ -1778,14 +1987,16 @@ function dQQ(s){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const t=
   const d=desc(x),ku=x.reduce((a,v)=>a+((v-d.m)/d.sd)**4,0)/n-3;
   $('#dm-qq-out').innerHTML=`偏態 skewness = <b>${d.sk.toFixed(2)}</b>，超額峰度 excess kurtosis = <b>${ku.toFixed(2)}</b>。`+({norm:'點幾乎貼著虛線：接近常態。',right:'點呈向上彎的弧形：右偏（right-skewed），平均會大於中位數。',heavy:'兩端點偏離虛線、往外翹：厚尾（heavy-tailed），極端值比常態多。',unif:'兩端點往內收、呈 S 形：短尾（light-tailed），例如均勻分布。'}[t])}
 function dWiz(){const ty=$('#wz-type').value,g=$('#wz-g').value,nm=$('#wz-n').value;let r;
-  if(g==='reg')r=[ty==='cat'?'n（%）':'平均 ± SD 或中位數 [IQR]',ty==='cat'?'邏輯斯迴歸（logistic regression），結果須為二元':'線性迴歸（linear regression）','learn-reg'];
+  if(g==='surv')r=['Kaplan-Meier 曲線與中位存活時間','比較組別用 log-rank 檢定（log-rank test）；調整多個因子用 Cox 比例風險迴歸（Cox proportional hazards regression）','learn-surv'];
+  else if(g==='roc')r=['敏感度、特異度','ROC 曲線與 AUC（ROC curve），最佳切點用 Youden 指數；比較兩個檢驗用 DeLong 檢定（DeLong test）','learn-roc'];
+  else if(g==='reg')r=[ty==='cat'?'n（%）':'平均 ± SD 或中位數 [IQR]',ty==='cat'?'邏輯斯迴歸（logistic regression），結果須為二元':'線性迴歸（linear regression）','learn-reg'];
   else if(g==='p2')r=ty==='cat'?['各時間點 n（%）','McNemar 檢定（McNemar test）','learn-paired']:[nm==='yes'?'各時間點平均 ± SD':'各時間點中位數 [IQR]',nm==='yes'?'配對 t 檢定（paired t-test）':'Wilcoxon 符號等級檢定（Wilcoxon signed-rank test）','learn-paired'];
   else if(g==='pk')r=ty==='cat'?['各時間點 n（%）',"Cochran's Q 檢定（Cochran’s Q test），顯著後做兩兩 McNemar + Holm",'learn-paired']:[nm==='yes'?'各時間點平均 ± SD':'各時間點中位數 [IQR]',nm==='yes'?'重複量數 ANOVA（repeated-measures ANOVA）（注意球形假設與 Greenhouse-Geisser 校正，Greenhouse-Geisser correction），事後比較用配對 t + Holm':'Friedman 檢定（Friedman test），事後比較用 Wilcoxon + Holm','learn-paired'];
   else if(ty==='cat')r=['n（%）','卡方檢定（chi-square test）；期望值小於 5 的格子超過 20% 時用 Fisher 精確檢定（Fisher\'s exact test）','learn-tests'];
   else if(g==='rel')r=['散佈圖（scatter plot）',nm==='yes'?'Pearson 相關係數 r（Pearson correlation）':'Spearman 等級相關（Spearman rank correlation） ρ（Spearman rank correlation）','learn-corr'];
   else if(nm==='yes')r=['平均 ± 標準差（mean ± SD）',g==='2'?'Welch t 檢定（Welch\'s t-test）':'單因子變異數分析（one-way ANOVA），顯著後做 Games-Howell 事後比較（post hoc test）','learn-tests'];
   else r=['中位數 [四分位距]（median [IQR]）',g==='2'?'Mann-Whitney U 檢定（Mann-Whitney U test）':'Kruskal-Wallis 檢定（Kruskal-Wallis H test），顯著後做 Dunn 事後比較','learn-tests'];
-  $('#wz-n').disabled=ty==='cat'||g==='reg';$('#wz-out').innerHTML=`描述方式：<b>${r[0]}</b><br>建議方法：<b>${r[1]}</b><br><a href="#${r[2]}">看詳細說明 →</a>`}
+  $('#wz-n').disabled=ty==='cat'||['reg','surv','roc'].includes(g);$('#wz-out').innerHTML=`描述方式：<b>${r[0]}</b><br>建議方法：<b>${r[1]}</b><br><a href="#${r[2]}">看詳細說明 →</a>`}
 function dPair(){const s=$('#dm-pr-svg');if(!s)return;const rho=+$('#dm-pr').value;$('#dm-pr-v').textContent=rho.toFixed(2);let q=97531;const u=()=>(q=q*16807%2147483647)/2147483647,z=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u());
   const n=20,a=[],b=[];for(let i=0;i<n;i++){const z1=z(),z2=z();a.push(130+12*z1);b.push(126+12*(rho*z1+Math.sqrt(1-rho*rho)*z2))}
   const pp=pairedT(a,b).p,pw=welch(a,b),W=s.clientWidth,H=s.clientHeight;if(W&&H){const L=170,bw=W-L-60,sc=v=>Math.min(1,-Math.log10(Math.max(v,1e-6))/4);let o=`<line x1="${L+bw*sc(.05)}" x2="${L+bw*sc(.05)}" y1="10" y2="${H-26}" stroke="var(--hot)" stroke-dasharray="5 4"/><text x="${L+bw*sc(.05)+4}" y="${H-12}" style="font-size:12px" fill="var(--hot)">p = 0.05</text>`;
@@ -1943,6 +2154,8 @@ async function exportXlsx(liteOnly){liteOnly=liteOnly===true;
     if(SH.sec.cont&&EX.ph.length)add('事後比較',[['變項','方法','比較','差異','p（校正後）'],...EX.ph]);
     if(SH.sec.pr&&EX.pr.length)add('配對與重複測量',[['變項','方法','判定','原因','結果'],...EX.pr]);
     if(SH.sec.rg&&EX.rg.length)add('迴歸分析',EX.rg);
+    if(SH.sec.sv&&EX.sv.length)add('存活分析',EX.sv);
+    if(SH.sec.rc&&EX.rc.length)add('ROC 曲線',EX.rc);
     if(!lite&&SH.sec.adv&&P.adv.length){const ws=wb.addWorksheet('進階圖表');ws.getColumn(1).width=4;place(ws,1,P.adv)}
     if(lite){await save(baseName()+'_分析結果.xlsx',LITE.writeXlsx(LS));if(window.OFFLINE)emsg('已下載（離線版的 Excel 不含圖表，圖表請匯出 HTML 報告）');return}
     const buf=await wb.xlsx.writeBuffer();
@@ -1952,9 +2165,9 @@ async function exportXlsx(liteOnly){liteOnly=liteOnly===true;
 }
 async function exportHtml(){
   const css=$$('style').map(s=>s.textContent).join('\n');
-  const body=['#ov','#advise','#t1sec','#contsec','#catsec','#pairsec','#regsec','#adv'].filter(id=>!$(id).hidden&&!(id==='#adv'&&!EX.ac.length)&&!(id==='#advise'&&!AVN.length)&&!(id==='#pairsec'&&!EX.pr.length)&&!(id==='#regsec'&&!EX.rg.length)).map(id=>{const k=$(id).cloneNode(true);k.querySelectorAll('details').forEach(d=>{d.open=true});
+  const body=['#ov','#advise','#t1sec','#contsec','#catsec','#pairsec','#regsec','#survsec','#rocsec','#adv'].filter(id=>!$(id).hidden&&!(id==='#adv'&&!EX.ac.length)&&!(id==='#advise'&&!AVN.length)&&!(id==='#pairsec'&&!EX.pr.length)&&!(id==='#regsec'&&!EX.rg.length)&&!(id==='#survsec'&&!EX.sv.length)&&!(id==='#rocsec'&&!EX.rc.length)).map(id=>{const k=$(id).cloneNode(true);k.querySelectorAll('details').forEach(d=>{d.open=true});
     k.querySelectorAll('select').forEach(s=>{const b=document.createElement('b');b.textContent=(s.selectedOptions[0]?.textContent||'').replace('（自動）','');s.replaceWith(b)});
-    k.querySelectorAll('button,#flash,.advpick,.avpick,.rgctl').forEach(b=>b.remove());k.querySelectorAll('#adv > .wrap > p.mute').forEach(b=>b.remove());return k.outerHTML}).join('\n')+($('#ov').hidden?`<section class="band"><div class="wrap"><h2>欄位清單</h2><div class="scroll" style="margin-top:16px">${$('#cols').outerHTML}</div></div></section>`:'');
+    k.querySelectorAll('button,#flash,.advpick,.avpick,.rgctl,.svat').forEach(b=>b.remove());k.querySelectorAll('#adv > .wrap > p.mute').forEach(b=>b.remove());return k.outerHTML}).join('\n')+($('#ov').hidden?`<section class="band"><div class="wrap"><h2>欄位清單</h2><div class="scroll" style="margin-top:16px">${$('#cols').outerHTML}</div></div></section>`:'');
   const refsHtml=`<section class="band"><div class="wrap"><h2>參考資料</h2>${$('#learn-refs ol').outerHTML}</div></section><footer class="credit">${$('.credit').innerHTML}</footer>`;
   const html=`<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分析報告</title><style>${css}</style></head><body><header class="band top"><div class="wrap"><h1>分析報告</h1>${$('.warnbar').outerHTML}<p class="lead">資料來源：${esc(src)}<br>${esc(scopeText())}<br>匯出時間：${esc(new Date().toLocaleString('zh-TW'))}</p></div></header>${body}${refsHtml}</body></html>`;
   await save(baseName()+'_分析報告.html',html);
@@ -2043,6 +2256,9 @@ function sample(){let s=20261204;const r=()=>(s=s*16807%2147483647)/2147483647,z
    for(let i=1;i<rows.length;i++){const R=rows[i],b=toNum(R[5]),tx=R[1]==='治療組',u=z2()*6;
      const m3=Number.isFinite(b)&&r2()>.05?Math.round(b-(tx?6:2)+u+7*z2()):null,m6=m3!=null&&r2()>.08?Math.round(m3-(tx?4:1)+u*.5+7*z2()):null;
      R.push(m3,m6,Number.isFinite(b)?(b<140?'是':'否'):null,m6!=null?(m6<140?'是':'否'):null)}}
+  {let s3=97;const r3=()=>(s3=s3*16807%2147483647)/2147483647;rows[0].push('追蹤月數','死亡');
+   for(let i=1;i<rows.length;i++){const R=rows[i],age=toNum(R[3])||60,lam=.012*Math.exp((R[1]==='治療組'?-.6:0)+.035*(age-60)+(R[7]===1?.5:0)),T=-Math.log(1-r3())/lam,C=6+r3()*42,t=Math.min(T,C);
+     R.push(Math.max(.5,Math.round(t*2)/2),T<=C?1:0)}}
   wb=null;fname='';$('#sheetBox').style.display='none';loadRows(rows,'範例資料（虛構的 180 位病人，僅供示範）');status('');
 }
 async function handleFile(f){
@@ -2097,6 +2313,11 @@ $('#pairsec').addEventListener('click',e=>{const b=e.target.closest('button[data
 $('#regsec').addEventListener('click',e=>{const b=e.target.closest('button[data-rg]');if(!b)return;const n=b.dataset.rg;RG.x=n===''?[]:RG.x.includes(n)?RG.x.filter(x=>x!==n):[...RG.x,n];renderReg();(n?$$('#rgpick .avc').find(x=>x.dataset.rg===n):$('#rgpick .avc'))?.focus()});
 $('#rgy').addEventListener('change',e=>{RG.y=e.target.value;RG.x=RG.x.filter(x=>x!==RG.y);RG.ev='';renderReg()});
 $('#rgev').addEventListener('change',e=>{RG.ev=e.target.value;renderReg()});
+$('#svt').addEventListener('change',e=>{SV2.t=e.target.value;SV2.at='';renderSurv()});$('#sve').addEventListener('change',e=>{SV2.e=e.target.value;SV2.ev='';if(SV2.g===SV2.e)SV2.g='';renderSurv()});$('#svev').addEventListener('change',e=>{SV2.ev=e.target.value;renderSurv()});$('#svg').addEventListener('change',e=>{SV2.g=e.target.value;SV2.x=SV2.x.filter(x=>x!==SV2.g);renderSurv()});
+$('#survsec').addEventListener('click',e=>{const b=e.target.closest('button[data-sv]');if(!b)return;const n=b.dataset.sv;SV2.x=n===''?[]:SV2.x.includes(n)?SV2.x.filter(x=>x!==n):[...SV2.x,n];renderSurv();(n?$$('#svpick .avc').find(x=>x.dataset.sv===n):$('#svpick .avc'))?.focus()});
+$('#survsec').addEventListener('change',e=>{if(e.target.id==='svat'){SV2.at=e.target.value;renderSurv();$('#svat')?.focus()}});
+$('#rcy').addEventListener('change',e=>{RC.y=e.target.value;RC.ev='';renderRoc()});$('#rcev').addEventListener('change',e=>{RC.ev=e.target.value;renderRoc()});
+$('#rocsec').addEventListener('click',e=>{const b=e.target.closest('button[data-rc]');if(!b)return;const n=b.dataset.rc;RC.x=n===''?[]:RC.x.includes(n)?RC.x.filter(x=>x!==n):[...RC.x,n].slice(0,4);renderRoc();(n?$$('#rcpick .avc').find(x=>x.dataset.rc===n):$('#rcpick .avc'))?.focus()});
 $('#adv').addEventListener('change',e=>{const t=e.target;if(t.dataset.adv){SH.adv[t.dataset.adv]=t.checked?1:0;saveSH();renderAdv();if(t.checked)$('#adv-'+t.dataset.adv)?.scrollIntoView({block:'nearest'});$(`#advpick input[data-adv="${t.dataset.adv}"]`)?.focus({preventScroll:true})}
   else if(t.dataset.ap){AP[t.dataset.ap]=t.value;renderAdv();$(`#advcards select[data-ap="${t.dataset.ap}"]`)?.focus()}});
 $('#xx').addEventListener('click',()=>exportXlsx(false));
