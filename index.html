@@ -336,7 +336,7 @@ table.mini{font-size:14px;background:transparent}table.mini th,table.mini td{pad
   <h2>ROC 曲線 <small class=en>ROC curve · diagnostic accuracy</small></h2>
   <p class="scope"></p>
   <p class="refline">評估一個連續的檢驗數值（例如生物標記、風險分數）區分有無事件的能力：計算 AUC 與 95% CI、找出最佳切點與對應的敏感度、特異度、陽性與陰性預測值（PPV／NPV），並可比較最多四個檢驗的 AUC。「實際狀態」選單會依欄位名稱（例如 診斷、病理、陽性、癌、diagnosis、case、outcome、status）把可能的欄位排在最前面，下方檢驗數值也會把名稱含 score、分數、指數、level、濃度、marker、risk 等的欄位排在前面並以虛線框標示；名稱判斷可能有誤，請確認。</p>
-  <div class="rgctl"><label>實際狀態（金標準） <select id="rcy"></select></label><label id="rcevw" hidden>事件 <select id="rcev"></select></label><label>預期盛行率（選填，prevalence） <input id="rcprev" type="number" min="0.1" max="99.9" step="0.1" placeholder="依樣本" style="width:6.5em"> %</label></div>
+  <div class="rgctl"><label>實際狀態（金標準） <select id="rcy"></select></label><label id="rcevw" hidden title="選擇代表「有病／陽性／發生事件」的值">事件（陽性的值） <select id="rcev"></select></label><label>預期盛行率（選填，prevalence） <input id="rcprev" type="number" min="0.1" max="99.9" step="0.1" placeholder="依樣本" style="width:6.5em"> %</label></div>
   <div class="avpick" id="rcpick" role="group" aria-label="選擇檢驗數值"></div>
   <div id="rcout"></div>
 </div></section>
@@ -1026,7 +1026,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
-const APPVER={"v": "202612070610", "date": "2026-12-07 06:10", "notes": [{"date": "2026-12-07 06:10", "text": "ROC 曲線：「實際狀態」選單依欄位名稱把可能的金標準欄位排在最前面並分組標示；檢驗數值也把名稱像分數、指數、濃度、marker 的欄位排前面並以虛線框標示"}, {"date": "2026-12-07 06:08", "text": "存活分析：追蹤時間與事件的下拉選單依欄位名稱把可能的欄位排在最前面並分組標示；名稱含 censor／設限的欄位自動以 0 為事件並提醒確認"}, {"date": "2026-12-07 06:06", "text": "存活分析：「存活率的時間點 t」旁附上填寫說明（單位、常見填法、預設值），t 超過最長追蹤時間或風險人數太少時會提醒；教學頁新增「特定時間點的存活率」小節"}, {"date": "2026-12-07 06:03", "text": "配對與重複測量：依欄位名稱（_3月、前測／後測、T1／T2、基線等）自動找出可能是同一指標的重複測量欄位，排在最前面並可一鍵依時間順序選入；迴歸分析：類別參考組與依變項類別改以完整資料為準，依變項某類在完整資料中沒有人時自動略過並說明，無法估計時列出各變項缺失人數、參數數目與建議做法"}, {"date": "2026-12-07 05:36", "text": "統計方法建議：選 2 個以上變項時，除了兩兩組合，也會列出每個變項各自的描述方式（可展開或收合）"}, {"date": "2026-12-07 05:33", "text": "教學頁「各種圖怎麼看」改版：14 種圖都即時用範例資料畫出工具實際的圖，逐一說明回答什麼問題、怎麼看、常見誤讀與從圖上讀出的數值，並新增 11 篇參考文獻；修正所有下拉選單選完後又再彈出、要點選單外才會收起的問題"}, {"date": "2026-12-07 01:09", "text": "R 核對更新：加入 Hosmer-Lemeshow 檢定與 Brier 分數後共 232 項，全部與 R 4.6.2 一致"}, {"date": "2026-12-06 23:13", "text": "頁尾新增技術說明：本工具以 JavaScript 撰寫、在瀏覽器中執行，統計計算為自行實作並已與 R 核對"}, {"date": "2026-12-06 22:32", "text": "二元邏輯斯迴歸新增校準度評估：Hosmer-Lemeshow 適合度檢定、校準圖與 Brier 分數，附 R／SAS／SPSS；教學頁新增說明；「本工具的限制」中存活分析的部分改寫為逐項詳細說明"}, {"date": "2026-12-06 16:39", "text": "更新「本工具的限制」：序位模型的使用條件、各種邏輯斯迴歸皆為 Wald CI、Brant 檢定與 R／SPSS／SAS 的差異"}]};/*APPVER*/
+const APPVER={"v": "202612070611", "date": "2026-12-07 06:11", "notes": [{"date": "2026-12-07 06:11", "text": "二元變項的預設事件值更聰明：除了 1／是／陽性，也辨識惡性、死亡、case、abnormal 等；若另一個值是 0／否／陰性／良性／正常／存活／對照等，就以另一個值為事件（邏輯斯迴歸、存活分析、ROC 共用）"}, {"date": "2026-12-07 06:10", "text": "ROC 曲線：「實際狀態」選單依欄位名稱把可能的金標準欄位排在最前面並分組標示；檢驗數值也把名稱像分數、指數、濃度、marker 的欄位排前面並以虛線框標示"}, {"date": "2026-12-07 06:08", "text": "存活分析：追蹤時間與事件的下拉選單依欄位名稱把可能的欄位排在最前面並分組標示；名稱含 censor／設限的欄位自動以 0 為事件並提醒確認"}, {"date": "2026-12-07 06:06", "text": "存活分析：「存活率的時間點 t」旁附上填寫說明（單位、常見填法、預設值），t 超過最長追蹤時間或風險人數太少時會提醒；教學頁新增「特定時間點的存活率」小節"}, {"date": "2026-12-07 06:03", "text": "配對與重複測量：依欄位名稱（_3月、前測／後測、T1／T2、基線等）自動找出可能是同一指標的重複測量欄位，排在最前面並可一鍵依時間順序選入；迴歸分析：類別參考組與依變項類別改以完整資料為準，依變項某類在完整資料中沒有人時自動略過並說明，無法估計時列出各變項缺失人數、參數數目與建議做法"}, {"date": "2026-12-07 05:36", "text": "統計方法建議：選 2 個以上變項時，除了兩兩組合，也會列出每個變項各自的描述方式（可展開或收合）"}, {"date": "2026-12-07 05:33", "text": "教學頁「各種圖怎麼看」改版：14 種圖都即時用範例資料畫出工具實際的圖，逐一說明回答什麼問題、怎麼看、常見誤讀與從圖上讀出的數值，並新增 11 篇參考文獻；修正所有下拉選單選完後又再彈出、要點選單外才會收起的問題"}, {"date": "2026-12-07 01:09", "text": "R 核對更新：加入 Hosmer-Lemeshow 檢定與 Brier 分數後共 232 項，全部與 R 4.6.2 一致"}, {"date": "2026-12-06 23:13", "text": "頁尾新增技術說明：本工具以 JavaScript 撰寫、在瀏覽器中執行，統計計算為自行實作並已與 R 核對"}, {"date": "2026-12-06 22:32", "text": "二元邏輯斯迴歸新增校準度評估：Hosmer-Lemeshow 適合度檢定、校準圖與 Brier 分數，附 R／SAS／SPSS；教學頁新增說明；「本工具的限制」中存活分析的部分改寫為逐項詳細說明"}]};/*APPVER*/
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MISS=new Set(['','na','n/a','nan','null','none','.','-','—','missing','缺失','無資料','#n/a']);
@@ -1330,8 +1330,8 @@ function logitFit(X,y){const n=X.length,p=X[0].length;let b=Array(p).fill(0),con
   return {n,p,co,ll,ll0,dev:-2*ll,dev0:-2*ll0,LR,df:p-1,pLR:p>1?pChi(LR,p-1):null,mcf:1-ll/ll0,nag,auc,conv,it,sep,pr,ev}}
 /* ---------- paired & repeated measures (UI) ---------- */
 let PRN=[],prSv=[];
-const POSL=['1','是','有','yes','Yes','YES','true','TRUE','陽性','positive','Positive','異常','控制良好'];
-const binLv=c=>{const f=freq(c,act()).map(x=>x[0]);if(f.length!==2)return null;const p=f.find(v=>POSL.includes(v))??[...f].sort((a,b)=>a.localeCompare(b,'zh-Hant'))[1];return [f.find(v=>v!==p),p]};
+const POSL=['1','是','有','yes','Yes','YES','true','TRUE','陽性','positive','Positive','異常','控制良好','惡性','malignant','Malignant','死亡','dead','Dead','died','case','Case','罹病','確診','復發','recurrence','abnormal','Abnormal'],NEGL=/^(0|否|無|no|n|false|陰性|negative|良性|benign|正常|normal|存活|alive|controls?|對照|對照組|控制組|未復發|censored|設限|未發生|無事件)$/i;
+const binLv=c=>{const f=freq(c,act()).map(x=>x[0]);if(f.length!==2)return null;const p=f.find(v=>POSL.includes(v))??(f.some(v=>NEGL.test(v))?f.find(v=>!NEGL.test(v)):undefined)??[...f].sort((a,b)=>a.localeCompare(b,'zh-Hant'))[1];return [f.find(v=>v!==p),p]};
 const isBin=c=>c&&c.type==='cat'&&freq(c,act()).length===2;
 /* 依欄位名稱猜測「同一指標的重複測量」：去掉名稱前後的時間標記（_3月、前測、T2、基線…），剩下相同主幹的欄位視為一組 */
 const PRT=[[/^(基線|基期|baseline|base|bl|pre|前|前測|治療前|術前|入院)$/i,()=>-1],[/^(post|後|後測|治療後|術後|出院)$/i,()=>1e9],[/^(追蹤|fu|follow-?up)$/i,()=>1e8],
