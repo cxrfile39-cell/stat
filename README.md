@@ -28,6 +28,7 @@
 - **對應的 SPSS 操作**：同樣位置有「SPSS 操作」，列出選單路徑（SPSS 27 以上、英文介面）與要放入的變項、要勾選的選項及該看哪一列輸出；教學頁的對照表也列出 SPSS 選單
 - **對應的 SAS 程式碼**：同樣位置有「SAS 程式碼」（SAS/STAT 9.4 或 Viya，PROC IMPORT／MEANS／UNIVARIATE／TTEST／GLM／NPAR1WAY／FREQ／CORR／MULTTEST），可複製或下載完整 .sas 檔；SAS 沒有內建的方法（Games-Howell、Dunn、Fleiss κ）會註明替代做法
 - **對應的 R 程式碼**：總表、每張變數卡片、方法建議、進階圖表與一致性計算器下方都有「R 程式碼」，依目前的資料、篩選與分組產生，可複製或下載完整 R 腳本；教學頁另有 R 函式對照表
+- R、SAS、SPSS 區塊都附上軟體官方文件的參考資料（教學頁參考資料 38–47：R 與 CRAN 套件、IBM SPSS Statistics、SAS/STAT User's Guide、SAS MAGREE 巨集）
 
 ## 與 R 的核對
 
