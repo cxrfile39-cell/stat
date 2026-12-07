@@ -137,7 +137,7 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
 #emsg{font-size:14px;font-weight:600}
 .hint{font-size:14px;opacity:.8}
 @media(min-width:900px){.ctlband{position:sticky;top:0}.ctl{box-shadow:0 8px 24px rgb(0 0 0/.18)}}
-.ctl .tog{border-color:var(--bg);color:var(--bg);min-height:40px;font-size:15px}
+.ctl .tog{display:inline-flex;align-items:center;gap:7px;background:var(--hot);border:2px solid var(--hot);color:#fff;min-height:44px;font-size:15.5px;font-weight:700;padding:0 16px;border-radius:99px;box-shadow:0 2px 10px rgba(0,0,0,.18)}.tog:hover{filter:brightness(1.08)}.setw{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}.sethint{font-size:13.5px;color:var(--bg);opacity:.85;max-width:22em;line-height:1.4}.setw.seen .sethint{display:none}
 .ctl .tog[aria-expanded=true]{background:var(--bg);color:var(--ink)}
 .panel{margin-top:8px;background:var(--card);color:var(--ink);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.1fr);gap:24px;max-height:min(70vh,640px);overflow:auto;box-shadow:0 14px 36px rgb(0 0 0/.22)}
 .panel[hidden],.vr[hidden]{display:none}
@@ -164,7 +164,7 @@ select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);backgro
   <div class="gvrow"><span class="lab">分組變項 <small id="gsum">可複選，多選時交叉分組</small></span><div class="gchips" id="glist" role="group" aria-label="分組變項（可複選）"></div></div>
   <div class="chips" id="chips" role="group" aria-label="子群"></div>
   <span id="busy" class="busy" role="status" hidden>計算中…</span>
-  <button type="button" class="tog" id="setb" aria-expanded="false" aria-controls="panel">顯示設定</button>
+  <span class="setw"><button type="button" class="tog" id="setb" aria-expanded="false" aria-controls="panel" aria-describedby="sethint"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg><span id="setbt">變數與顯示設定</span></button><span class="sethint" id="sethint">選要分析的變數、改變數類型、選統計項目與區塊</span></span>
   <div class="exp" id="exp">
     <button type="button" class="pri" id="xx">匯出 Excel</button>
     <button type="button" id="xh">匯出 HTML 報告</button>
@@ -210,7 +210,7 @@ h2 .en{font:500 .6em Inter,sans-serif;color:var(--mute);margin-left:6px;white-sp
   <div class="figs" id="figs"></div>
   <details id="coldet"><summary id="colsum">欄位清單</summary>
   <div class="scroll" style="margin-top:12px"><table id="cols"></table></div>
-  <p class="rule mute">判斷規則：有效值中 ≥95% 為數字、且相異值 &gt;10 個（或超過有效筆數一半）→ 連續；數字但相異值少（如 0/1、1–5 量表）或文字 → 類別；幾乎每筆都不同的文字（如病歷號、姓名）→ 排除。要改判類型或挑選變數，請到上方「顯示設定」。此表永遠以全部資料計算。參考：描述統計與常態性<sup class=rf><a href="#learn-ref-1">1</a>,<a href="#learn-ref-4">4</a></sup>。</p>
+  <p class="rule mute">判斷規則：有效值中 ≥95% 為數字、且相異值 &gt;10 個（或超過有效筆數一半）→ 連續；數字但相異值少（如 0/1、1–5 量表）或文字 → 類別；幾乎每筆都不同的文字（如病歷號、姓名）→ 排除。要改判類型或挑選變數，請到上方「變數與顯示設定」。此表永遠以全部資料計算。參考：描述統計與常態性<sup class=rf><a href="#learn-ref-1">1</a>,<a href="#learn-ref-4">4</a></sup>。</p>
   </details>
 </div></section>
 
@@ -462,7 +462,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
       <li><b>序位（ordinal）</b>：類別有順序，但間距不一定相等，例如疼痛程度、1–5 分的滿意度量表。</li>
       <li><b>二元（binary）</b>：只有兩種值，例如有／無糖尿病（常編碼成 0／1）。</li>
     </ul>
-    <div class="tipbox"><p>用數字編碼不代表就是連續變項。0／1、1–5 分量表通常應當成類別處理。工具在數字欄位只有 10 個以下相異值時會判成類別，你也可以在「顯示設定」改判。病歷號、姓名這類每筆都不同的欄位沒有分析意義，會自動排除。</p></div>
+    <div class="tipbox"><p>用數字編碼不代表就是連續變項。0／1、1–5 分量表通常應當成類別處理。工具在數字欄位只有 10 個以下相異值時會判成類別，你也可以在「變數與顯示設定」改判。病歷號、姓名這類每筆都不同的欄位沒有分析意義，會自動排除。</p></div>
   </section>
 
   <section id="learn-desc">
@@ -828,7 +828,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
     <ul>
       <li>描述研究對象的基本特性：連續變項寫平均（SD）或中位數（IQR），類別變項寫 n（%），並註明每個變項的缺失筆數<sup><a href="#learn-ref-13">13</a></sup>。</li>
       <li>在方法段寫清楚使用的檢定，以及何時改用無母數檢定。</li>
-      <li>隨機分派試驗（randomised controlled trial, RCT）的基線表（baseline table）不建議做顯著性檢定（significance test），因為組間差異本來就是隨機造成的<sup><a href="#learn-ref-14">14</a></sup>；可在「顯示設定」關掉總表的 p 值欄。</li>
+      <li>隨機分派試驗（randomised controlled trial, RCT）的基線表（baseline table）不建議做顯著性檢定（significance test），因為組間差異本來就是隨機造成的<sup><a href="#learn-ref-14">14</a></sup>；可在「變數與顯示設定」關掉總表的 p 值欄。</li>
       <li>觀察性研究（observational study）的組間差異可能來自干擾因子（confounder），單變項比較的結果不能直接解讀為因果<sup><a href="#learn-ref-13">13</a></sup>。需要調整干擾因子時，應使用迴歸等多變項方法（multivariable regression，見<a href="#learn-reg">迴歸分析</a>）。</li>
     </ul>
   </section>
@@ -1041,7 +1041,7 @@ ol.wf h3{margin:6px 0 4px}ol.wf ul{margin:0;padding-left:20px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
-const APPVER={"v": "202612070921", "date": "2026-12-07 09:21", "notes": [{"date": "2026-12-07 09:21", "text": "進階圖表預設顯示散佈圖、相關係數熱圖、平均值加誤差線圖與小提琴圖（之前預設全部未勾選，看起來像空白）；沒有選任何圖時的提示更清楚"}, {"date": "2026-12-07 06:56", "text": "變數整理：套用後不再跳動（保持原位置並顯示底部提示），自動偵測改為精簡顯示（原因收在「為什麼？」、超過 4 項時其餘收合），類別勾選清單改為可捲動的格狀並加「全選／全不選」；手動工具切換方式或欄位時只更新手動區塊，不再整頁重畫。目錄更細：分析工具各區塊列出結果中的小標題（例如迴歸的校準度、存活分析的 Cox、方法建議的各組合），教學頁加入每種圖與互動練習"}, {"date": "2026-12-07 06:50", "text": "匯出 Excel 更完整：配對與重複測量、迴歸分析、存活分析、ROC 曲線工作表加入對應的圖（剖面圖、殘差圖、ROC、校準圖、Kaplan-Meier）；各工作表下方列出白話「結論」；新增「程式碼」工作表（R、SAS 程式碼與 SPSS 操作步驟）與「變數整理」工作表（合併／分割的變更紀錄）"}, {"date": "2026-12-07 06:42", "text": "統計方法建議：兩兩組合的標題與表格中，每個變數旁都標示性質（連續、類別・二元、類別・幾類）"}, {"date": "2026-12-07 06:39", "text": "文字很長的段落（各區塊說明、結果下方的註解、結論、教學頁段落、本工具的限制等）預設只顯示前幾行，按「顯示全部」展開、「收合」收回，畫面更精簡；匯出的 HTML 報告仍顯示全文"}, {"date": "2026-12-07 06:36", "text": "變數整理：套用後不再跳到區塊開頭，改為在原處顯示「已完成」訊息，列出新增的欄位與類型、說明可在哪裡使用；輸入不完整或套用失敗時也會在同一處說明原因"}, {"date": "2026-12-07 06:28", "text": "分析結果新增「結論」：進階圖表（散佈圖、相關熱圖、誤差線、小提琴、Q-Q、堆疊百分比）、各組比較卡片、配對與重複測量、線性／邏輯斯／多類別／序位迴歸、存活分析與 Cox、ROC 都附上白話結論與判讀提醒；「本工具的限制」每一項都附上參考文獻（新增 7 篇）"}, {"date": "2026-12-07 06:22", "text": "新增「變數整理：合併／分割」：自動偵測複選題、一格兩個數字（如 120/80）、數字帶單位、同一類別不同寫法、人數太少的類別、被拆成多個 0／1 的類別變項，說明原因並一鍵套用；也可手動分割（複選題、兩個數字、擷取數字、連續變項依切點或等分分組）或合併（類別合併、多欄合成任一／全部／個數／總和／平均／類別），附 R 程式碼並可移除；修正教學頁「各種圖怎麼看」快速連結會跳回分析工具的問題"}, {"date": "2026-12-07 06:11", "text": "二元變項的預設事件值更聰明：除了 1／是／陽性，也辨識惡性、死亡、case、abnormal 等；若另一個值是 0／否／陰性／良性／正常／存活／對照等，就以另一個值為事件（邏輯斯迴歸、存活分析、ROC 共用）"}, {"date": "2026-12-07 06:10", "text": "ROC 曲線：「實際狀態」選單依欄位名稱把可能的金標準欄位排在最前面並分組標示；檢驗數值也把名稱像分數、指數、濃度、marker 的欄位排前面並以虛線框標示"}]};/*APPVER*/
+const APPVER={"v": "202612071203", "date": "2026-12-07 12:03", "notes": [{"date": "2026-12-07 12:03", "text": "「顯示設定」按鈕改名為「變數與顯示設定」，加上齒輪圖示並改為醒目的粉紅色按鈕；旁邊附一行說明（選要分析的變數、改變數類型、選統計項目與區塊），第一次打開後就不再顯示"}, {"date": "2026-12-07 09:21", "text": "進階圖表預設顯示散佈圖、相關係數熱圖、平均值加誤差線圖與小提琴圖（之前預設全部未勾選，看起來像空白）；沒有選任何圖時的提示更清楚"}, {"date": "2026-12-07 06:56", "text": "變數整理：套用後不再跳動（保持原位置並顯示底部提示），自動偵測改為精簡顯示（原因收在「為什麼？」、超過 4 項時其餘收合），類別勾選清單改為可捲動的格狀並加「全選／全不選」；手動工具切換方式或欄位時只更新手動區塊，不再整頁重畫。目錄更細：分析工具各區塊列出結果中的小標題（例如迴歸的校準度、存活分析的 Cox、方法建議的各組合），教學頁加入每種圖與互動練習"}, {"date": "2026-12-07 06:50", "text": "匯出 Excel 更完整：配對與重複測量、迴歸分析、存活分析、ROC 曲線工作表加入對應的圖（剖面圖、殘差圖、ROC、校準圖、Kaplan-Meier）；各工作表下方列出白話「結論」；新增「程式碼」工作表（R、SAS 程式碼與 SPSS 操作步驟）與「變數整理」工作表（合併／分割的變更紀錄）"}, {"date": "2026-12-07 06:42", "text": "統計方法建議：兩兩組合的標題與表格中，每個變數旁都標示性質（連續、類別・二元、類別・幾類）"}, {"date": "2026-12-07 06:39", "text": "文字很長的段落（各區塊說明、結果下方的註解、結論、教學頁段落、本工具的限制等）預設只顯示前幾行，按「顯示全部」展開、「收合」收回，畫面更精簡；匯出的 HTML 報告仍顯示全文"}, {"date": "2026-12-07 06:36", "text": "變數整理：套用後不再跳到區塊開頭，改為在原處顯示「已完成」訊息，列出新增的欄位與類型、說明可在哪裡使用；輸入不完整或套用失敗時也會在同一處說明原因"}, {"date": "2026-12-07 06:28", "text": "分析結果新增「結論」：進階圖表（散佈圖、相關熱圖、誤差線、小提琴、Q-Q、堆疊百分比）、各組比較卡片、配對與重複測量、線性／邏輯斯／多類別／序位迴歸、存活分析與 Cox、ROC 都附上白話結論與判讀提醒；「本工具的限制」每一項都附上參考文獻（新增 7 篇）"}, {"date": "2026-12-07 06:22", "text": "新增「變數整理：合併／分割」：自動偵測複選題、一格兩個數字（如 120/80）、數字帶單位、同一類別不同寫法、人數太少的類別、被拆成多個 0／1 的類別變項，說明原因並一鍵套用；也可手動分割（複選題、兩個數字、擷取數字、連續變項依切點或等分分組）或合併（類別合併、多欄合成任一／全部／個數／總和／平均／類別），附 R 程式碼並可移除；修正教學頁「各種圖怎麼看」快速連結會跳回分析工具的問題"}, {"date": "2026-12-07 06:11", "text": "二元變項的預設事件值更聰明：除了 1／是／陽性，也辨識惡性、死亡、case、abnormal 等；若另一個值是 0／否／陰性／良性／正常／存活／對照等，就以另一個值為事件（邏輯斯迴歸、存活分析、ROC 共用）"}]};/*APPVER*/
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MISS=new Set(['','na','n/a','nan','null','none','.','-','—','missing','缺失','無資料','#n/a']);
@@ -1065,7 +1065,7 @@ function renderVlist(){
   $('#vlist').innerHTML=cols.map((c,i)=>`<div class=vr data-n="${esc(c.name.toLowerCase())}"><label class=ck><input type=checkbox data-v="${i}"${c.show?' checked':''}><span>${esc(c.name)}${c.type==='skip'?`<small class=why>${c.why&&c.auto==='skip'?'自動排除：'+esc(c.why)+'。':'已設為排除。'}勾選即可改為${c.numShare>=.95?'連續':'類別'}並分析。</small>`:''}</span></label><select class="ty ${c.type}" data-i="${i}" aria-label="${esc(c.name)} 的類型">${Object.entries(TL).map(([k,l])=>`<option value="${k}"${k===c.type?' selected':''}>${l}${k===c.auto?'（自動）':''}</option>`).join('')}</select></div>`).join('');
   filterV();vcount()}
 const filterV=()=>{const q=$('#vq').value.trim().toLowerCase();$$('#vlist .vr').forEach(r=>{r.hidden=!!q&&!r.dataset.n.includes(q)})};
-const vcount=()=>{const n=cols.filter(c=>c.show).length,off=cols.filter(c=>!c.show&&c.type!=='skip').length;$('#vcount').textContent=`已選 ${n} / ${cols.length}`;$('#setb').textContent=off?`顯示設定（${off} 個未選）`:'顯示設定'};
+const vcount=()=>{const n=cols.filter(c=>c.show).length,off=cols.filter(c=>!c.show&&c.type!=='skip').length;$('#vcount').textContent=`已選 ${n} / ${cols.length}`;$('#setbt').textContent=off?`變數與顯示設定（${off} 個未選）`:'變數與顯示設定'};
 const showErr=(where,e)=>{console.error(e);const m=`<p class=empty style="color:var(--hot)">${where}產生時發生錯誤：${esc(e&&e.message||e)}。請把這段訊息回報給開發者。</p>`;if(where==='總表')$('#t1').innerHTML=`<tbody><tr><td>${m}</td></tr></tbody>`;else{$('#cont').innerHTML=m;$('#cat').innerHTML=''}};
 let ANT=0;
 function scheduleAnalysis(){clearTimeout(ANT);clearTimeout(scheduleAnalysis.t);scheduleAnalysis.t=setTimeout(()=>{$('#busy').hidden=false},300);ANT=setTimeout(()=>{try{renderAnalysis()}finally{clearTimeout(scheduleAnalysis.t);$('#busy').hidden=true}},0)}
@@ -2039,7 +2039,7 @@ function renderCards(){
   const dl=a=>a.length?`<dl class=st>${a.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:'';
   const head=(c,t)=>`<header><h3>${esc(c.name)}</h3><span class="tag${t==='類別'?' c':''}">${t} ${t==='類別'?'Categorical':'Continuous'}</span></header>`;
   const xrow=(n,grp,d,miss,p,test)=>[n,grp,d?d.n:0,miss,r4(d?.m),r4(d?.sd),r4(d?.med),r4(d?.q1),r4(d?.q3),r4(d?.min),r4(d?.max),r4(d?.sk),d?d.out:'',d?r4(shapiro(d.s)?.p):'',p==null?'':r4(p),test];
-  const none=(k,t)=>`<p class=empty>${cols.some(c=>c.type===k&&!isG(c))?`目前沒有勾選任何${t}變項，可在上方「顯示設定」勾選。`:`沒有${t}變項。可以在「顯示設定」把欄位改成「${t}」。`}</p>`;
+  const none=(k,t)=>`<p class=empty>${cols.some(c=>c.type===k&&!isG(c))?`目前沒有勾選任何${t}變項，可在上方「變數與顯示設定」勾選。`:`沒有${t}變項。可以在「變數與顯示設定」把欄位改成「${t}」。`}</p>`;
   rClear('c:');rClear('k:');const jobs=[],meta=[];EX.cont=[];EX.cat=[];EX.cc=[];EX.kc=[];EX.ph=[];
   EX.catHead=cmp?['變項','類別',...parts.flatMap(p=>[`${p.l} n`,`${p.l} %`]),'p 值','檢定']:['變項','範圍','類別','n','%'];
   $('#cont').innerHTML=cont.length?cont.map((c,i)=>{
@@ -2662,7 +2662,7 @@ async function exportXlsx(liteOnly){liteOnly=liteOnly===true;
     const P=lite?{cont:[],cat:[],adv:[]}:await chartPngs();
     add('說明',[['使用提醒','此網頁僅供教學與快速瀏覽資料表格使用；如需進行學術研究分析或發表，請使用專業統計軟體（如 R、SAS、SPSS、Stata）進行統計分析。'],['資料來源',src],['分析範圍',scopeText()],['總表分組欄',t1g==='__g'?group:t1g||'不分組'],['匯出時間',new Date().toLocaleString('zh-TW')],[],
       ['方法','連續變項：平均 ± SD；偏態 |skew| > 1 者以中位數 [IQR] 描述並用 Kruskal–Wallis 檢定；常態者兩組用 Welch t 檢定（Welch’s t-test）、三組以上用 ANOVA。'],
-      ['','類別變項：n (%)，百分比以有效值為分母；組間比較用卡方檢定（chi-square test）。'],['','只包含「顯示設定」中勾選的變數與統計項目；完整欄位清單見「欄位概覽」。'],
+      ['','類別變項：n (%)，百分比以有效值為分母；組間比較用卡方檢定（chi-square test）。'],['','只包含「變數與顯示設定」中勾選的變數與統計項目；完整欄位清單見「欄位概覽」。'],
       ['','「原始資料」為目前範圍內的資料列，只含勾選的變數（另加分組變項）；空白代表缺失。'],['','圖表放在各工作表的表格右側（連續變項、類別變項、配對與重複測量、迴歸分析、存活分析、ROC 曲線）；勾選的進階圖表放在「進階圖表」工作表。各分析的白話結論列在該工作表表格下方的「結論」。'],['','「程式碼」工作表列出對應的 R、SAS 程式碼與 SPSS 操作步驟（每列一行，可整段複製）；「變數整理」工作表列出合併／分割的變更紀錄。'],['','由 Excel 欄位分析器在瀏覽器中計算。製作者：JH CHIU｜Made with Claude Opus 5.5'],[],['參考資料',''],...$$('#learn-refs li').map((li,i)=>[`[${i+1}]`,li.textContent.trim()])],120);
     add('欄位概覽',[['欄位','採用類型','自動判定','是否分析','有效 n','缺失','相異值','備註'],...cols.map(c=>[c.name,TL[c.type],TL[c.auto],c.show&&c.type!=='skip'?'是':'否',c.nValid,c.nMiss,c.uniq,c.type==='skip'?(c.why||'手動排除'):''])]);
     {const g=gcol(),g2=t1g&&t1g!=='__g'?cols.find(c=>c.name===t1g):null,rc=cols.filter(c=>(c.show&&c.type!=='skip')||isG(c)||c===g2);
@@ -2819,7 +2819,8 @@ $('#panel').addEventListener('click',e=>{const b=e.target.closest('[data-va]');
   if(e.target.id==='reset'){SH=clone(DEF);saveSH();renderOpts();applySec();renderAnalysis()}});
 $('#vq').addEventListener('input',filterV);
 const togglePanel=o=>{$('#panel').hidden=!o;$('#setb').setAttribute('aria-expanded',o)};
-$('#setb').addEventListener('click',()=>togglePanel($('#panel').hidden));
+$('#setb').addEventListener('click',()=>{togglePanel($('#panel').hidden);$('.setw')?.classList.add('seen');try{localStorage.setItem('xa-set-seen','1')}catch{}});
+try{if(localStorage.getItem('xa-set-seen'))$('.setw')?.classList.add('seen')}catch{}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#panel').hidden){togglePanel(false);$('#setb').focus()}});
 renderOpts();
 $('#glist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
