@@ -93,6 +93,16 @@ python3 tools/build_offline.py index.html offline.html --note "這次更新的�
 
 > 在 Claude artifact 中開啟時，匯出使用平台的下載確認；在一般網頁或離線版中則直接以瀏覽器下載。
 
+## 加到手機主畫面（App）
+
+網站支援「加到主畫面」（Progressive Web App）：
+
+- **iPhone／iPad（Safari）**：分享按鈕 →「加入主畫面」。
+- **Android（Chrome）**：右上角「⋮」→「加到主畫面」或「安裝應用程式」。
+- **電腦（Chrome／Edge）**：網址列右側的「安裝」圖示。
+
+安裝後從桌面圖示開啟、全螢幕顯示；開過一次後可離線使用（`sw.js` 快取頁面與 Excel 讀寫程式庫），連上網路時自動更新。相關檔案：`manifest.webmanifest`、`sw.js`、`icons/`。
+
 ## 自動測試
 
 `tests/` 內是自動測試，每次推送到 GitHub 時會由 GitHub Actions（`.github/workflows/tests.yml`）自動執行：

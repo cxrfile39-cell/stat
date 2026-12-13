@@ -1,0 +1,22 @@
+{
+  "name": "Excel 欄位分析器",
+  "short_name": "欄位分析器",
+  "description": "上傳 Excel 或 CSV，自動做描述統計、組間比較、迴歸、存活分析與 ROC，附統計教學。資料只在裝置上處理，不會上傳。",
+  "lang": "zh-Hant",
+  "id": "./",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#06222e",
+  "theme_color": "#06222e",
+  "categories": ["education", "medical", "productivity", "utilities"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "統計分析教學", "short_name": "教學", "url": "./index.html?source=pwa#learn", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
