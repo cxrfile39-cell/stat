@@ -92,3 +92,20 @@ python3 tools/build_offline.py index.html offline.html --note "這次更新的�
 網頁版會顯示離線版的更新時間與更新紀錄；曾下載過舊版的使用者會看到重新下載的提醒。離線版只有在使用者按下「檢查更新」時才會連線到 GitHub 讀取 `version.json`。兩個版本都只在瀏覽器中處理資料，不會上傳檔案。
 
 > 在 Claude artifact 中開啟時，匯出使用平台的下載確認；在一般網頁或離線版中則直接以瀏覽器下載。
+
+## 自動測試
+
+`tests/` 內是自動測試，每次推送到 GitHub 時會由 GitHub Actions（`.github/workflows/tests.yml`）自動執行：
+
+- 以 Chromium 開啟線上版與離線版，確認各區塊都有內容、沒有 JavaScript 錯誤、手機版沒有橫向捲軸。
+- 用範例資料操作 Welch t 檢定、線性／邏輯斯／多類別／序位迴歸、重複量數 ANOVA、Kaplan-Meier、log-rank、Cox、ROC，比對結果與 R 4.6.2 的數值。
+- 變數整理、統計方法建議、統計方法段落、Excel 匯出（工作表與結論）、各區塊圖表轉圖片。
+- 離線版產生程式不含外部連結，且 `offline.html` 與 `index.html` 版本一致。
+
+在本機執行：
+
+```bash
+pip install -r tests/requirements.txt
+python -m playwright install chromium
+pytest tests -v
+```
